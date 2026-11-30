@@ -1396,6 +1396,11 @@ img {
   font-family: 'Jost', sans-serif;
 }
 
+.chart-m .hdc-axis-label {
+  font-size: 16px !important;
+  font-family: 'Jost', sans-serif;
+}
+
 /* chart-k: give the wrapper a real height so the SVG's max-height has something to resolve against */
 #chart-k .ck-plot {
   flex: 1 1 0;

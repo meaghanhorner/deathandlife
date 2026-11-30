@@ -471,7 +471,7 @@ This is from "The Great Inversion" and I think it's fabulous, though he's writin
 
 ##### about-me
 ## About the Author
-Meaghan Horner moved to New York City in 2000, drawn by the walkability and density after an adolescence in the suburbs, and has lived there ever since.
+Meaghan Horner moved to New York City after a suburban adolescence, drawn by its walkability and density, and has lived there ever since.
 
 She is an animator, motion designer, and data storyteller.
 
@@ -479,6 +479,8 @@ She studied animation at the School of Visual Arts, where her film *Relinquish* 
 
 She completes her master's degree in Data Analytics and Visualization at the Maryland Institute College of Art in December 2026.
 
-[data visualization](https://www.meaghanhorner.com/dataviz)
+She can be reached at [meaghanhorner@gmail.com](mailto:meaghanhorner@gmail.com).
 
-[animation and motion graphics](https://www.meaghanhorner.com/)
+[Data Visualization](https://www.meaghanhorner.com/dataviz)
+
+[Animation and Motion Graphics](https://www.meaghanhorner.com/)

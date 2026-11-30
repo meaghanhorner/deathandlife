@@ -31,7 +31,7 @@ if (lastIntro) lastIntro.style.minHeight = "62svh";   // 22 + 40 of hold on the 
       if (!(s.dataset.svg && !s.textContent.trim())) return;
       if (section === introSection) {
         s.dataset.scrub = "1";
-        s.style.minHeight = "22svh";   // scroll distance per image
+        s.style.minHeight = "33svh";   // scroll distance per image
         s.style.margin = "0";
         s.style.padding = "0";
       } else {
@@ -70,8 +70,8 @@ function initIntroScrub() {
 
   // each step = 1 unit: 0.6 crossfade, 0.4 hold
   kids.slice(1).forEach((k, i) => {
-    tl.to(kids[i], { autoAlpha: 0, duration: 0.6 }, i)
-      .to(k,       { autoAlpha: 1, duration: 0.6 }, i);
+    tl.to(kids[i], { autoAlpha: 0, duration: 0.5 }, i)
+      .to(k,       { autoAlpha: 1, duration: 0.5 }, i);
   });
   // scroll cue: visible over images 1 and 2, fades out as image 2 gives way to image 3
 const cue = stage.querySelector(".scroll-cue");
@@ -344,6 +344,18 @@ function setupFlyer(cfg) {
   const root = document.querySelector(cfg.selector);
   if (!root) { console.warn('flyer-checks: article not found', cfg.selector); return; }
 
+function showMark(box, v) {
+  const m = MARKS[v];
+  box.querySelectorAll('.m-' + v).forEach(p => {
+    p.style.opacity = '1';
+    p.style.stroke = m.color;
+    p.style.strokeWidth = m.width;
+    p.style.strokeDasharray = 'none';
+    p.style.strokeDashoffset = '0';
+    if (m.fill) { p.style.fill = m.color; p.style.fillOpacity = '1'; }
+  });
+}
+
   // returns true once the h3s exist and the boxes are added
   const addBoxes = () => {
     const heads = root.querySelectorAll('h3');
@@ -374,7 +386,9 @@ function setupFlyer(cfg) {
   ScrollTrigger.refresh();
   return true;
 }
-  
+  boxes.forEach(({ box, v }) => showMark(box, v));
+    ScrollTrigger.refresh();
+    return true;
 
     // draw the marks in one after another when the first h3 scrolls into view
     ScrollTrigger.refresh();
@@ -666,7 +680,7 @@ function initPhotoFadeSteps() {
 }
 
 //fixed charts(type size)
-const FIXED_TYPE_IDS = ["chart-b", "chart-d", "chart-e", "chart-h1", "chart-j", "chart-k", "chart-rents-over-time"];
+const FIXED_TYPE_IDS = ["chart-b", "chart-d", "chart-e", "chart-h1", "chart-j", "chart-k", "chart-m","chart-rents-over-time"];
 
 function initFixedChartType() {
   FIXED_TYPE_IDS.forEach((id) => {
@@ -1083,8 +1097,8 @@ Promise.all([
     strokeOnly: false,
     handScale: 0.7,
     grain: [
-      { length: [50, 170], thick: [30, 100],  density: 0.25, dry: 0.5,  patch: 100, alpha: [0.01, 0.03], angle: -14, spread: 9, soft:30 },
-      { length: [30, 100],  thick: [15, 25],   density: 0.7, dry: 0.75, patch: 60, alpha: [0.01, 0.02], angle: -54, spread: 7, soft:5 },
+      { length: [50, 170], thick: [30, 100],  density: 0.25, dry: 0.5,  patch: 100, alpha: [0.01, 0.06], angle: -14, spread: 9, soft:30 },
+      { length: [30, 100],  thick: [15, 25],   density: 0.7, dry: 0.75, patch: 60, alpha: [0.01, 0.04], angle: -54, spread: 7, soft:5 },
       { length: [1, 2],     thick: [.2, .4], density: 4,    dry: 0.45, patch: 40,  alpha: [0.02, .5], angle: -54, spread: 30, soft: 1 },
     ],
 });
@@ -1320,7 +1334,7 @@ svgB.append("text")
   .attr("x", vx + margin.left + (vw - margin.left - margin.right) / 2)   // centered under the bars
   .attr("y", vy + vh + padB - 8)                                          // 8 units above the new bottom edge
   .attr("text-anchor", "middle")
-  .text("Average block length (feet)");
+  .text("Average block length in feet");
 
 
 
