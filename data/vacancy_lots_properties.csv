@@ -1,0 +1,628 @@
+bbl,address,category,detail,n_vacant,n_occupied,n_demolished,businesses,addresses
+1005260024,190 BLEECKER STREET,occupied,occupied,0,1,0,VACANT/Cauldron Chicken(restaurant),190 BLEECKER STREET
+1005260026,83 MAC DOUGAL STREET,occupied,occupied,0,1,0,Dante NYC,85 MACDOUGAL STREET
+1005260064,170 BLEECKER STREET,vacant,vacant,2,0,0,,170 BLEECKER STREET; 172 BLEECKER STREET
+1005280037,29 BEDFORD STREET,occupied,occupied,0,2,0,Daily Provisions; Blue Ribbon Sushi + Sake,29 BEDFORD STREET; 34 DOWNING STREET
+1005400004,110 MAC DOUGAL STREET,occupied,occupied,0,1,0,7th Street Burger(restaurant)/Village Goodies(smoke shop),110 MACDOUGAL STREET
+1005400030,214 SULLIVAN STREET,occupied,occupied,0,1,0,The Dermatology Specialists/Ergo Internet Marketing Service/Food in Motion(catering service)/OPVS Fitness,214 SULLIVAN STREET
+1005400033,212 SULLIVAN STREET,occupied,occupied,0,1,0,unknown psychic,212 SULLIVAN STREET
+1005400036,171 BLEECKER STREET,occupied,occupied,0,2,0,Bleecker's Finest Deli; Senza Gluten(restaurant),171 BLEECKER STREET; 206 SULLIVAN STREET
+1005430012,134 WEST 3 STREET,occupied,occupied,0,1,0,Three Sheets(bar),134 WEST 3 STREET
+1005430043,148 WEST 4 STREET,occupied,occupied,0,1,0,Vol de Nuit (bar),148 WEST 4 STREET
+1005430047,140 WEST 4 STREET,occupied,occupied,0,1,0,Saolea(restaurant)/Sofia's Kitchen,140 WEST 4 STREET
+1005430066,131 WEST 3 STREET,occupied,occupied,0,1,0,The Blue Note,131 WEST 3 STREET
+1005510019,30 WEST 8 STREET,vacant,vacant,1,3,0,Lee Petra Grebenau(bridal shop clothing); Stumptown Coffee Roasters(cafe); Stumptown Coffee Roasters,176 MACDOUGAL STREET; 178 MACDOUGAL STREET; 180 MACDOUGAL STREET; 30 WEST 8 STREET
+1005510020,28 WEST 8 STREET,occupied,occupied,0,1,0,8th Street Winecellar/Matono Salon/Le Mino Salon,28 WEST 8 STREET
+1005520046,124 WAVERLY PLACE,occupied,occupied,0,1,0,Tatyana's Cleaner,124 WAVERLY PLACE
+1005520060,29 WASHINGTON SQUARE W,occupied,occupied,0,1,0,medical,29 WASHINGTON SQUARE WEST
+1005530006,388 AVENUE OF THE AMERICAS,vacant,vacant,2,1,0,Waverly Wines + Spirits,388 AVENUE OF THE AMERICAS; 390 AVENUE OF THE AMERICAS; 394 AVENUE OF THE AMERICAS
+1005530011,58 WEST 8 STREET,occupied,occupied,0,2,0,Moonrise Bagels/The Shelf(grocery)/Sambazon Acai Bowls(restaurant)/NY Bridal Beauty(salon); Culture An American Yogurt Company/See's Candies,58 WEST 8 STREET; 60 WEST 8 STREET
+1005530017,48 WEST 8 STREET,occupied,occupied,0,2,0,FREVO Fine Dining/FREVO art gallery; Goods for the Study West Village(stationery retail),48 WEST 8 STREET; 50 WEST 8 STREET
+1005530019,44 WEST 8 STREET,occupied,occupied,0,1,0,VACANT/VACANT/VACANT,46 WEST 8 STREET
+1005530026,177 MAC DOUGAL STREET,occupied,occupied,0,1,0,VACANT/VACANT,177 MACDOUGAL STREET
+1005530027,175 MAC DOUGAL STREET,vacant,vacant,1,0,0,,175 MACDOUGAL STREET
+1005720006,412 AVENUE OF THE AMERICAS,occupied,occupied,0,2,0,medical; C. O. Bigelow Chemists,412 AVENUE OF THE AMERICAS; 414 AVENUE OF THE AMERICAS
+1005720010,64 WEST 9 STREET,occupied,occupied,0,1,0,Shmone(restaurant)/VACANT,61 WEST 8 STREET
+1005820035,51 CARMINE STREET,occupied,occupied,0,2,0,Unknown; Top Thai 55 Carmine,37 BEDFORD STREET; 55 CARMINE STREET
+1005860020,240 BLEECKER STREET,occupied,occupied,0,2,0,Scuola Italiana Greenwich; Our Lady of Pompeii Church,240 BLEECKER STREET; 25 CARMINE STREET
+1005860045,29 7 AVENUE SOUTH,vacant,vacant,1,1,0,Moustache Restaurant NYC,29 7 AVENUE SOUTH; 29A 7 AVENUE SOUTH
+1005860077,17 LEROY STREET,occupied,occupied,0,1,0,Parking Garage,18 MORTON STREET
+1005870035,56 7 AVENUE SOUTH,occupied,occupied,0,1,0,Greenwich Locksmiths,56 7 AVENUE SOUTH
+1005880029,296 BLEECKER STREET,occupied,occupied,0,1,0,Five Guys(restaurant),296 BLEECKER STREET
+1005880060,328 BLEECKER STREET,occupied,occupied,0,2,0,Bandit Running Co (retail); Caddis' Eye Appliances,328 BLEECKER STREET; 92 CHRISTOPHER STREET
+1005880063,318 BLEECKER STREET,occupied,occupied,0,3,0,Wooftown(pet supply retail); Andrade Shoe Repair; Corridor(clothing),318 BLEECKER STREET; 320 BLEECKER STREET; 322 BLEECKER STREET
+1005880070,39 GROVE STREET,occupied,occupied,0,1,0,Emmett's On Grove,39 GROVE STREET
+1005900005,265 BLEECKER STREET,occupied,occupied,0,2,0,Hair Repair Bar by Gioje; Beambar(teeth whitening),265 BLEECKER STREET; 267 BLEECKER STREET
+1005900047,31 CORNELIA STREET,vacant,vacant,1,0,0,,31 CORNELIA STREET
+1005920019,357 AVENUE OF THE AMERICAS,vacant,vacant,1,1,0,Sushi Katsuei,357 AVENUE OF THE AMERICAS; 359 AVENUE OF THE AMERICAS
+1005920026,345 AVENUE OF THE AMERICAS,vacant,vacant,1,0,0,,345 AVENUE OF THE AMERICAS
+1005920040,80 GROVE STREET,occupied,occupied,0,1,0,Monster(Nightclub),80 GROVE STREET
+1005920069,371 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,St Josephs Church,371 AVENUE OF THE AMERICAS
+1005930003,141 WAVERLY PLACE,occupied,occupied,0,1,0,Joe Coffee(cafe),141 WAVERLY PLACE
+1005260023,192 BLEECKER STREET,occupied,occupied,0,1,0,Posh Pop Bakeshop,192 BLEECKER STREET
+1005260059,180 BLEECKER STREET,occupied,occupied,0,1,0,Hello Saigon(restaurant),180 BLEECKER STREET
+1005267502,178 BLEECKER STREET,occupied,occupied,0,1,0,Sojourner Gallery/Moonzescope Art Gallery,178 BLEECKER STREET
+1005270027,10 DOWNING STREET,occupied,occupied,0,1,0,Apple Bank,10 DOWNING STREET
+1005270053,54 CARMINE STREET,occupied,occupied,0,1,0,Market Table(restaurant),54 CARMINE STREET
+1005270061,42 CARMINE STREET,occupied,occupied,0,1,0,Carmine Street Guitars,42 CARMINE STREET
+1005930023,395 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Citibank,395 AVENUE OF THE AMERICAS
+1005930024,391 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Orangetheory fitness,391 AVENUE OF THE AMERICAS
+1005400043,185 BLEECKER STREET,occupied,occupied,0,2,0,VACANT/Chloe's; Maestro(restaurant),185 BLEECKER STREET; 102 MACDOUGAL STREET
+1005417501,89 WEST 3 STREET,occupied,occupied,0,1,0,NYU School of Law,89 WEST 3 STREET
+1005427502,189 BLEECKER STREET,occupied,occupied,0,4,0,Figo Il Gelato Italiano; BUBA Bureka; Crumbl Cookies; Denino's Greenwich Village,189 BLEECKER STREET; 193 BLEECKER STREET; 195 BLEECKER STREET; 93 MACDOUGAL STREET
+1005527501,360 AVENUE OF THE AMERICAS,occupied,occupied,0,2,0,CVS/Vada spa/Abingdon Veterinary Clinic/Wells Fargo; Saltwater Coffee(cafe),360-374 AVENUE OF THE AMERICAS; 126 WAVERLY PLACE
+1005527504,88 WEST WASHINGTON PLCE,occupied,occupied,0,3,0,The Islamic Center of New York City; The Islamic Center of New York City; The Islamic Center of New York City,346 AVENUE OF THE AMERICAS; 350 AVENUE OF THE AMERICAS; 354 AVENUE OF THE AMERICAS
+1005537503,181 MACDOUGAL STREET,vacant,vacant,5,0,0,,179 MACDOUGAL STREET; 181 MACDOUGAL STREET; 38 WEST 8 STREET; 40 WEST 8 STREET; 42 WEST 8 STREET
+1006100001,113 7 AVENUE SOUTH,occupied,occupied,0,5,0,Stonewall National Monument Visitor Center; Stonewall Inn; Love Thy Neighbor (restaurant); Kettle of Fish(bar); The Duplex Bar,51 CHRISTOPHER STREET; 53 CHRISTOPHER STREET; 55 CHRISTOPHER STREET; 59 CHRISTOPHER STREET; 61 CHRISTOPHER STREET
+1006100060,1 CHRISTOPHER STREET,occupied,occupied,0,2,0,residential; medical,1 CHRISTOPHER STREET; 7 CHRISTOPHER STREET
+1006100066,13 CHRISTOPHER STREET,occupied,occupied,0,2,0,Linder Sport(clothing)/Ad Hoc Cafe; Greenwich Letterpress/Maverick House,13 CHRISTOPHER STREET; 15 CHRISTOPHER STREET
+1006100069,19 CHRISTOPHER STREET,vacant,vacant,1,0,0,,19 CHRISTOPHER STREET
+1006190038,105 CHRISTOPHER STREET,occupied,occupied,0,1,0,L'Artusi Supper Club(restaurant),105 CHRISTOPHER STREET
+1006190050,329 BLEECKER STREET,vacant,vacant,1,1,0,Buck Mason,329 BLEECKER STREET; 333 BLEECKER STREET
+1006190074,226 WEST 4 STREET,occupied,occupied,0,2,0,Dunkin' Donuts/Cellar Dog(bar)/CVS pharmacy; Bank of America,75 CHRISTOPHER STREET; 224 WEST 4 STREET
+1005720062,39 WEST 8 STREET,occupied,occupied,0,2,0,[solidcore] Greenwich Village; Mint + Bella Dental,37 WEST 8 STREET; 39 WEST 8 STREET
+1005820026,15 7 AVENUE SOUTH,vacant,vacant,1,1,0,Waverly Realty Associates,59 CARMINE STREET; 61 CARMINE STREET
+1005867502,41 7 AVENUE SOUTH,occupied,occupied,0,1,0,Careheart Pharmacy,41 7 AVENUE SOUTH
+1005870061,70 7 AVENUE SOUTH,vacant,vacant,1,0,0,,70 7 AVENUE SOUTH
+1005880026,300 BLEECKER STREET,occupied,occupied,0,2,0,Blank Street Coffee; L'Accolade(restaurant),300 BLEECKER STREET; 302 BLEECKER STREET
+1005880048,114 CHRISTOPHER STREET,occupied,occupied,0,2,0,Ty's Bar; Fiaschetteria Pistoia(restaurant),114 CHRISTOPHER STREET; 116 CHRISTOPHER STREET
+1005890029,329 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,6 Skulls (tattoo and piercing shop),329 AVENUE OF THE AMERICAS
+1005900028,172 WEST 4 STREET,occupied,occupied,0,2,0,Varsano's Chocolate(retail)/VACANT; Why Not Men's Spa/Mailbox NYC/,172 WEST 4 STREET; 174 WEST 4 STREET
+1005900034,7 CORNELIA STREET,occupied,occupied,0,2,0,Menkoi Sao(restaurant); Donna(bar),7 CORNELIA STREET; 11 CORNELIA STREET
+1005900054,71 7 AVENUE SOUTH,occupied,occupied,0,2,0,Bleecker Street Pizza; Bleecker Street Pizza,69 7 AVENUE SOUTH; 71 7 AVENUE SOUTH
+1005900063,17 BARROW STREET,occupied,occupied,0,1,0,"One if By Land, Two if By Sea",17 BARROW STREET
+1005910015,91 7 AVENUE SOUTH,vacant,vacant,2,1,0,Barrow Street Garage,91 7 AVENUE SOUTH; 95 7 AVENUE SOUTH; 14 BARROW STREET
+1005910020,72 GROVE STREET,vacant,vacant,1,0,0,,72 GROVE STREET
+1005927501,1 SHERIDAN SQUARE,vacant,vacant,1,4,0,Axis Theatre Co; Claude Bakery; Mac's Cleaners; Hairwell NYC(salon),1 SHERIDAN SQUARE; 187 WEST 4 STREET; 189 WEST 4 STREET; 191 WEST 4 STREET; 193 WEST 4 STREET
+1006107501,45 CHRISTOPHER STREET,vacant,vacant,1,2,0,VACANT/Just Food For Dogs(pet)/Haar + Co Barbershop; The Smoking Shop/Christopher Street Wine + Liquor/LainaJane(clothing),45 CHRISTOPHER STREET; 45 CHRISTOPHER STREET; 45 CHRISTOPHER STREET
+1005257501,156 BLEECKER STREET,vacant,vacant,1,1,0,Thin Cookies,166 BLEECKER STREET; 168 BLEECKER STREET
+1005260022,194 BLEECKER STREET,occupied,occupied,0,1,0,Masala Times/Artful Posters,194 BLEECKER STREET
+1005260025,188 BLEECKER STREET,occupied,occupied,0,2,0,Dame(restaurant); Mermaid Oyster Bar,87 MACDOUGAL STREET; 89 MACDOUGAL STREET
+1005260028,79 MAC DOUGAL STREET,occupied,occupied,0,1,0,Caffe Dante,79 MACDOUGAL STREET
+1005260030,77 MAC DOUGAL STREET,occupied,occupied,0,1,0,NY Rifle Club/Tiro A Segno of NY,77 MACDOUGAL STREET
+1005260056,186 BLEECKER STREET,occupied,occupied,0,2,0,Bank of America; Motek West Village,184 BLEECKER STREET; 186 BLEECKER STREET
+1005260058,182 BLEECKER STREET,occupied,occupied,0,1,0,Sing NYC(boba tea),182 BLEECKER STREET
+1005260061,176 BLEECKER STREET,vacant,vacant,1,0,0,,176 BLEECKER STREET
+1005260062,174 BLEECKER STREET,occupied,occupied,0,1,0,Old Tblisi Garden(restaurant),174 BLEECKER STREET
+1005270056,52 CARMINE STREET,occupied,occupied,0,1,0,Carmine Street Beers(bar/beer retail),52 CARMINE STREET
+1005270057,50 CARMINE STREET,occupied,occupied,0,1,0,Jack's Wife Freda (restaurant),50 CARMINE STREET
+1005270058,48 CARMINE STREET,occupied,occupied,0,1,0,Ramen DANBO West Village(restaurant),48 CARMINE STREET
+1005270060,44 CARMINE STREET,occupied,occupied,0,1,0,Todd Layne Cleaners,44 CARMINE STREET
+1005270062,38 CARMINE STREET,vacant,vacant,2,0,0,,38 CARMINE STREET; 40 CARMINE STREET
+1005270064,34 CARMINE STREET,occupied,occupied,0,1,0,Demo(restaurant),34 CARMINE STREET
+1005270068,30 CARMINE STREET,occupied,occupied,0,1,0,Slicehaus Pizzeria(restaurant),30 CARMINE STREET
+1005270069,26 CARMINE STREET,occupied,occupied,0,2,0,Son Del North(restaurant); Numero 28 Pizzeria(restaurant),26 CARMINE STREET; 28 CARMINE STREET
+1005270072,228 BLEECKER STREET,occupied,occupied,0,2,0,VACANT/Luke's Lobster/Molly's Cupcakes; Dig Inn,228 BLEECKER STREET; 232 BLEECKER STREET
+1005270076,281 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Hoeberman Photo Studio/Youth Advocacy Center,281 AVENUE OF THE AMERICAS
+1005270080,273 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Downing Street Preschool,32 CARMINE STREET
+1005277502,46 CARMINE STREET,occupied,occupied,0,1,0,Enorme (art gallery),46 CARMINE STREET
+1005280076,60 CARMINE STREET,occupied,occupied,0,1,0,Heavenly Market + Deli,58 CARMINE STREET
+1005280077,31 BEDFORD STREET,occupied,occupied,0,3,0,UPKEEP Med Spa; Emily(restaurant); Ama Raw Bar,33 BEDFORD STREET; 35 DOWNING STREET; 39 DOWNING STREET
+1005280078,35 BEDFORD STREET,occupied,occupied,0,1,0,Carta Wine Bar,35 BEDFORD STREET
+1005390009,225 SULLIVAN STREET,occupied,occupied,0,1,0,All'Antico Vinaio(restaurant),225 SULLIVAN STREET
+1005390010,227 SULLIVAN STREET,vacant,vacant,1,0,0,,227 SULLIVAN STREET
+1005390011,229 SULLIVAN STREET,occupied,occupied,0,1,0,Salon G,229 SULLIVAN STREET
+1005390012,231 SULLIVAN STREET,occupied,occupied,0,1,0,Soho Sushi,231 SULLIVAN STREET
+1005390013,235 SULLIVAN STREET,occupied,occupied,0,1,0,Top Thai Greenwich,235 SULLIVAN STREET
+1005390014,90 WEST 3 STREET,occupied,occupied,0,3,0,Triona's On Sullivan (bar); Shade Bar Crepes(restaurant); Springbone Kitchen,237 SULLIVAN STREET; 241 SULLIVAN STREET; 90 WEST 3 STREET
+1005390041,167 BLEECKER STREET,occupied,occupied,0,1,0,Village Lantern(restaurant),167 BLEECKER STREET
+1005390042,169 BLEECKER STREET,occupied,occupied,0,2,0,Super Burrito; The PhysioLab NYC(medical),169 BLEECKER STREET; 201 SULLIVAN STREET
+1005400001,104 MAC DOUGAL STREET,occupied,occupied,0,1,0,NYC Smoke Shop + More/Berlin Doner(restaurant),104 MACDOUGAL STREET
+1005400002,106 MAC DOUGAL STREET,occupied,occupied,0,1,0,Butter smashburgers(restaurant)/VACANT,106 MACDOUGAL STREET
+1005400003,108 MAC DOUGAL STREET,occupied,occupied,0,1,0,Playa Bowls(cafe)/Macdou Cleaners,108 MACDOUGAL STREET
+1005400005,112 MAC DOUGAL STREET,occupied,occupied,0,1,0,Thelewala(restaurant)/Creperie NYC(cafe),112 MACDOUGAL STREET
+1005400006,114 MAC DOUGAL STREET,occupied,occupied,0,1,0,Saigon Shack(restaurant),114 MACDOUGAL STREET
+1005400007,116 MAC DOUGAL STREET,occupied,occupied,0,1,0,The Up + Up(bar)/NYC Ink(tattoo)/Matcha 116(cafe),116 MACDOUGAL STREET
+1005400008,118 MAC DOUGAL STREET,occupied,occupied,0,1,0,Luxor Lounge(bar),118 MACDOUGAL STREET
+1005400009,120 MAC DOUGAL STREET,occupied,occupied,0,1,0,Taqueria El Chato(restaurant)/Mighty Bowl(restaurant)/Van Leeuwen Ice Cream,120 MACDOUGAL STREET
+1005400010,122 MAC DOUGAL STREET,occupied,occupied,0,1,0,MacDougal Street Ale House,122 MACDOUGAL STREET
+1005400011,124 MAC DOUGAL STREET,occupied,occupied,0,1,0,Meskerem(restaurant)/What The Falafel(restaurant),124 MACDOUGAL STREET
+1005400012,126 MAC DOUGAL STREET,occupied,occupied,0,1,0,Surreal Creamery(ice cream)/NYC Bites(restaurant)/Stash Burger(restaurant/Pastagasm(restaurant),126 MACDOUGAL STREET
+1005400013,128 MAC DOUGAL STREET,occupied,occupied,0,1,0,Pommes Frites(restaurant)/VACANT,128 MACDOUGAL STREET
+1005400014,130 MAC DOUGAL STREET,occupied,occupied,0,1,0,NYU School of Law,110 WEST 3 STREET
+1005400023,100 WEST 3 STREET,occupied,occupied,0,2,0,Bings + Noodles(restaurant)/Third Rail Coffee(cafe)/Heavenly Finest Deli; NYU School of Law,240 SULLIVAN STREET; 100 WEST 3 STREET
+1005400035,208 SULLIVAN STREET,occupied,occupied,0,1,0,Sullivan Street Tea + Spice Company,208 SULLIVAN STREET
+1005400039,177 BLEECKER STREET,occupied,occupied,0,1,0,Bleecker Street Smoke + Beer + Lotto,177 BLEECKER STREET
+1005400040,181 BLEECKER STREET,occupied,occupied,0,1,0,Chow House,181 BLEECKER STREET
+1005400041,183 BLEECKER STREET,vacant,vacant,1,0,0,,183 BLEECKER STREET
+1005407501,173 BLEECKER STREET,occupied,occupied,0,2,0,Koke Cafe; Village Tattoo NYC/Easy Grab,173 BLEECKER STREET; 175 BLEECKER STREET
+1005410001,40 WASHINGTON SQUARE S,occupied,occupied,0,1,0,NYU School of Law,40 WASHINGTON SQUARE SOUTH
+1005410033,249 SULLIVAN STREET,occupied,occupied,0,1,0,NYU,249 SULLIVAN STREET
+1005420044,111 MAC DOUGAL STREET,occupied,occupied,0,2,0,Artichoke Pizza; Minetta Tavern,111 MACDOUGAL STREET; 113 MACDOUGAL STREET
+1005420046,109 MAC DOUGAL STREET,occupied,occupied,0,1,0,Off The Wagon(restaurant),109 MACDOUGAL STREET
+1005420047,107 MAC DOUGAL STREET,occupied,occupied,0,1,0,The Grisly Pear,107 MACDOUGAL STREET
+1005420048,105 MAC DOUGAL STREET,vacant,vacant,1,0,0,,105 MACDOUGAL STREET
+1005420049,103 MAC DOUGAL STREET,vacant,vacant,1,0,0,,103 MACDOUGAL STREET
+1005420050,101 MAC DOUGAL STREET,occupied,occupied,0,1,0,Chopped(restaurant)/Chocolate DIP Creperie(restaurant),101 MACDOUGAL STREET
+1005420051,99 MAC DOUGAL STREET,occupied,occupied,0,1,0,The Kati Roll Company(restaurant)/Greenwich Village Comedy Club/Gyro City(restaurant),99 MACDOUGAL STREET
+1005420052,97 MAC DOUGAL STREET,occupied,occupied,0,1,0,Monte's Trattoria,97 MACDOUGAL STREET
+1005420053,95 MAC DOUGAL STREET,occupied,occupied,0,1,0,Bora Bora Smoothie Cafe/Mint Masala(restaurant),95 MACDOUGAL STREET
+1005420058,197 BLEECKER STREET,occupied,occupied,0,1,0,So Good(cafe)/Village Revival Records,197 BLEECKER STREET
+1005420059,199 BLEECKER STREET,occupied,occupied,0,1,0,Greenwich Village Funeral Home,199 BLEECKER STREET
+1005420060,201 BLEECKER STREET,occupied,occupied,0,1,0,Porto Rico Importing Co,201 BLEECKER STREET
+1005420061,203 BLEECKER STREET,occupied,occupied,0,1,0,Descendant of Thieves (clothing),203 BLEECKER STREET
+1005427501,1 MINETTA STREET,occupied,occupied,0,2,0,KazuNori: The Original Hand Roll Bar/Pop Up Grocer/Cafe at Pop Up Grocer; Paris American Club,205 BLEECKER STREET; 1 MINETTA STREET
+1005430010,136 WEST 3 STREET,occupied,occupied,0,1,0,Comedy Cellar,136 WEST 3 STREET
+1005430013,130 WEST 3 STREET,occupied,occupied,0,2,0,The Village Underground(comedy); The Fat Black Pussycat(bar),130 WEST 3 STREET; 132 WEST 3 STREET
+1005430015,122 WEST 3 STREET,occupied,occupied,0,1,0,Minetta Garage,122 WEST 3 STREET
+1005430019,120 WEST 3 STREET,occupied,occupied,0,1,0,Hey Yogurt(cafe)/Me Chicken Rice(restaurant)/Village Psychic,120 WEST 3 STREET
+1005430020,118 WEST 3 STREET,occupied,occupied,0,1,0,Hibachi Lab,118 WEST 3 STREET
+1005430021,116 WEST 3 STREET,occupied,occupied,0,3,0,Mamoun's Falafel(restaurant)/Cafe Reggio; Fabulous Smoke + Vape; Ben's Pizzeria,119 MACDOUGAL STREET; 121 MACDOUGAL STREET; 123 MACDOUGAL STREET
+1005430022,117 MAC DOUGAL STREET,occupied,occupied,0,1,0,Comedy Cellar/Olive Tree Cafe,117 MACDOUGAL STREET
+1005430023,115 MAC DOUGAL STREET,occupied,occupied,0,1,0,Cafe WHA/ Players Theater,115 MACDOUGAL STREET
+1005430028,18 MINETTA LANE,occupied,occupied,0,1,0,Minetta Lane Theater,18 MINETTA LANE
+1005430031,24 MINETTA LANE,vacant,vacant,1,0,0,,24 MINETTA LANE
+1005430042,150 WEST 4 STREET,occupied,occupied,0,1,0,Washington Square Diner(restaurant),150 WEST 4 STREET
+1005430044,146 WEST 4 STREET,occupied,occupied,0,1,0,VACANT/VACANT,146 WEST 4 STREET
+1005430045,142 WEST 4 STREET,occupied,occupied,0,2,0,Sei-Tomoko(salon); W4 Noodle House,142 WEST 4 STREET; 144 WEST 4 STREET
+1005430052,141 MAC DOUGAL STREET,occupied,occupied,0,1,0,Tramps art gallery,39 WASHINGTON SQUARE SOUTH
+1005430053,139 MAC DOUGAL STREET,occupied,occupied,0,2,0,Provincetown Playhouse; NYU Wilf Hall,133 MACDOUGAL STREET; 139 MACDOUGAL STREET
+1005430057,131 MAC DOUGAL STREET,vacant,vacant,1,0,0,,131 MACDOUGAL STREET
+1005430058,129 MAC DOUGAL STREET,occupied,occupied,0,1,0,La Lanterna Di Vittorio(restaurant),129 MACDOUGAL STREET
+1005430059,127 MAC DOUGAL STREET,occupied,occupied,0,1,0,Tokyo Record Bar/Air's Champagne Parlor,127 MACDOUGAL STREET
+1005430060,125 MAC DOUGAL STREET,occupied,occupied,0,1,0,Groove(bar),125 MACDOUGAL STREET
+1005430061,121 WEST 3 STREET,occupied,occupied,0,1,0,West 3rd Gourmet Deli,121 WEST 3 STREET
+1005430062,123 WEST 3 STREET,occupied,occupied,0,1,0,Artistic Pizza(restaurant)/Arvaci Coffee(cafe),123 WEST 3 STREET
+1005430063,125 WEST 3 STREET,occupied,occupied,0,1,0,Brickman's Ace Hardware West Village(hardware),125 WEST 3 STREET
+1005430067,133 WEST 3 STREET,occupied,occupied,0,1,0,Shah's Halal Food(restaurant),133 WEST 3 STREET
+1005520001,340 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Chase Bank,340 AVENUE OF THE AMERICAS
+1005520024,35 WASHINGTON SQUARE W,occupied,occupied,0,1,0,NYU Hayden Hall,33 WASHINGTON SQUARE WEST
+1005520035,147 WEST 4 STREET,occupied,occupied,0,1,0,Dear Strangers(restaurant),147 WEST 4 STREET
+1005520036,149 WEST 4 STREET,occupied,occupied,0,1,0,Mitsuru(restaurant),149 WEST 4 STREET
+1005520053,110 WAVERLY PLACE,occupied,occupied,0,1,0,Babbo(restaurant),110 WAVERLY PLACE
+1005520061,31 WASHINGTON SQUARE W,occupied,occupied,0,1,0,medical,31 WASHINGTON SQUARE WEST
+1005520066,75 WEST WASHINGTON PLCE,occupied,occupied,0,1,0,Blue Hill(restaurant),75 WEST WASHINGTON PLACE
+1005520071,85 WEST WASHINGTON PLCE,occupied,occupied,0,1,0,Pubkey Bar,85 WEST WASHINGTON PLACE
+1005530001,378 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Tashkent Supermarket/VACANT/Smoke Shop,378 AVENUE OF THE AMERICAS
+1005530009,396 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Specrum Store(telecom),396 AVENUE OF THE AMERICAS
+1005530014,56 WEST 8 STREET,occupied,occupied,0,1,0,Corepower Yoga,56 WEST 8 STREET
+1005530015,52 WEST 8 STREET,occupied,occupied,0,1,0,Electric Lady Studios/medical,52 WEST 8 STREET
+1005530038,117 WAVERLY PLACE,occupied,occupied,0,1,0,Standard Realty Associates,117 WAVERLY PLACE
+1005537501,103 WAVERLY PLACE,occupied,occupied,0,1,0,Washington Square Hotel,103 WAVERLY PLACE
+1005537502,171 MAC DOUGAL STREET,occupied,occupied,0,1,0,"Tenth Church of Christ, Scientist",171 MACDOUGAL STREET
+1005720001,402 AVENUE OF THE AMERICAS,occupied,occupied,0,3,0,Andiamo Pizza; Barre3(fitness); Ba Neul Tattoo,402 AVENUE OF THE AMERICAS; 63 WEST 8 STREET; 65 WEST 8 STREET
+1005720002,404 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Bluemercury(skincare),404 AVENUE OF THE AMERICAS
+1005720003,406 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Shun Fa 68 Foot Massage,406 AVENUE OF THE AMERICAS
+1005720004,408 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Above the Market Cafe,408 AVENUE OF THE AMERICAS
+1005720005,410 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Lifethyme Natural Market,410 AVENUE OF THE AMERICAS
+1005720057,27 WEST 8 STREET,occupied,occupied,0,1,0,Karine Kazarian - Greenwich Village(facial spa)/VACANT,27 WEST 8 STREET
+1005720058,29 WEST 8 STREET,occupied,occupied,0,1,0,Atelier New York Women's Store,29 WEST 8 STREET
+1005720059,31 WEST 8 STREET,occupied,occupied,0,1,0,Classic Arepas/Kazumi Omakase/Cocktail Kingdom,31 WEST 8 STREET
+1005720060,33 WEST 8 STREET,vacant,vacant,1,1,0,Core Burn Pilates,33 WEST 8 STREET; 33 WEST 8 STREET
+1005720061,35 WEST 8 STREET,occupied,occupied,0,1,0,Mace (bar),35 WEST 8 STREET
+1005720064,41 WEST 8 STREET,occupied,occupied,0,1,0,Hustler Hollywood(adult entertainment),41 WEST 8 STREET
+1005720065,43 WEST 8 STREET,occupied,occupied,0,1,0,Sendo Sushi,43 WEST 8 STREET
+1005720066,45 WEST 8 STREET,occupied,occupied,0,2,0,Moshava Art (gallery)/VACANT; Moshava Coffee,45 WEST 8 STREET; 47 WEST 8 STREET
+1005720068,49 WEST 8 STREET,occupied,occupied,0,1,0,Renew Body Wellness/New Stellar Nails,49 WEST 8 STREET
+1005720069,51 WEST 8 STREET,vacant,vacant,1,0,0,,51 WEST 8 STREET
+1005720070,53 WEST 8 STREET,occupied,occupied,0,1,0,Members Only(bar),53 WEST 8 STREET
+1005720071,55 WEST 8 STREET,occupied,occupied,0,1,0,Satori Laser(spa),55 WEST 8 STREET
+1005720072,57 WEST 8 STREET,occupied,occupied,0,1,0,All Seasons Body Work,57 WEST 8 STREET
+1005720073,59 WEST 8 STREET,vacant,vacant,1,0,0,,59 WEST 8 STREET
+1005840037,63 BEDFORD STREET,occupied,occupied,0,1,0,Ondine(restaurant),63 BEDFORD STREET
+1005860005,44 BEDFORD STREET,occupied,occupied,0,1,0,Bar Etienne,44 BEDFORD STREET
+1005860030,27 CARMINE STREET,occupied,occupied,0,1,0,Society of St. Charles,27 CARMINE STREET
+1005860032,31 CARMINE STREET,occupied,occupied,0,2,0,The Ivy Coffee + Tea + Bakery/VACANT; Nami Nori West Village,31 CARMINE STREET; 33 CARMINE STREET
+1005860035,35 CARMINE STREET,vacant,vacant,1,0,0,,35 CARMINE STREET
+1005860036,37 CARMINE STREET,occupied,occupied,0,1,0,Gin-Mar Printing/Nightingale(bar),37 CARMINE STREET
+1005860037,39 CARMINE STREET,occupied,occupied,0,1,0,residential,39 CARMINE STREET
+1005860038,41 CARMINE STREET,occupied,occupied,0,2,0,Sullaluna Bookshop +Bistrot/Centric NY; Berimbau Brazilian Table,41 CARMINE STREET; 43 CARMINE STREET
+1005860040,45 CARMINE STREET,occupied,occupied,0,1,0,residential,45 CARMINE STREET
+1005860042,49 CARMINE STREET,occupied,occupied,0,1,0,The Grey Dog(restaurant),49 CARMINE STREET
+1005860044,48 BEDFORD STREET,occupied,occupied,0,1,0,The Village Tavern,48 BEDFORD STREET
+1005860057,10 MORTON STREET,vacant,vacant,1,0,0,,10 MORTON STREET
+1005860061,270 BLEECKER STREET,vacant,vacant,1,1,0,Morton + Bleeker Cleaner Inc,270 BLEECKER STREET; 4 MORTON STREET
+1005860062,268 BLEECKER STREET,vacant,vacant,1,0,0,,268 BLEECKER STREET
+1005860063,266 BLEECKER STREET,occupied,occupied,0,1,0,Karma Nepal Crafts,266 BLEECKER STREET
+1005860064,264 BLEECKER STREET,occupied,occupied,0,1,0,Kerber's Farm,264 BLEECKER STREET
+1005860065,262 BLEECKER STREET,occupied,occupied,0,1,0,Pesce Pasta Trattoria,262 BLEECKER STREET
+1005860066,260 BLEECKER STREET,occupied,occupied,0,1,0,Faicco's Italian Specialties,260 BLEECKER STREET
+1005867501,1 LEROY STREET,occupied,occupied,0,2,0,Murray's Cheese; Murray's Cheese,250 BLEECKER STREET; 254 BLEECKER STREET
+1005870001,60 BEDFORD STREET,occupied,occupied,0,3,0,Dauphinette (clothing); R+S Bedford Laundry; Breakfast by Salt's Cure(restaurant),60 BEDFORD STREET; 62 BEDFORD STREET; 27 MORTON STREET
+1005870007,72 BEDFORD STREET,occupied,occupied,0,1,0,Zimmi's (restaurant),72 BEDFORD STREET
+1005870016,14 COMMERCE STREET,vacant,vacant,1,0,0,,62 7 AVENUE SOUTH
+1005870020,57 7 AVENUE,occupied,occupied,0,1,0,Romae Cucina Italo Argentina (restaurant),57 7 AVENUE SOUTH
+1005870021,284 BLEECKER STREET,occupied,occupied,0,1,0,Caliente Cab Co,61 7 AVENUE SOUTH
+1005870024,282 BLEECKER STREET,occupied,occupied,0,1,0,Torizaku(restaurant),282 BLEECKER STREET
+1005870025,280 BLEECKER STREET,occupied,occupied,0,1,0,Salt Hank's(restaurant),280 BLEECKER STREET
+1005870026,272 BLEECKER STREET,occupied,occupied,0,3,0,Bleecker Farm/Emack + Bolio's (ice cream); John's Pizzeria; John's Pizzeria,272 BLEECKER STREET; 276 BLEECKER STREET; 278 BLEECKER STREET
+1005870030,51 7 AVENUE,vacant,vacant,1,1,0,7th Heaven Hair Salon/Gifted NYC,51 7 AVENUE SOUTH; 55 7 AVENUE SOUTH
+1005870046,53 BARROW STREET,occupied,occupied,0,1,0,Sushi Nakazawa(restaurant),23 COMMERCE STREET
+1005870056,74 7 AVENUE SOUTH,occupied,occupied,0,2,0,St.George Boulangerie + Wine Bar; St.George Boulangerie + Wine Bar,74 7 AVENUE SOUTH; 76 7 AVENUE SOUTH
+1005877502,13 MORTON STREET,vacant,vacant,2,0,0,,47 7 AVENUE SOUTH; 49 7 AVENUE SOUTH
+1005880003,86 BEDFORD STREET,occupied,occupied,0,1,0,The Eighty Six,86 BEDFORD STREET
+1005880006,90 BEDFORD STREET,occupied,occupied,0,1,0,The Little Owl,90 BEDFORD STREET
+1005880018,42 GROVE STREET,occupied,occupied,0,1,0,Buvette,42 GROVE STREET
+1005880022,310 BLEECKER STREET,occupied,occupied,0,1,0,MiGarba NYC(restaurant),310 BLEECKER STREET
+1005880023,308 BLEECKER STREET,occupied,occupied,0,1,0,Versani (jewelry),308 BLEECKER STREET
+1005880024,306 BLEECKER STREET,occupied,occupied,0,1,0,CandyKing New York,306 BLEECKER STREET
+1005880025,304 BLEECKER STREET,occupied,occupied,0,1,0,Joe + The Juice,304 BLEECKER STREET
+1005880028,298 BLEECKER STREET,occupied,occupied,0,1,0,Chip City,298 BLEECKER STREET
+1005880036,46 BARROW STREET,occupied,occupied,0,1,0,Greenwich House Music School,46 BARROW STREET
+1005880045,120 CHRISTOPHER STREET,occupied,occupied,0,2,0,Red Paper Clip(restaurant)/Benji's Buns(bakery); North Fork(restaurant),120 CHRISTOPHER STREET; 122 CHRISTOPHER STREET
+1005880047,118 CHRISTOPHER STREET,occupied,occupied,0,1,0,Village Square Pizza/The Beer Garage,118 CHRISTOPHER STREET
+1005880050,112 CHRISTOPHER STREET,occupied,occupied,0,1,0,The Flowery Dispensary West Village,112 CHRISTOPHER STREET
+1005880054,100 CHRISTOPHER STREET,occupied,occupied,0,2,0,Talea Beer Co; L'Industrie Pizzeria,102 CHRISTOPHER STREET; 104 CHRISTOPHER STREET
+1005880057,98 CHRISTOPHER STREET,occupied,occupied,0,1,0,Pride Wine + Spirits/Christopher Munch Shop(convenience),98 CHRISTOPHER STREET
+1005880058,96 CHRISTOPHER STREET,occupied,occupied,0,1,0,Bleecker Trading,96 CHRISTOPHER STREET
+1005880059,94 CHRISTOPHER STREET,occupied,occupied,0,1,0,Bleecker Trading,94 CHRISTOPHER STREET
+1005880061,326 BLEECKER STREET,occupied,occupied,0,1,0,Rhythm Zero West Village(cafe),326 BLEECKER STREET
+1005880062,324 BLEECKER STREET,vacant,vacant,1,0,0,,324 BLEECKER STREET
+1005880066,316 BLEECKER STREET,occupied,occupied,0,1,0,Ranger Station(perfume retail),316 BLEECKER STREET
+1005880067,43 GROVE STREET,occupied,occupied,0,1,0,Angel's Share (bar),45 GROVE STREET
+1005887501,312 BLEECKER STREET,occupied,occupied,0,2,0,SEE Eyewear; I Sodi (restaurant),312 BLEECKER STREET; 314 BLEECKER STREET
+1005890002,239 BLEECKER STREET,occupied,occupied,0,1,0,Ten Ichi Mart + Deli (Japanese Grocery),239 BLEECKER STREET
+1005890003,241 BLEECKER STREET,occupied,occupied,0,1,0,Lotto.com Players Cafe,241 BLEECKER STREET
+1005890004,243 BLEECKER STREET,occupied,occupied,0,1,0,Paticceria Rocco,243 BLEECKER STREET
+1005890005,245 BLEECKER STREET,occupied,occupied,0,1,0,Juice Generation,245 BLEECKER STREET
+1005890006,247 BLEECKER STREET,occupied,occupied,0,1,0,Colorful Natalie(clothing),247 BLEECKER STREET
+1005890007,249 BLEECKER STREET,occupied,occupied,0,1,0,an.mé - ahn-may(collectibles),249 BLEECKER STREET
+1005890009,253 BLEECKER STREET,occupied,occupied,0,1,0,Vannest Swedish Candy,253 BLEECKER STREET
+1005890010,255 BLEECKER STREET,occupied,occupied,0,1,0,Tacombi(restaurant),255 BLEECKER STREET
+1005890012,30 CORNELIA STREET,occupied,occupied,0,1,0,Cornelia Laundromat/Aperitivo Bar,30 CORNELIA STREET
+1005890013,28 CORNELIA STREET,occupied,occupied,0,1,0,Palma(restaurant),28 CORNELIA STREET
+1005890017,20 CORNELIA STREET,occupied,occupied,0,2,0,Dell'Anima(restaurant)/Le Gigot(restaurant); A Ti (restaurant),18 CORNELIA STREET; 20 CORNELIA STREET
+1005890028,331 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,City MD West Village Urgent Care,331 AVENUE OF THE AMERICAS
+1005890030,327 AVENUE OF THE AMERICAS,vacant,vacant,1,0,0,,327 AVENUE OF THE AMERICAS
+1005890031,323 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,IFC Center,323 AVENUE OF THE AMERICAS
+1005890033,321 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Fay Da Bakery,321 AVENUE OF THE AMERICAS
+1005890034,319 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Green Deli and Grill,319 AVENUE OF THE AMERICAS
+1005890035,317 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,6th Avenue Smoke Shop,317 AVENUE OF THE AMERICAS
+1005890036,315 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,La Vid Wine and Spirits,315 AVENUE OF THE AMERICAS
+1005890037,313 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Adobo Mexican Grill,313 AVENUE OF THE AMERICAS
+1005890038,311 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Talkin' Tacos West Village,311 AVENUE OF THE AMERICAS
+1005890040,307 AVENUE OF AMERICAS,vacant,vacant,1,0,0,,307 AVENUE OF THE AMERICAS
+1005890041,305 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Karachi Kabab Boiz,305 AVENUE OF THE AMERICAS
+1005890043,301 AVENUE OF THE AMERICAS,occupied,occupied,0,3,0,Carvel/Cinnabon/Auntie Anne's; Fat Ronnie's Burger Bar; Cheese Wheel Pastas (restaurant),301 AVENUE OF THE AMERICAS; 303 AVENUE OF THE AMERICAS; 5 CARMINE STREET
+1005890045,7 CARMINE STREET,occupied,occupied,0,1,0,Bagels on the Square/Joes Pizza,7 CARMINE STREET
+1005890046,11 CARMINE STREET,occupied,occupied,0,1,0,Skinny Louie/Roman Forum,11 CARMINE STREET
+1005890047,13 CARMINE STREET,occupied,occupied,0,1,0,Qahwah House,13 CARMINE STREET
+1005890048,233 BLEECKER STREET,occupied,occupied,0,4,0,Venchi Chocolate Bleecker St; Kebab Express(restaurant); Kebab Express(restaurant); Verizon(telecom),233 BLEECKER STREET; 233L BLEECKER STREET; 235 BLEECKER STREET; 237 BLEECKER STREET
+1005897501,2 CORNELIA STREET,occupied,occupied,0,1,0,Chanta Casa De Empanadas/Superior $1 Pizza,333 AVENUE OF THE AMERICAS
+1005900001,257 BLEECKER STREET,occupied,occupied,0,2,0,Smoke Shop + CBD Outlet; Arcane Estate Coffee,257 BLEECKER STREET; 37 CORNELIA STREET
+1005900002,259 BLEECKER STREET,vacant,vacant,1,1,0,VACANT/VACANT/QB House Tokyo West Village (barber),259 BLEECKER STREET; 263 BLEECKER STREET
+1005900007,269 BLEECKER STREET,occupied,occupied,0,1,0,Neighborhood Church,269 BLEECKER STREET
+1005900008,271 BLEECKER STREET,occupied,occupied,0,1,0,Little Charli,271 BLEECKER STREET
+1005900009,273 BLEECKER STREET,vacant,vacant,1,0,0,,273 BLEECKER STREET
+1005900010,275 BLEECKER STREET,occupied,occupied,0,1,0,Aoka Matcha/Pink Treezzz(tobacco shop),275 BLEECKER STREET
+1005900011,277 BLEECKER STREET,vacant,vacant,1,1,0,Wick + Pour (candlemaking school),277 BLEECKER STREET; 32 JONES STREET
+1005900020,16 JONES STREET,occupied,occupied,0,1,0,Greenwich House Pottery,16 JONES STREET
+1005900029,168 WEST 4 STREET,occupied,occupied,0,1,0,Tio Pepe Restaurant,168-170 WEST 4 STREET
+1005900031,166 WEST 4 STREET,occupied,occupied,0,1,0,Burrito Loco Mexical Grill(restaurant),166 WEST 4 STREET
+1005900032,162 WEST 4 STREET,occupied,occupied,0,3,0,Tacos 1986 West Village(restaurant)/Kees(bar)/Mixteca(bar); Poke Rice(restaurant); Poke Rice(restaurant),1 CORNELIA STREET; 162 WEST 4 STREET; 164 WEST 4 STREET
+1005900045,29 CORNELIA STREET,occupied,occupied,0,1,0,Sip + Guzzle(bar),29 CORNELIA STREET
+1005900049,281 BLEECKER STREET,occupied,occupied,0,1,0,Blind Tiger(bar),281 BLEECKER STREET
+1005900050,283 BLEECKER STREET,occupied,occupied,0,1,0,Gandhi Cafe/Insomnia Cookies,283 BLEECKER STREET
+1005900051,285 BLEECKER STREET,occupied,occupied,0,1,0,Ottomanelli + Sons Meat Market,285 BLEECKER STREET
+1005900052,287 BLEECKER STREET,vacant,vacant,1,0,0,,287 BLEECKER STREET
+1005900053,289 BLEECKER STREET,occupied,occupied,0,1,0,The Noortwyck(restaurant),289 BLEECKER STREET
+1005900055,73 7 AVENUE SOUTH,vacant,vacant,1,1,0,Taco Mahal,73 7 AVENUE SOUTH; 33 BARROW STREET
+1005900056,27 BARROW STREET,occupied,occupied,0,1,0,Greenwich House/Greenwich House Theater/Barrow Street Nursery,27 BARROW STREET
+1005900064,15 BARROW STREET,occupied,occupied,0,1,0,Barrow Street Ale House,15 BARROW STREET
+1005900073,182 WEST 4 STREET,occupied,occupied,0,2,0,The Parkgate(bar); Moon Sheen Tattoo/West 4th Convenience(smoke shop),182 WEST 4 STREET; 184 WEST 4 STREET
+1005900075,5 JONES STREET,occupied,occupied,0,1,0,Record Runner/Florence Prime Meat Market,5 JONES STREET
+1005900077,9 JONES STREET,vacant,vacant,1,0,0,,9 JONES STREET
+1005900084,23 JONES STREET,occupied,occupied,0,1,0,Jones Street Wine,23 JONES STREET
+1005907502,9 BARROW STREET,occupied,occupied,0,3,0,Sushi Kai - West Village; Boho Karaoke; The Spaniard(restaurant),11 BARROW STREET; 186 WEST 4 STREET; 190 WEST 4 STREET
+1005910002,301 BLEECKER STREET,occupied,occupied,0,1,0,Zen Clairvoyant Gift Shop,301 BLEECKER STREET
+1005910003,303 BLEECKER STREET,occupied,occupied,0,2,0,West Village Finest Deli; West Village Finest Deli,84 7 AVENUE SOUTH; 303 BLEECKER STREET
+1005910004,305 BLEECKER STREET,occupied,occupied,0,2,0,Midnight Spaghetti; Suprema Provisions(restaurant),88 7 AVENUE SOUTH; 305 BLEECKER STREET
+1005910006,309 BLEECKER STREET,occupied,occupied,0,2,0,Reiss- West Village; Reiss- West Village(clothing),309 BLEECKER STREET; 311 BLEECKER STREET
+1005910009,315 BLEECKER STREET,occupied,occupied,0,2,0,Hungry Ghost Coffee; Officina 1397(store),315 BLEECKER STREET; 50 GROVE STREET
+1005910010,52 GROVE STREET,occupied,occupied,0,4,0,Bar Pisellino; Officina Del Bere 1397; Playhouse; Bar Pisellino(bar),92 7 AVENUE SOUTH; 98 7 AVENUE SOUTH; 100 7 AVENUE SOUTH; 52 GROVE STREET
+1005910017,97 7 AVENUE SOUTH,occupied,occupied,0,1,0,Boucherie West Village,99 7 AVENUE SOUTH
+1005910019,101 7 AVENUE SOUTH,occupied,occupied,0,1,0,Two Boots Pizza West Village,101 7 AVENUE SOUTH
+1005910022,74 GROVE STREET,occupied,occupied,0,2,0,NA(Chase Bank); Chase Bank,74 GROVE STREET; 204 WEST 4 STREET
+1005910026,194 WEST 4 STREET,occupied,occupied,0,1,0,Gristedes Supermarket,3 SHERIDAN SQUARE
+1005910033,16 BARROW STREET,occupied,occupied,0,1,0,All'Antico Vinaio(restaurant),89 7 AVENUE SOUTH
+1005910034,18 BARROW STREET,vacant,vacant,1,0,0,,87 7 AVENUE SOUTH
+1005910040,317 BLEECKER STREET,occupied,occupied,0,5,0,Nati Boutique Bleecker(clothing); Mure and Grand (accessories retail); Omakase Room; Blink Lash Club; Via Carota (restaurant),317 BLEECKER STREET; 319 BLEECKER STREET; 321 BLEECKER STREET; 321 BLEECKER STREET; 51 GROVE STREET
+1005910043,323 BLEECKER STREET,occupied,occupied,0,2,0,Mama's Too Pizzeria; Baya Bar Acai + Smoothie Shop,323 BLEECKER STREET; 325 BLEECKER STREET
+1005910045,327 BLEECKER STREET,demolished,demolished,0,0,2,,327 BLEECKER STREET; 88 CHRISTOPHER STREET
+1005910046,86 CHRISTOPHER STREET,occupied,occupied,0,1,0,Cueva (clothing),86 CHRISTOPHER STREET
+1005910047,84 CHRISTOPHER STREET,occupied,occupied,0,1,0,London Fetish(adult entertainment store),84 CHRISTOPHER STREET
+1005910048,82 CHRISTOPHER STREET,occupied,occupied,0,1,0,Janie's Life Changing Baked Goods,82 CHRISTOPHER STREET
+1005910051,61 GROVE STREET,occupied,occupied,0,2,0,Yara(salon); Grove Street Social,76 CHRISTOPHER STREET; 61 GROVE STREET
+1005910052,74 CHRISTOPHER STREET,occupied,occupied,0,2,0,Andy's Deli; Milk Bar,106 7 AVENUE SOUTH; 74 CHRISTOPHER STREET
+1005910053,108 7 AVENUE SOUTH,occupied,occupied,0,2,0,QQ Nails & Spa; QQ Nails + Spa,108 7 AVENUE SOUTH; 72 CHRISTOPHER STREET
+1005910054,110 7 AVENUE SOUTH,occupied,occupied,0,2,0,Village Cigars; Mamali NYC(bar),110 7 AVENUE SOUTH; 70 CHRISTOPHER STREET
+1005910060,59 GROVE STREET,occupied,occupied,0,1,0,Marie's Crisis,59 GROVE STREET
+1005910061,57 GROVE STREET,occupied,occupied,0,1,0,Arthur's Tavern,57 GROVE STREET
+1005910062,55 GROVE STREET,occupied,occupied,0,1,0,Little Own The Townhouse (event space),55 GROVE STREET
+1005920017,104 WEST WASHINGTON PLCE,occupied,occupied,0,1,0,Wicked Ways Barbershop,104 WEST WASHINGTON PLACE
+1005920018,361 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,West 4th Marketplace,361 AVENUE OF THE AMERICAS
+1005920021,355 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Grace Beauty Bar,355 AVENUE OF THE AMERICAS
+1005920022,353 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Burgerhead West Village,353 AVENUE OF THE AMERICAS
+1005920023,351 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Village Bazaar,351 AVENUE OF THE AMERICAS
+1005920024,349 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Tattoo4u NYC,349 AVENUE OF THE AMERICAS
+1005920027,161 WEST 4 STREET,occupied,occupied,0,1,0,Hamlet's Vintage(clothing),161 WEST 4 STREET
+1005920028,163 WEST 4 STREET,occupied,occupied,0,1,0,West 4 Tattoo,163 WEST 4 STREET
+1005920029,165 WEST 4 STREET,occupied,occupied,0,3,0,The Four-Faced Liar(bar); Pink Pussy Cat(adult entertainment); Music Inn,165 WEST 4 STREET; 167 WEST 4 STREET; 169 WEST 4 STREET
+1005920032,171 WEST 4 STREET,occupied,occupied,0,1,0,Coppola Cafe/Village Vape + Cigar,171 WEST 4 STREET
+1005920034,175 WEST 4 STREET,occupied,occupied,0,1,0,Bedford Vintage(clothing),175 WEST 4 STREET
+1005920036,179 WEST 4 STREET,occupied,occupied,0,1,0,Down the Hatch(bar)/West Village Exotics(smoke shop),177-179 WEST 4 STREET
+1005920037,181 WEST 4 STREET,occupied,occupied,0,1,0,Lin + Daughters(restaurant)/Psychic Anastasia,181 WEST 4 STREET
+1005920048,96 GROVE STREET,occupied,occupied,0,1,0,Joseph Leonard (restaurant),170 WAVERLY PLACE
+1005920066,375 AVENUE OF THE AMERICAS,occupied,occupied,0,2,0,Taj Jewelry/NY Gifts/Uni K Wax Studio/Bank of America; Hong Kong Tailors/Carlo Marco Studio(salon),375 AVENUE OF THE AMERICAS; 136 WAVERLY PLACE
+1005920068,373 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Elegant Nails + Spa,373 AVENUE OF THE AMERICAS
+1005920072,109 WEST WASHINGTON PLCE,occupied,occupied,0,1,0,Academy of St. Joseph,111 WEST WASHINGTON PLACE
+1005920075,115 WEST WASHINGTON PLCE,occupied,occupied,0,1,0,medical,115 WEST WASHINGTON PLACE
+1005930012,8 CHRISTOPHER STREET,occupied,occupied,0,1,0,Pieces Bar,8 CHRISTOPHER STREET
+1005930013,403 AVENUE OF THE AMERICAS,vacant,vacant,1,4,0,Chipotle/VACANT; Casey's Flower Studio; Olio E Piu(restaurant)/Maya Salon and Spa/Tue Thai Food; Cohen's Fashion Optical,403 AVENUE OF THE AMERICAS; 405 AVENUE OF THE AMERICAS; 1 GREENWICH AVENUE; 3 GREENWICH AVENUE; 5 GREENWICH AVENUE
+1005930022,399 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Askili Orchard/Village Dental Medicine,401 AVENUE OF THE AMERICAS
+1005930026,389 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Club Pilates,389 AVENUE OF THE AMERICAS
+1005930027,387 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,All Seasons Spa,387 AVENUE OF THE AMERICAS
+1005930028,385 AVENUE OF THE AMERICAS,occupied,occupied,0,1,0,Waverly Restaurant,385 AVENUE OF THE AMERICAS
+1005930041,22 CHRISTOPHER STREET,occupied,occupied,0,1,0,IAIA Instite of Arab and Islamic Art(cultural),22 CHRISTOPHER STREET
+1005930042,20 CHRISTOPHER STREET,occupied,occupied,0,1,0,Fonty's Deli + Dukaan,20 CHRISTOPHER STREET
+1005930043,18 CHRISTOPHER STREET,occupied,occupied,0,1,0,Le Figue (jewelry),18 CHRISTOPHER STREET
+1005930045,14 CHRISTOPHER STREET,occupied,occupied,0,1,0,Petite Boucherie(restaurant),14 CHRISTOPHER STREET
+1005937501,10 CHRISTOPHER STREET,occupied,occupied,0,1,0,Wistaria Nail Spa/Leffot(shoes),10 CHRISTOPHER STREET
+1005937502,147 WAVERLY PLACE,occupied,occupied,0,1,0,NA-office,153 WAVERLY PLACE
+1006100027,172 WAVERLY PLACE,occupied,occupied,0,1,0,Jeffrey's Grocery(restaurant)/Radiant Cafe + Wine Bar,172 WAVERLY PLACE
+1006100028,35 CHRISTOPHER STREET,occupied,occupied,0,1,0,Jack's Barber Shop/Maro Juice Bar and Deli,35 CHRISTOPHER STREET
+1006100030,39 CHRISTOPHER STREET,vacant,vacant,1,0,0,,39 CHRISTOPHER STREET
+1006100064,9 CHRISTOPHER STREET,occupied,occupied,0,1,0,VACANT/VACANT,9 CHRISTOPHER STREET
+1006100071,23 CHRISTOPHER STREET,occupied,occupied,0,1,0,J Mueser(clothing),23 CHRISTOPHER STREET
+1006190033,330 BLEECKER STREET,occupied,occupied,0,3,0,La Ligne(clothing)/Annie Bing(clothing)/BedHead PJs/Way Forward; Madman Espresso + Bakery; Doviana (jewelry),330 BLEECKER STREET; 332 BLEECKER STREET; 334 BLEECKER STREET
+1006190039,107 CHRISTOPHER STREET,occupied,occupied,0,2,0,Mia Amour Nail + Spa; McNulty's Tea + Coffee,107 CHRISTOPHER STREET; 109 CHRISTOPHER STREET
+1006190041,111 CHRISTOPHER STREET,occupied,occupied,0,1,0,The Leather Man/Jack's Barbershop,111 CHRISTOPHER STREET
+1006190042,113 CHRISTOPHER STREET,occupied,occupied,0,1,0,Stick Stone + Bone(metaphysical retail)/Numi Global Curiosities,113 CHRISTOPHER STREET
+1006190044,117 CHRISTOPHER STREET,occupied,occupied,0,1,0,Kawaii Cafe/Simplified Cleaner,117 CHRISTOPHER STREET
+1006190045,119 CHRISTOPHER STREET,occupied,occupied,0,1,0,Sushi Counter/Gooey on the Inside(bakery),119 CHRISTOPHER STREET
+1006190046,121 CHRISTOPHER STREET,occupied,occupied,0,1,0,Lucille Lortel Theatre,121 CHRISTOPHER STREET
+1006190078,81 CHRISTOPHER STREET,occupied,occupied,0,1,0,St. John's Lutheran Church,81 CHRISTOPHER STREET
+1006190080,83 CHRISTOPHER STREET,occupied,occupied,0,1,0,unknown(part of church),83 CHRISTOPHER STREET
+1006190081,85 CHRISTOPHER STREET,occupied,occupied,0,1,0,Christopher Cleaners/Local Hoops(sporting goods store),85 CHRISTOPHER STREET
+1006190082,87 CHRISTOPHER STREET,occupied,occupied,0,1,0,Matchaful(cafe)/Clever Alice(clothing),87 CHRISTOPHER STREET
+1006190083,89 CHRISTOPHER STREET,occupied,occupied,0,1,0,Surreal Skincare,89 CHRISTOPHER STREET
+1006190084,91 CHRISTOPHER STREET,occupied,occupied,0,1,0,Wooftown(pet supply retail),91 CHRISTOPHER STREET
+1006197501,115 CHRISTOPHER STREET,occupied,occupied,0,1,0,Dandelion (restaurant),115 CHRISTOPHER STREET
+1005270092,29 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005280036,38 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005400034,210 SULLIVAN STREET,"residential, open space, or other",residential,,,,,
+1005520052,112 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005530041,123 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005860006,34 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860016,14 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860017,12 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860031,29 CARMINE STREET,"residential, open space, or other",parking/vacant land/other,,,,,
+1005860072,7 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860073,9 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860081,25 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005880037,48 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880069,41 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880079,19 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880082,100 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005890014,26 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005900014,28 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900038,15 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005900048,33 CORNELIA STREET,"residential, open space, or other",office,,,,,
+1005920039,183 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005920042,84 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005920044,88 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005270010,32 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270012,30 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270013,26 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270084,13 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270085,15 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270087,19 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270088,21 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270089,23 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005930004,9 GAY STREET,"residential, open space, or other",residential,,,,,
+1005930048,14 GAY STREET,"residential, open space, or other",parking/vacant land/other,,,,,
+1005270091,27 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005280033,44 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005280035,40 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005397501,209 SULLIVAN STREET,"residential, open space, or other",residential,,,,,
+1005437501,135 WEST 3 STREET,"residential, open space, or other",residential,,,,,
+1005527503,135 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005530044,127 WAVERLY PLACE,"residential, open space, or other",parking/vacant land/other,,,,,
+1005820032,41 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005820034,39 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005870011,24 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870036,54 7 AVENUE SOUTH,"residential, open space, or other",residential,,,,,
+1005880007,22 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880030,36 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880038,50 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880081,17 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005887502,84 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005900061,19 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005900083,21 JONES STREET,"residential, open space, or other",residential,,,,,
+1005907501,17 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005910036,22 BARROW STREET,"residential, open space, or other",office,,,,,
+1005927502,150 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005930044,16 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,
+1005260018,200 BLEECKER STREET,"residential, open space, or other",institutional,,,,,
+1005260020,196 BLEECKER STREET,"residential, open space, or other",institutional,,,,,
+1005270016,22-24 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270086,17 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270090,25 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005270093,31 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005287503,42 DOWNING STREET,"residential, open space, or other",residential,,,,,
+1005390008,223 SULLIVAN STREET,"residential, open space, or other",residential,,,,,
+1005390044,207 SULLIVAN STREET,"residential, open space, or other",residential,,,,,
+1005400024,230 SULLIVAN STREET,"residential, open space, or other",residential,,,,,
+1005400025,224 SULLIVAN STREET,"residential, open space, or other",residential,,,,,
+1005400028,220 SULLIVAN STREET,"residential, open space, or other",residential,,,,,
+1005420011,25 MINETTA LANE,"residential, open space, or other",residential,,,,,
+1005420018,14 MINETTA STREET,"residential, open space, or other",residential,,,,,
+1005420019,12 MINETTA STREET,"residential, open space, or other",residential,,,,,
+1005420025,290 AVENUE OF THE AMERICAS,"residential, open space, or other",residential,,,,,
+1005420034,5 MINETTA STREET,"residential, open space, or other",residential,,,,,
+1005420036,9 MINETTA STREET,"residential, open space, or other",residential,,,,,
+1005420040,17 MINETTA STREET,"residential, open space, or other",residential,,,,,
+1005420041,5 MINETTA LANE,"residential, open space, or other",residential,,,,,
+1005420042,3 MINETTA LANE,"residential, open space, or other",residential,,,,,
+1005420043,1 MINETTA LANE,"residential, open space, or other",residential,,,,,
+1005430027,16 MINETTA LANE,"residential, open space, or other",residential,,,,,
+1005430048,136 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005430050,134 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005430051,132 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005520032,141 WEST 4 STREET,"residential, open space, or other",institutional,,,,,
+1005520033,143 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005520034,145 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005520047,122 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005520048,120 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005520050,116 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005520051,114 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005520054,108 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005520148,118 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005527502,106 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005527505,133 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005530033,107 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005530034,109 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005530035,111 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005530036,113 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005530037,115 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005530039,119 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005530040,121 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005820031,40 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005830029,59 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005830038,28 7 AVENUE SOUTH,"residential, open space, or other",office,,,,,
+1005840029,77 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005840031,75 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005840032,73 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005840033,71 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005840034,69 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005840035,67 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005840036,65 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005840061,79 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005850029,85 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005860001,36 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005860002,38 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005860003,40 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005860004,42 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005860007,32 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860008,30 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860009,26 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860011,22 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860013,20 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860014,18 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860015,16 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860043,46 BEDFORD STREET,"residential, open space, or other",office,,,,,
+1005860055,16 MORTON STREET,"residential, open space, or other",residential,,,,,
+1005860056,14 MORTON STREET,"residential, open space, or other",residential,,,,,
+1005860059,8 MORTON STREET,"residential, open space, or other",residential,,,,,
+1005860060,6 MORTON STREET,"residential, open space, or other",residential,,,,,
+1005860074,11 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860075,13 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860076,15 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860079,21 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860080,23 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005860105,36 LEROY STREET,"residential, open space, or other",residential,,,,,
+1005870003,64 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005870004,66 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005870005,68 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005870006,70 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005870009,28 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870010,26 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870012,20 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870014,18 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870015,16 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870028,5 MORTON STREET,"residential, open space, or other",residential,,,,,
+1005870029,7 MORTON STREET,"residential, open space, or other",residential,,,,,
+1005870037,48 7 AVENUE SOUTH,"residential, open space, or other",office,,,,,
+1005870043,63 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870044,59 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870049,51 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870050,49 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870051,47 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870052,45 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870053,43 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870054,41 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870055,39 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005870062,9 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870063,11 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870064,13 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870065,15 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005870066,17 COMMERCE STREET,"residential, open space, or other",residential,,,,,
+1005877501,76 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005880002,58 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880004,88 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005880009,26 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880011,28 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880012,30 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880013,32 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880014,34 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880015,36 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880016,38 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880017,40 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880032,38 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880033,40 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880034,42 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880035,44 BARROW STREET,"residential, open space, or other",institutional,,,,,
+1005880039,52 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880040,54 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880041,56 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005880042,102 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005880043,104 BEDFORD STREET,"residential, open space, or other",residential,,,,,
+1005880051,106 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,
+1005880071,33 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880074,31 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880075,29 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880076,27 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880077,25 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005880078,23 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005890008,251 BLEECKER STREET,"residential, open space, or other",residential,,,,,
+1005890011,32 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005890044,5A CARMINE STREET,"residential, open space, or other",residential,,,,,
+1005890104,5C CARMINE STREET,"residential, open space, or other",residential,,,,,
+1005890144,5B CARMINE STREET,"residential, open space, or other",residential,,,,,
+1005900013,30 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900015,26 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900016,22 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900018,20 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900019,18 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900021,14 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900022,12 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900025,8 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900026,6 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900033,5 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005900037,13 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005900041,21 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005900042,23 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005900043,25 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005900059,25 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005900060,23 BARROW STREET,"residential, open space, or other",residential,,,,,
+1005900076,7 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900078,11 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900079,13 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900081,17 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900082,19 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900085,25 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900086,27 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900087,29 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900088,31 JONES STREET,"residential, open space, or other",residential,,,,,
+1005900149,35 CORNELIA STREET,"residential, open space, or other",residential,,,,,
+1005910049,78 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,
+1005920035,177 WEST 4 STREET,"residential, open space, or other",residential,,,,,
+1005920045,90 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005920046,92 GROVE STREET,"residential, open space, or other",residential,,,,,
+1005920049,168 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920050,164 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920052,160 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920054,158 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920055,156 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920056,154 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920057,152 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920060,146 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920061,144 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920062,140 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005920063,138 WAVERLY PLACE,"residential, open space, or other",institutional,,,,,
+1005920071,365 AVENUE OF THE AMERICAS,"residential, open space, or other",institutional,,,,,
+1005930001,137 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005930002,139 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005930005,11 GAY STREET,"residential, open space, or other",residential,,,,,
+1005930006,13 GAY STREET,"residential, open space, or other",residential,,,,,
+1005930007,15 GAY STREET,"residential, open space, or other",residential,,,,,
+1005930008,17 GAY STREET,"residential, open space, or other",residential,,,,,
+1005930029,143 WAVERLY PLACE,"residential, open space, or other",residential,,,,,
+1005930036,24 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,
+1005930047,16 GAY STREET,"residential, open space, or other",residential,,,,,
+1005930049,12 GAY STREET,"residential, open space, or other",residential,,,,,
+1005930051,165 WAVERLY PLACE,"residential, open space, or other",institutional,,,,,
+1006100068,17 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,
+1006100072,25 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,
+1006100075,27 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,
+1006190077,79 CHRISTOPHER STREET,"residential, open space, or other",residential,,,,,

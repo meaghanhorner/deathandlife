@@ -107,13 +107,12 @@ Jacobs expected the mix of old and new buildings to supply a mix of high and low
 Though rents are not public record, several have been documented on Vanishing New York and in articles in the New York Times, establishing a link between businesses that have closed and the surge in rents.
 
 <!-- svg: chart-k -->
-- #### Second Childhood, a store specializing in antique toys, closed in 2008 after a rent raise from $7,000/month to $15,000/month.(source)
-
-- #### Nusraty Afghan Imports moved from Bleecker Street to Christopher Street in 2008 after the rent was raised from $7,000 to $45,000/month.(NYTimes) The store closed for good in 2020.
-- #### Rocco Ristorante closed in 2012, after the rent was raised from $8,000/month to $18,000/month(source)
-- #### Arleen Bowman, a local designer's boutique, closed in 2012 after the rent was raised from $2,500 to $35,000.(NYTimes)
-- #### Cafe Angelique closed in 2014 after the rent was raised from $16,000/month to $42,000/month(source)
-- #### Da'Vinci Shoes closed in 2016, after the rent was raised from $6,000/month to nearly $40,000/month(source)
+- #### Second Childhood, a store specializing in antique toys, closed in 2008 after a rent raise from $7,000/month to $15,000/month. [(Moss 2008)](https://vanishingnewyork.blogspot.com/2008/02/second-childhood.html)
+- #### Nusraty Afghan Imports moved from Bleecker Street to Christopher Street in 2008 after the rent was raised from $7,000/month to $45,000/month. [(Kurutz 2017)](https://www.nytimes.com/2017/05/31/fashion/bleecker-street-shopping-empty-storefronts.html) The store closed for good in 2020.
+- #### Rocco Ristorante closed in 2012 after the rent was raised from $8,000/month to $18,000/month. [(Moss 2011)](https://vanishingnewyork.blogspot.com/2011/11/rocco-ristorante.html)
+- #### Arleen Bowman, a local designer's boutique, closed in 2012 after the rent was raised from $2,500/month to $35,000/month. [(Kurutz 2017)](https://www.nytimes.com/2017/05/31/fashion/bleecker-street-shopping-empty-storefronts.html)
+- #### Cafe Angelique closed in 2014 after the rent was raised from $16,000/month to $42,000/month. [(Tishgart 2014)](https://www.grubstreet.com/2014/10/cafe-angelique-closes.html)
+- #### Da'Vinci Shoes closed in 2016, after the rent was raised from $6,000/month to nearly $40,000/month. [(Moss 2016)](https://vanishingnewyork.blogspot.com/2016/07/davinci-shoes.html)
 
 <!-- svg: -->
 
@@ -231,6 +230,9 @@ When you imagine 10, 20 or 100 landlords all making the same calculation, sudden
 <!-- svg: -->
 In examining storefront vacancy in New York City, economists Erica Moszkowski and Daniel Stackman point to two sources of uncertainty that give landlords option value. The first, time series uncertainty, means that because rents move in cycles, landlords have an incentive to wait and sign leases near the top of a cycle rather than locking in low rates at the bottom. The second, cross-sectional differences in tenant willingness to pay, also referred to as "match quality", means that different tenants value the same space very differently, creating an incentive for landlords to wait for a higher-paying tenant rather than lease to a lower-paying one. (Moszkowski & Stackman 2026)
 
+<!-- svg: -->
+In addition, landlords are able to report high asking rents as theoretical income to lenders and investors, even when a storefront sits empty. This can translate to more lending power for the landlord, enabling them to take on bigger loans than a lower rent would allow.(Small Business United 2026)
+
 ##### Timeline
 <!-- svg: chart-l l1 -->
 text
@@ -314,15 +316,17 @@ Jacobs argued that this trust accumulates through small, everyday contacts in th
 
 ##### Call to action
 ## What can you do?
+This project focuses on a single neighborhood, but the story is the same across New York City, where commercial pressures have led to longstanding businesses closing and being replaced by chains or vacant storefronts.
 
-Three bills in Albany take aim at this problem. All three were introduced during the 2025-2026 legislative session, but none made it into law. Let your legislators know why these bills should be reintroduced in the 2027-2028 session, and why you support their passage. Though Greenwich Village has already lost many of its historic businesses, many more are still at risk, and other neighborhoods like Greenpoint and Park Slope face similar fates. 
+Three bills introduced in Albany during the 2025-2026 legislative session took aim at this crisis, yet none became law. Let your legislators know why these bills should be reintroduced in the 2027-2028 session, and why you support their passage before more independent storefronts disappear.
 
 The New York City Small Business Rent Stabilization Act (A05568/S8319) would create a board to cap commercial rent increases and guarantee lease renewals, preventing the type of 100+% rent increases that closed down shops like Second Childhood and Da'Vinci Shoes.  
 
-New York State Senate Bill S9823 would authorize the city to tax ground-floor commercial space left vacant for six months or more, while New York State Assembly Bill A5308 would bar property tax exemptions for commercial storefronts that have been vacant for at least two years, disincentivizing landlords from holding out for years for a high-rent tenant.
+Senate Bill S9823 would authorize the city to tax ground-floor commercial space left vacant for six months or more, while New York State Assembly Bill A5308 would bar property tax exemptions for commercial storefronts that have been vacant for at least two years, disincentivizing landlords from holding out for high-rent tenants.
 
-Find your state senator and assembly member(link)
-Follow progress on the New York City Small Business Rent Stabilization Act and learn more details about how you can take action (https://smallbizunited.com/)
+[Find your state senator](https://www.nysenate.gov/find-my-senator)
+
+Follow progress on the New York City Small Business Rent Stabilization Act and learn more details about how you can take action at [Small Business United](https://smallbizunited.com/)
 
 Finally, be the change you wish to see — if you want independent, unique stores to survive, shop there. [The Locavore on Instagram](https://www.instagram.com/thelocavorenyc/) has resources on shopping local in your neighborhood and throughout New York City.
 
@@ -396,37 +400,69 @@ This all-hours vitality was dependent, according to Jacobs, on four primary cond
 ##### Sources
 ## Sources
 
-Cole Publications, *Cole’s Cross Reference Directory: Manhattan*. (Elmhurst, NY: Cole Publications, 1971, 1975, 1980, 1985, 1990, 2000, 2005).
+Cole Publications. *Cole’s Cross Reference Directory: Manhattan*. Elmhurst, NY, 1971, 1975, 1980, 1985, 1990, 1995, 2000, 2005.
 
-Google. “Google Street View.” Imagery dates 2009-2026. Accessed August-November 2026. https://www.google.com/streetview/.
+Google. *Google Street View*. Imagery dates 2009-2026. Accessed August-November 2026. [link](https://www.google.com/streetview/).
 
-Hoylman, Brad. Bleaker on Bleecker: A Snapshot of High-Rent Blight in Greenwich Village and Chelsea. New York State Senate, May 2017. https://www.nysenate.gov/sites/default/files/press-release/attachment/bleaker_on_bleecker_0.pdf.
+Hoylman, Brad. *Bleaker on Bleecker: A Snapshot of High-Rent Blight in Greenwich Village and Chelsea*. New York State Senate, May 2017. [link](https://www.nysenate.gov/sites/default/files/press-release/attachment/bleaker_on_bleecker_0.pdf).
 
-Jacobs, Jane. *The Death and Life of Great American Cities*. 1961; repr., New York: Modern Library,2011.
+Kurutz, Steven. 2017. *"Bleecker Street's Swerve from Luxe Shops to Vacant Stores."* The New York Times, May 31, 2017. [link](https://www.nytimes.com/2017/05/31/fashion/bleecker-street-shopping-empty-storefronts.html).
 
-Moss, Jeremiah. *Jeremiah’s Vanishing New York* (blog). Accessed November 2026. https://vanishingnewyork.blogspot.com/.
+Jacobs, Jane. *The Death and Life of Great American Cities*. 1961; repr., New York: Modern Library, 2011.
 
-Moszkowski, Erica, and Daniel Stackman. “Option Value and Storefront Vacancy in New York City.” Working paper, April 10, 2026. Accessed November 2026. https://emoszkowski.github.io/ericamoszkowski.com/Moszkowski_JMP.pdf.
+Moss, Jeremiah. *Jeremiah’s Vanishing New York* (blog). Accessed November 2026. [link](https://vanishingnewyork.blogspot.com/).
 
-New York City Department of City Planning. 2026. "LION Single Line Street Base Map" (Version 26A) and "MapPLUTO" (Version 26v2). Accessed via NYC Open Data. https://data.cityofnewyork.us/.
+Moszkowski, Erica, and Daniel Stackman. “Option Value and Storefront Vacancy in New York City.” Working paper, April 10, 2026. [link](https://emoszkowski.github.io/ericamoszkowski.com/Moszkowski_JMP.pdf).
 
-Office of the New York City Comptroller. *Who’s Minding the Storefronts? An Analysis of Storefront Vacancies in New York City*. New York: Office of the New York City Comptroller, June 4, 2026. https://comptroller.nyc.gov/reports/whos-minding-the-storefronts/.
+New York City Department of City Planning. “LION Single Line Street Base Map” (Version 26A) and “MapPLUTO” (Version 26v2). NYC Open Data, 2026. [link](https://data.cityofnewyork.us/).
 
-Schroeder, Jonathan, David Van Riper, Steven Manson, Grace Cooper, Zachary Krause, Tracy Kugler, Tsu Zhu, and Steven Ruggles. 2026. *IPUMS National Historical Geographic Information System: Version 21.0* [dataset]. Minneapolis, MN: IPUMS. http://doi.org/10.18128/D050.V21.0.
+NYC LGBTQ Historic Sites Project. *NYC LGBTQ Historic Sites Project* (website). Accessed November 2026. [link](https://www.nyclgbtsites.org/site/).
 
+Office of the New York City Comptroller. *Who’s Minding the Storefronts? An Analysis of Storefront Vacancies in New York City*. New York: Office of the New York City Comptroller, June 4, 2026. [link](https://comptroller.nyc.gov/reports/whos-minding-the-storefronts/).
+
+Schroeder, Jonathan, David Van Riper, Steven Manson, Grace Cooper, Zachary Krause, Tracy Kugler, Tsu Zhu, and Steven Ruggles. 2026. *IPUMS National Historical Geographic Information System: Version 21.0* [dataset]. Minneapolis, MN: IPUMS. [link](http://doi.org/10.18128/D050.V21.0).
+
+Shockey, Gwen, Riya Lerner, and Zak Green. *Addresses Project* (website). Accessed November 2026. [link](https://addressesproject.com/).
+
+Small Business United. *Empty Storefronts, High Rents*. New York: The Action Lab, July 29, 2026. [link](https://smallbizunited.com/reports/260728_SBU_FinalReport.pdf).
+
+Tishgart, Sierra. 2014. *"Cafe Angelique's West Village Shop Closes, Neighboring Cafe Immediately Tries to Capitalize"* Grub Street, October 2, 2014. [link](https://www.grubstreet.com/2014/10/cafe-angelique-closes.html).
 
 ##### Methodology
 ## Methodology
 
-The study area is a set of just under 1,000 Greenwich Village street addresses, chosen for feasibility and for their proximity to key commercial streets, including Bleecker Street, MacDougal Street, and Christopher Street.
+#### Business Survey
+The study area used for the vacancy map and business address documentation is a contiguous set of just under 1,000 Greenwich Village street addresses, chosen for feasibility and for their proximity to key commercial streets, including Bleecker Street, MacDougal Street, and Christopher Street. The study area is bordered approximately by Christopher Street to the North, Sullivan Street to the East, Bleecker Street to the South, and Bedford Street to the West.
 
-I recorded the businesses at each address in 1971, 1975, and every five years after that through 2020, with a final survey in 2026. For 1971 through 2005, business names come from Cole's Cross Reference Directory: Manhattan, with 1971 the first volume I could access. Because the directory was no longer a reliable source after 2005, names for the later years were compiled from Google Street View. When imagery for the exact survey year was not available, I used the most recent earlier imagery. Addresses with more than one business in a given year were recorded as separate entries. A storefront was recorded as vacant when Google Imagery depicted it as vacant or when I found documented evidence the business had closed and the storefront was left vacant. Residential addresses were excluded. 
+I recorded the businesses at each address in 1971, 1975, and every five years thereafter through 2020, with a final survey in 2026. For 1971 through 2005, business names come from Cole's Cross Reference Directory: Manhattan; 1971 is the earliest volume I could access. Because directory volumes after 2005 are not a reliable source, names for the later years were compiled from Google Street View. Where imagery for the exact survey year was not available, I used the most recent earlier imagery. Addresses with more than one business in a given year were recorded as separate entries. A storefront was recorded as vacant when Google Imagery depicted it as vacant or when I found documented evidence the business had closed and the storefront was left vacant. Residential addresses were excluded. 
 
 Businesses were classified using the function codes of the American Planning Association’s Land-Based Classification Standards (LBCS). Classification was rule-based. Each entry was checked first against a list of manual assignments, then matched on its descriptor (for example, “bakery” or “tattoo shop”), and then on keywords in the business name. Entries that matched no rule were listed for review, and I added assignments for those I could identify. Entries that remained unmatched appear as “unclassified” in the charts.
 
-Asking rents come from two sources: classified advertisements in the New York Times archive for […], and Real Estate Board of New York reports on Bleecker Street for […]. Rents are expressed per square foot per year in 2025 dollars, adjusted using […]. The rent increases for individual businesses were documented on Vanishing New York and in New York Times reporting. They are the cases I could find, not a systematic sample. 
+#### Asking Rents
+Asking rents are drawn from two sources: classified advertisements in the New York Times archive (1961-2001) and REBNY(Real Estate Board of New York) Retail Reports for 2001-2025.
 
-*UNFINISHED NEED TO FINISH*
+For the New York Times advertisements, I sampled two dates per year, the third Sunday in May and the third Sunday in November, to limit seasonal bias. These are sampled every 5 years, starting in 1961 and ending in 2001.
+I documented every classified ad that listed all of the following: neighborhood or address, asking rent, and square footage. Ads were accessed using the New York Times 'Times Machine', whose coverage ends in 2002.
+
+The REBNY Retail Reports present aggregated data, and their coverage is not consistent from year to year. Mean Manhattan asking rent is recorded from 2001-2016. The Bleecker Street commercial corridor was added to the report in 2008, and mean asking rent is recorded from 2008-2025. 
+
+All rents are in nominal dollars, unless otherwise noted; inflation-adjusted amounts are adjusted to 2025 dollars.
+
+The New York Times and REBNY series are plotted together for context but differ in source, geography, and method, so their values are not directly comparable.
+
+#### Block Lengths
+
+Block length was measured as the length of street segments in NYC LION. Segments were assigned to Neighborhood Tabulation Areas (NTAs) by segment midpoint, and mean was calculated for each neighborhood. Non-residential streets, such as those in parks, piers, and islands, were removed by discarding segments without house numbers on at least one side.
+
+#### Building age
+
+Building age is drawn from the year-built field in NYC PLUTO. 
+
+#### Tools
+Data processing and analysis were conducted in R. All charts were built with D3.
+
+#### Limitations
+Asking rents are not actual rents, and may be substantially higher than what actual leases were signed at. Businesses serving an LGBTQ+ clientele may be undercounted, particularly in the 1970s and 1980s. Because of the legal risks of operating openly, such businesses did not always appear in public directories, and Cole's Cross Reference Directory may therefore have omitted them. 
 
 ##### EXTRA dont know where to put it
 Let’s get some quotes from historical newspapers. This one is from The Villager, October 2, 1969. “ It seems to be the trend of the times,” (Mrs. Anita Adelman) said. “Everything is getting bigger and more depersonalized. This neighborhood was developed by small people who operated small businesses, and now the warlords, the large chain operations, are coming in and pushing all the little people out.” Phil Arlotta, operator of Costos Exotic Garden, another business that was forced to move, said “A large chain store will only help to further a bad change that has been gradually occurring in this neighborhood.” (Eighth St. Shops Dying One By One by Steven L. Kaplan).

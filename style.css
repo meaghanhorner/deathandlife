@@ -74,7 +74,7 @@ p {margin:0;}
 }
 
 .step blockquote p em{
-  font-family:'Jost', sans-serif; font-weight:400; font-size:1.1rem; line-height:1.4; fill: var(--ink);
+  font-family:'Libre Baskerville', serif; font-style: normal; font-weight:400; font-size:1.1rem; line-height:1.4; fill: var(--ink);
 }
 
 /* emphasis */
@@ -124,7 +124,7 @@ section {
   display: block;
 }
 
-.hdc-tooltip {
+.hdc-tooltip, .map-c-tooltip, .hdc-tip, .ce-tooltip, .mapg-tooltip, .ch1-tooltip, .cj-tooltip, .cm-tooltip {
   position: fixed;
   z-index: 1000;
   pointer-events: none;
@@ -137,6 +137,8 @@ section {
   color: #33302a;
   transition: opacity 0.15s;
 }
+
+
 
 .hdc-hit { cursor: pointer; outline: none; }
 .hdc-hit:focus-visible .hdc-hit-dot { stroke: #000; stroke-width: 2px; }
@@ -155,16 +157,17 @@ section {
 /* Special Elite — only has one weight (400), typewriter-style */
 .typewriter {
   font-family: "Courier Prime", monospace;
+  letter-spacing: -0.02em;
 }
 
 /* Section Headings */
 h1 { font-size: var(--step-4); line-height: 1.1; }
 /*h2 { font-family: "newshound-subhead", monospace; font-weight:500; font-size: var(--step-3); line-height: 1; text-transform:uppercase;}*/
 h2 { font-family: "Special Elite", monospace; font-weight:400; font-size: var(--step-3); line-height: 1.2; letter-spacing: -0.02em;
-  word-spacing: 0em;
+  word-spacing: 0em; margin-bottom: 0;
 }
-h3 { font-family: "newshound-banner", sans-serif; text-transform: uppercase; font-weight: 400; font-size: var(--step-2); line-height: 1.1;}
-h4 { font-family: "newshound-headline", sans-serif; font-weight:300; font-style: none; font-size: var(--step-1); line-height: 1.2; }
+h3 { font-family: "newshound-banner", sans-serif; text-transform: uppercase; font-weight: 400; font-size: var(--step-2); line-height: 1.1; margin:1em 0 0 0;}
+h4 { font-family: "newshound-headline", sans-serif; font-weight:300; font-style: none; font-size: var(--step-1); line-height: 1.2; letter-spacing:0;}
 h5 { font-family: "Jost", sans-serif; font-size: var(--step-0); line-height: 1.4; font-weight:400;color:#33302a;}
 small, figcaption { font-size: var(--step--1); }
 .hero { font-size: var(--step-5); line-height: 1.05; }
@@ -466,7 +469,7 @@ body {
 .narration-no-image > * { grid-column: 1 / -1; }
 
 .narration-no-image > .step.flyer {
-  grid-column: 4 / span 6;
+  grid-column: 4 / -4;
   width: auto;          
   max-width: none;
   margin-inline: -3rem; 
@@ -927,7 +930,7 @@ section:not(.curtain):not(.centered-on-white) {
   position: relative;        /* the legend positions itself against the flyer, not the page */
   background: #fdfcf8;
   color: #33302a;               /* see step 3 */
-  padding: 3rem;
+  padding: 1.5rem;
   box-shadow: 0 6px 24px rgba(0,0,0,.25);
   box-sizing: border-box;
   margin: 0 auto;
@@ -950,7 +953,7 @@ img {
   padding: 0px;
 }
 
-.hdc-legend-swatch { opacity: 1; 
+.hdc-legend-swatch { opacity: .7; 
   border: 1px solid #000000;
   box-sizing: border-box; }
 
@@ -971,6 +974,7 @@ img {
   max-width: 70ch;   
   font-size: var(--step-0); line-height: 1.6;
   font-family: "Courier Prime", monospace;
+  letter-spacing: -0.04em;
 }
 
 .curtain-wrap {
@@ -1039,6 +1043,14 @@ img {
   display: flex;                 /* NEW: logo on the left, list fills the rest */
   align-items: center;
   gap: 20px;
+  opacity: 0;
+  visibility: hidden;
+}
+
+#conditions-bar.is-ready {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease;
 }
 
 #conditions-bar[hidden] { display: block; visibility: hidden; }
@@ -1253,7 +1265,7 @@ img {
 }
 .flyer-legend-item { display: inline-flex; align-items: center; }
 
-.step p.flyer-legend-note { margin: 0 auto; font-family:"newshound-banner", sans-serif; font-size: 1.6rem; font-weight: 400}
+.step p.flyer-legend-note { margin: 0 auto; font-family:"newshound-banner", sans-serif; font-size: 1.6rem; font-weight: 400; letter-spacing:0;}
 
 #map-c {
   display: flex;
@@ -1303,6 +1315,10 @@ img {
   gap: 0.3rem;
   font-size: 0.85rem;
   pointer-events: none;
+}
+
+#chart-e .hdc-title {
+  text-transform: none;
 }
 
 #map-g {
@@ -1398,6 +1414,18 @@ img {
 #chart-m .cm-plot { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 #chart-m .cm-plot svg { width: 100%; height: auto; max-height: 100%; min-height: 0; }
 .chart-m .hdc-legend-btn {display: none;}
+#chart-m .hdc-axis text,
+#chart-m .hdc-axis-label,
+#chart-m .cm-axis-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;   /* tick numbers */
+  fill: #33302a;
+}
+#chart-m .hdc-axis-label,
+#chart-m .cm-axis-title {
+  font-size: 16px;   /* axis names */
+}
+
 
 /* the helper's own legend, hint and empty brush strip aren't wanted here */
 /*.chart-j .hdc-legend,

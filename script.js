@@ -5,6 +5,10 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 ScrollTrigger.clearScrollMemory?.("manual");  
 window.scrollTo(0, 0);
 
+window.addEventListener("load", () => {
+  document.querySelector("#conditions-bar")?.classList.add("is-ready");
+});
+
 //pin at end on second curtain
 const pinEl = document.querySelector(".pin-at-end");
 if (pinEl) {
@@ -707,23 +711,23 @@ function initChartE() {
 function initChartH() {
   const hStates = ["population", "density", "household"]; // step 1, 2, 3
 
- const hText = {
-  population: {
-    title: "Greenwich Village's population shrank, while Manhattan's grew",
-    subtitle: "Percent change in residents, 1970-2020",
-    source: "Source: U.S. Census Bureau via NHGIS",
-  },
-  density: {
-    title: "Manhattan became more dense; Greenwich Village less",
-    subtitle: "Percent change in residents per acre of land, 1970-2020",
-    source: "Source: U.S. Census Bureau via NHGIS",
-  },
-  household: {
-    title: "Household size shrank in Greenwich Village and Manhattan",
-    subtitle: "Percent change in average household size, 1970-2020",
-    source: "Source: U.S. Census Bureau via NHGIS",
-  },
-};
+  const hText = {
+    population: {
+      title: "Greenwich Village's population shrank, while Manhattan's grew",
+      subtitle: "Percent change in residents, 1970-2020",
+      source: "Source: U.S. Census Bureau via NHGIS",
+    },
+    density: {
+      title: "Manhattan became more dense; Greenwich Village less",
+      subtitle: "Percent change in residents per acre of land, 1970-2020",
+      source: "Source: U.S. Census Bureau via NHGIS",
+    },
+    household: {
+      title: "Household size shrank in Greenwich Village and Manhattan",
+      subtitle: "Percent change in average household size, 1970-2020",
+      source: "Source: U.S. Census Bureau via NHGIS",
+    },
+  };
 
   const block = document.querySelector("#block-chart-h");
   if (!block) return;
@@ -733,23 +737,56 @@ function initChartH() {
     subtitle: block.querySelector(".hdc-subtitle"),
     source:   block.querySelector(".hdc-source"),
   };
+
+  const XFADE = 0.6;          // total seconds; matches the chart's 600ms
+  const TEXT_DELAY = 0.12;    // 0 = full overlap (more garbled), 0.2 = nearly sequential (dips lower)
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   let current = "population";   // matches the text already in the HTML
+  let ghosts = [];
+
+  function clearGhosts() {
+    ghosts.forEach((gh) => { gsap.killTweensOf(gh); gh.remove(); });
+    ghosts = [];
+  }
+
+  function crossfadeText(state) {
+    const next = hText[state];
+    clearGhosts();
+    gsap.killTweensOf(Object.values(els).filter(Boolean));
+
+    Object.entries(els).forEach(([k, el]) => {
+      if (!el) return;
+      const newText = next[k];
+      if (el.textContent === newText) { gsap.set(el, { opacity: 1 }); return; }
+      if (reduceMotion) { el.textContent = newText; gsap.set(el, { opacity: 1 }); return; }
+
+      // ghost = frozen copy of the old text, pinned in place, fading out
+      const ghost = el.cloneNode(true);
+      ghost.removeAttribute("id");
+      ghost.setAttribute("aria-hidden", "true");
+      Object.assign(ghost.style, {
+        position: "absolute", top: el.offsetTop + "px", left: el.offsetLeft + "px",
+        width: el.offsetWidth + "px", boxSizing: "border-box", margin: "0",
+        pointerEvents: "none", opacity: 1,
+      });
+      el.parentNode.insertBefore(ghost, el.nextSibling);
+      ghosts.push(ghost);
+
+      el.textContent = newText;
+      gsap.fromTo(el, { opacity: 0 },
+        { opacity: 1, duration: XFADE - TEXT_DELAY, delay: TEXT_DELAY, ease: "power1.inOut" });
+      gsap.fromTo(ghost, { opacity: 1 },
+        { opacity: 0, duration: XFADE - 0.2, ease: "power1.out",
+          onComplete: () => { ghost.remove(); ghosts = ghosts.filter((x) => x !== ghost); } });
+    });
+  }
 
   function showH(state) {
     window.chartH1?.show(state);
     if (state === current || !hText[state]) return;
     current = state;
-
-    const all = Object.values(els);
-    gsap.killTweensOf(all);
-    gsap.timeline()
-      .to(all, { opacity: 0, duration: 0.2, ease: "power1.out" })
-      .add(() => {
-        els.title.textContent    = hText[state].title;
-        els.subtitle.textContent = hText[state].subtitle;
-        els.source.textContent   = hText[state].source;
-      })
-      .to(all, { opacity: 1, duration: 0.3, ease: "power1.in" });
+    crossfadeText(state);
   }
 
   document.querySelectorAll('.step-line[data-svg="chart-h1"]').forEach((el, i) => {
@@ -763,7 +800,6 @@ function initChartH() {
     });
   });
 }
-
 // chart-l: each step that names a state (l1 ... l6) reveals the timeline up to that entry
 function initChartL() {
   document.querySelectorAll('.step-line[data-svg="chart-l"]').forEach((el, i) => {
@@ -882,265 +918,56 @@ function makeHandLine(xScale, yScale, seedSalt) {
  */
 function createHandDrawnChart(opts) {
   const {
-    container,
-    categories,
-    data,
-    title = "",
-    subtitle = "",
-    width = 860,
-    mainHeight = 380,
-    brushHeight = 70,
-    xFormat = d3.format("d"),
+    container, categories, data,
+    width = 860, height = 520,
+    margin = { top: 20, right: 24, bottom: 36, left: 48 },
+    xFormat = d3.format("d"), yFormat = d3.format(",.0f"),
+    handScale = 1, responsive = true, strokeWidth = 3,
   } = opts;
- 
-  // ---------- namespacing ----------
-  const instanceId = `hdc-${++__handDrawnChartCounter}`;
-  const filterId = `${instanceId}-inkwobble`;
-  const filterBoldId = `${instanceId}-inkwobble-bold`;
- 
-  const root = d3.select(
-    typeof container === "string" ? container : container
-  );
-  root.classed("hand-drawn-chart", true).attr("data-instance", instanceId);
- 
-  // ---------- markup (scoped to this instance) ----------
-  root.html(""); // clear in case of re-render
- 
-  if (title) {
-    root.append("h2").attr("class", "hdc-title").text(title);
-  }
-  if (subtitle) {
-    root.append("p").attr("class", "hdc-subtitle").text(subtitle);
-  }
- 
-  const legend = root.append("div").attr("class", "hdc-legend");
-  root
-    .append("p")
-    .attr("class", "hdc-hint")
-    .text(
-      "click a legend dot to toggle a category · drag on the timeline below to zoom"
-    );
- 
-  const mainSvg = root
-    .append("svg")
-    .attr("class", "hdc-main")
-    .attr("width", width)
-    .attr("height", mainHeight);
- 
-  const brushSvg = root
-    .append("svg")
-    .attr("class", "hdc-brush")
-    .attr("width", width)
-    .attr("height", brushHeight);
- 
-  // ---------- filters (unique ids per instance) ----------
-  const defs = mainSvg.append("defs");
- 
-  defs
-    .append("filter")
-    .attr("id", filterId)
-    .attr("x", "-20%")
-    .attr("y", "-20%")
-    .attr("width", "140%")
-    .attr("height", "140%")
-    .html(`
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="7" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
-    `);
- 
-  defs
-    .append("filter")
-    .attr("id", filterBoldId)
-    .attr("x", "-20%")
-    .attr("y", "-20%")
-    .attr("width", "140%")
-    .attr("height", "140%")
-    .html(`
-      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.09" numOctaves="2" seed="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
-    `);
- 
-  // ---------- state ----------
-  let activeKeys = new Set(categories.map((c) => c.key));
-  const allX = data[0].values.map((v) => v.x);
-  let currentDomain = [allX[0], allX[allX.length - 1]];
- 
-  // ---------- legend ----------
-  legend
-    .selectAll("button")
-    .data(categories)
-    .join("button")
-    .attr("class", "hdc-legend-btn")
-    .html(
-      (d) => `<span class="hdc-swatch" style="background:${d.color}"></span>${d.label}`
-    )
-    .on("click", function (event, d) {
-      if (activeKeys.has(d.key) && activeKeys.size === 1) return; // keep at least one on
-      activeKeys.has(d.key) ? activeKeys.delete(d.key) : activeKeys.add(d.key);
-      d3.select(this).classed("off", !activeKeys.has(d.key));
-      draw(currentDomain);
-    });
- 
-  // ---------- main chart ----------
-  const margin = { top: 20, right: 24, bottom: 30, left: 40 };
-  const innerWidth = width - margin.left - margin.right;
-  const innerHeight = mainHeight - margin.top - margin.bottom;
- 
-  const g = mainSvg
-    .append("g")
-    .attr("transform", `translate(${margin.left},${margin.top})`);
- 
-  const x = d3.scaleLinear().range([0, innerWidth]);
-  const y = d3.scaleLinear().range([innerHeight, 0]);
- 
-  const gx = g
-    .append("g")
-    .attr("class", "hdc-axis")
-    .attr("transform", `translate(0,${innerHeight})`);
+
+  const id = inkNextId("hdc");
+  const hs = handScale;
+  const root = d3.select(container).classed("hand-drawn-chart", true);
+  root.html("");
+
+  const svg = root.append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .style("width", "100%").style("max-width", responsive ? `${width}px` : null)
+    .attr("width", responsive ? null : width).attr("height", responsive ? null : height);
+  const { filterId, filterBoldId } = installInkFilters(svg.append("defs"), id, hs);
+
+  const iw = width - margin.left - margin.right;
+  const ih = height - margin.top - margin.bottom;
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const allPts = data.flatMap((d) => d.values.filter((v) => v.y != null));
+  const x = d3.scaleLinear().domain(d3.extent(allPts, (v) => v.x)).range([0, iw]);
+  const y = d3.scaleLinear().domain([0, d3.max(allPts, (v) => v.y) * 1.1]).nice().range([ih, 0]);
+
+  const gx = g.append("g").attr("class", "hdc-axis").attr("transform", `translate(0,${ih})`);
   const gy = g.append("g").attr("class", "hdc-axis");
- 
-  const linesLayer = g.append("g");
- 
-  function draw(domain) {
-    currentDomain = domain;
-    const visible = data.filter((d) => activeKeys.has(d.key));
- 
-    x.domain(domain);
-    const maxY =
-      d3.max(visible, (d) =>
-        d3.max(
-          d.values.filter((v) => v.x >= domain[0] && v.x <= domain[1]),
-          (v) => v.y
-        )
-      ) || 1;
-    y.domain([0, maxY * 1.15]);
- 
-    const tickCount = Math.max(
-      2,
-      allX.filter((v) => v >= domain[0] && v <= domain[1]).length
-    );
- 
-    gx.transition()
-      .duration(300)
-      .call(d3.axisBottom(x).tickFormat(xFormat).ticks(tickCount));
-    gy.transition().duration(300).call(d3.axisLeft(y).ticks(5));
- 
-    const catByKey = Object.fromEntries(categories.map((c) => [c.key, c]));
-    const paths = linesLayer
-      .selectAll("path.hdc-series")
-      .data(visible, (d) => d.key);
- 
-    paths.join(
-      (enter) =>
-        enter
-          .append("path")
-          .attr("class", "hdc-series")
-          .attr("fill", "none")
-          .attr("stroke", (d) => catByKey[d.key].color)
-          .attr("stroke-width", 3)
-          .attr("stroke-linecap", "round")
-          .attr("filter", `url(#${filterId})`)
-          .attr("d", (d) =>
-            makeHandLine(x, y, d.key.length)(
-              d.values.filter((v) => v.x >= domain[0] && v.x <= domain[1])
-            )
-          )
-          .style("opacity", 0)
-          .transition()
-          .duration(300)
-          .style("opacity", 0.9),
-      (update) =>
-        update.transition().duration(300).attr("d", (d) =>
-          makeHandLine(x, y, d.key.length)(
-            d.values.filter((v) => v.x >= domain[0] && v.x <= domain[1])
-          )
-        ),
-      (exit) => exit.transition().duration(200).style("opacity", 0).remove()
-    );
-  }
- 
-  // ---------- brush timeline (mini overview) ----------
-  const bMargin = { top: 6, right: 24, bottom: 22, left: 40 };
-  const bInnerWidth = width - bMargin.left - bMargin.right;
-  const bInnerHeight = brushHeight - bMargin.top - bMargin.bottom;
- 
-  const bg = brushSvg
-    .append("g")
-    .attr("transform", `translate(${bMargin.left},${bMargin.top})`);
- 
-  const bx = d3.scaleLinear().domain(currentDomain).range([0, bInnerWidth]);
-  const by = d3.scaleLinear().range([bInnerHeight, 0]);
-  by.domain([0, d3.max(data, (d) => d3.max(d.values, (v) => v.y)) * 1.1]);
- 
-  const catByKey2 = Object.fromEntries(categories.map((c) => [c.key, c]));
-  data.forEach((d) => {
-    bg.append("path")
-      .datum(d.values)
-      .attr("fill", "none")
-      .attr("stroke", catByKey2[d.key].color)
-      .attr("stroke-width", 1.6)
-      .attr("stroke-opacity", 0.65)
-      .attr("filter", `url(#${filterBoldId})`)
-      .attr("d", makeHandLine(bx, by, d.key.length + 20));
+  inkAxis(gx, d3.axisBottom(x).tickFormat(xFormat).ticks(8), "bottom", iw, 1, filterId, hs);
+  inkAxis(gy, d3.axisLeft(y).ticks(5).tickFormat(yFormat), "left", ih, 2, filterId, hs);
+
+  const color = Object.fromEntries(categories.map((c) => [c.key, c.color]));
+  const layer = g.append("g").attr("filter", `url(#${filterBoldId})`);
+
+  data.forEach((s, si) => {
+    const pts = s.values.filter((v) => v.y != null).map((v) => [x(v.x), y(v.y)]);
+    const opt = { vertexJitter: 1.6 * hs, bow: 0.03, maxBow: 5 * hs, corner: 14 };
+    layer.append("path").attr("d", inkLinePath(pts, si * 13 + 1, opt))
+      .attr("fill", "none").attr("stroke", color[s.key])
+      .attr("stroke-width", strokeWidth).attr("stroke-linecap", "round")
+      .attr("stroke-linejoin", "round").attr("stroke-opacity", 0.92);
+    layer.append("path").attr("d", inkLinePath(pts, si * 13 + 400, opt))
+      .attr("fill", "none").attr("stroke", color[s.key])
+      .attr("stroke-width", strokeWidth * 0.45).attr("stroke-linecap", "round")
+      .attr("stroke-opacity", 0.5);
   });
- 
-  bg.append("g")
-    .attr("class", "hdc-axis")
-    .attr("transform", `translate(0,${bInnerHeight})`)
-    .call(d3.axisBottom(bx).tickFormat(xFormat).ticks(8));
- 
-  // step between x values, used to snap the brush selection
-  const step = allX.length > 1 ? Math.abs(allX[1] - allX[0]) : 1;
- 
-  const brush = d3
-    .brushX()
-    .extent([
-      [0, 0],
-      [bInnerWidth, bInnerHeight],
-    ])
-    .on("brush end", (event) => {
-      if (!event.selection) return;
-      const [x0, x1] = event.selection.map(bx.invert);
-      draw([Math.round(x0 / step) * step, Math.round(x1 / step) * step]);
-    });
- 
-  const brushG = bg.append("g").attr("class", "hdc-brush-g").call(brush);
-  brushG.call(brush.move, [bx(currentDomain[0]), bx(currentDomain[1])]);
- 
-  draw(currentDomain);
- 
-  // ---------- public handle ----------
-  return {
-    id: instanceId,
-    redraw: () => draw(currentDomain),
-    destroy: () => root.html(""),
-  };
+
+  return { id, destroy: () => root.html("") };
 }
- 
-/**
- * Helper for demo/testing: builds the same shape of fake data as the
- * original prototype, in the generic {key, values:[{x,y}]} format that
- * createHandDrawnChart expects.
- */
-function buildDemoData(categories) {
-  const years = d3.range(1950, 2021, 5);
-  return categories.map((c, ci) => ({
-    key: c.key,
-    values: years.map((yr, i) => {
-      const base = { restaurants: 8, retail: 22, chains: 2, vacant: 3 }[c.key] ?? 5;
-      const trend =
-        { restaurants: 0.35, retail: -0.28, chains: 0.45, vacant: 0.12 }[c.key] ?? 0;
-      const wobble = Math.sin(i * 0.7 + ci) * 2.2;
-      return { x: yr, y: Math.max(0, base + trend * i + wobble) };
-    }),
-  }));
-}
- 
-// Expose on window for plain <script> usage (no bundler required).
-if (typeof window !== "undefined") {
-  window.createHandDrawnChart = createHandDrawnChart;
-  window.buildDemoData = buildDemoData;
-}
+if (typeof window !== "undefined") window.createHandDrawnChart = createHandDrawnChart;
 
 
 //END HAND DRAWN CHART GENERATOR
@@ -1254,7 +1081,13 @@ Promise.all([
     valueByFeature: (d) => d.properties.mean_length_ft,
     colorScale: neighborhoodColorScale,
     strokeOnly: false,
-  });
+    handScale: 0.7,
+    grain: [
+      { length: [50, 170], thick: [30, 100],  density: 0.25, dry: 0.5,  patch: 100, alpha: [0.01, 0.03], angle: -14, spread: 9, soft:30 },
+      { length: [30, 100],  thick: [15, 25],   density: 0.7, dry: 0.75, patch: 60, alpha: [0.01, 0.02], angle: -54, spread: 7, soft:5 },
+      { length: [1, 2],     thick: [.2, .4], density: 4,    dry: 0.45, patch: 40,  alpha: [0.02, .5], angle: -54, spread: 30, soft: 1 },
+    ],
+});
 
 
 
@@ -1262,7 +1095,7 @@ Promise.all([
   createLegend({
     container: "#map-a",
     title: "Average block length",
-    colors: groupColors,
+    colors: groupColors, opacity:.4,
     thresholds: thresholds,
   });
 
@@ -1460,13 +1293,21 @@ Promise.all([
     gridlines: false,
     categoryAxisLine: false,   
     barPadding: 0.4,          
-    strokeDarken: 0.4,         
+    strokeDarken: 0.2, 
+    handScale: .4, 
+    wobbleStep: 10,       
     valueLabels: (v) => `${Math.round(v)} ft`,
     yFormat: d3.format(",.0f"),
     boldKeys: ["gv"],
   });
 
 const svgB = d3.select("#chart-b svg");
+  const plotGroup = svgB.select("g");
+
+  plotGroup.selectAll("g.hdc-axis").filter(function () {
+    const texts = [...this.querySelectorAll("text")].map((t) => t.textContent.trim());
+    return texts.some((t) => t.includes("Greenwich Village"));
+  }).selectAll("path, line").remove();
 if (!svgB.attr("data-vb0")) svgB.attr("data-vb0", svgB.attr("viewBox"));
 const [vx, vy, vw, vh] = svgB.attr("data-vb0").split(/\s+/).map(Number);
 
@@ -1481,9 +1322,7 @@ svgB.append("text")
   .attr("text-anchor", "middle")
   .text("Average block length (feet)");
 
-// the helper redraws on resize (responsive: true), so reapply after each draw
-new MutationObserver(leftAlignLabels)
-  .observe(document.querySelector("#chart-b"), { childList: true, subtree: true });
+
 
 
 }).catch((err) => console.error("Chart B failed:", err));
@@ -1496,6 +1335,20 @@ Promise.all([
   fetch("data/gv_boundary.geojson").then((r) => r.json()),
 ]).then(([lots, boundary]) => {
 
+  const EXCLUDE = new Set([
+    2954, 861, 884, 883, 859, 878, 879, 2963,
+    2962, 887, 2964, 886, 2961, 2960, 940, 2957
+  ]);
+
+  const OPEN_SPACE_IDX = new Set([1197]);
+  const OPEN_SPACE = "#dbc398";
+  const NO_DATA = "#666666";
+
+  const LABELS = {
+    yearbuilt: "Year Built",
+    address: "Address",
+  };
+
   const isOdd14th = (f) => {
     const a = String(f.properties?.address ?? "").trim();
     const m = a.match(/^(\d+)/);
@@ -1503,11 +1356,15 @@ Promise.all([
   };
 
   const cut = (f) =>
-  EXCLUDE.has(f.properties._idx) ||
-  /pier[\s_-]*50/i.test(JSON.stringify(f.properties ?? {})) ||
-  isOdd14th(f);
+    EXCLUDE.has(f.properties._idx) ||
+    /pier[\s_-]*50/i.test(JSON.stringify(f.properties ?? {})) ||
+    isOdd14th(f);
 
-  // --- clip to boundary (winding-proof, planar) ---
+  const isOpenSpace = (p) =>
+    OPEN_SPACE_IDX.has(p._idx) ||
+    String(p.landuse).padStart(2, "0") === "09";
+
+  // Clip to boundary (winding-proof, planar)
   const polys = [];
   (boundary.type === "FeatureCollection" ? boundary.features : [boundary]).forEach((b) => {
     const g = b.geometry || b;
@@ -1515,28 +1372,10 @@ Promise.all([
     if (g.type === "MultiPolygon") g.coordinates.forEach((p) => polys.push(p));
   });
 
-lots.features.forEach((f, i) => {
-  f.properties = f.properties || {};
-  f.properties._idx = i;
-});
-
-const OPEN_SPACE_IDX = new Set([1197]); // replace with the _idx from the tooltip
-
-  const isOpenSpace = (p) =>
-    OPEN_SPACE_IDX.has(p._idx) ||
-    String(p.landuse).padStart(2, "0") === "09";
-
-    const LABELS = {
-    yearbuilt: "Year Built",
-    address: "Address",
-    // add others as needed, e.g. address: "Address", landuse: "Land use"
-  };
-
-
-
-
-
-const EXCLUDE = new Set([2954,861,884,883,859,878,879,2963,2962,887,2964,886,2961,2960,940,2957]);
+  lots.features.forEach((f, i) => {
+    f.properties = f.properties || {};
+    f.properties._idx = i;
+  });
 
   const inBoundary = (f) => {
     if (!f.geometry) return false;
@@ -1546,58 +1385,87 @@ const EXCLUDE = new Set([2954,861,884,883,859,878,879,2963,2962,887,2964,886,296
     );
   };
 
-  console.log("lots before:", lots.features.length);
-  lots.features = lots.features.filter((f) => inBoundary(f) && !cut(f));
-  console.log("lots after:", lots.features.length);
-  // --- end clip ---
+  const cleanLotFeatures = lots.features.filter((f) => f.geometry != null && inBoundary(f) && !cut(f));
+  const filteredLots = { ...lots, features: cleanLotFeatures };
 
   const thresholds = [1830, 1860, 1900, 1930, 1960, 2000];
   const eras = [
-{ label: "Before 1830", color: "#6a2238" },
-{ label: "1830–1859",   color: "#a03640" },
-{ label: "1860–1899",   color: "#d05c4a" },
-{ label: "1900–1929",   color: "#e08558" },
-{ label: "1930–1959",   color: "#eba762" },
-{ label: "1960–1999",   color: "#f6d995" },
-{ label: "2000 +",      color: "#f9eac0" },
-];
-  const NO_DATA = "#666666";
+    { label: "Before 1830", color: "#6a2238" },
+    { label: "1830–1859",   color: "#a03640" },
+    { label: "1860–1899",   color: "#d05c4a" },
+    { label: "1900–1929",   color: "#e08558" },
+    { label: "1930–1959",   color: "#eba762" },
+    { label: "1960–1999",   color: "#f6d995" },
+    { label: "2000 +",      color: "#f9eac0" },
+  ];
 
-  const colorFor = (y) =>
-    (y == null || !isFinite(y) || y <= 0) ? NO_DATA : eras[d3.bisect(thresholds, y)].color;
+  const colorFor = (y) => {
+    if (y == null || !isFinite(y) || y <= 0) return NO_DATA;
+    return eras[d3.bisect(thresholds, y)].color;
+  };
 
-  const width = 700, height = 820;
+  const lotColorScale = (d) => {
+    if (!d || !d.properties) return NO_DATA;
+    if (isOpenSpace(d.properties)) return OPEN_SPACE;
+    return colorFor(+d.properties.yearbuilt);
+  };
 
-  const svg = d3.select("#map-c")
-    .append("svg")
-    .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("width", "100%")
-    .style("height", "auto");
+  const handScale = 0.7;
 
-  const projection = d3.geoMercator()
-    .fitExtent([[10, 10], [width - 10, height - 10]], boundary);
-  const path = d3.geoPath(projection);
-  const [[bx0, by0], [bx1, by1]] = path.bounds(boundary);
-svg.attr("viewBox", `${bx0 - 10} ${by0 - 10} ${bx1 - bx0 + 20} ${by1 - by0 + 20}`);
+  const buildingMap = createHandDrawnMap({
+    container: "#map-c",
+    geojson: filteredLots,
+    valueByFeature: (d) => d,
+    colorScale: lotColorScale,
+    strokeOnly: false,
+    handScale,
+    wobbleStep: 14,
+    strokeWidth: 0.8,
+    grain: [
+      { length: [50, 170], thick: [30, 100],  density: 0.25, dry: 0.5,  patch: 100, alpha: [0.01, 0.03], angle: -14, spread: 9 },
+      { length: [30, 100],  thick: [15, 25],   density: 0.7, dry: 0.45, patch: 60, alpha: [0.02, 0.1], angle: -54, spread: 7 },
+      { length: [4, 8],     thick: [1, 2], density: 8,    dry: 0.35, patch: 40,  alpha: [0.02, 1], angle: -94, spread: 30 },
+    ],
+  });
 
-   console.log("chart C v3 loaded");
+  // Keep g.hdc-grain-wrap masked for fills; remove stroke from those fill paths
+  const fillPaths = buildingMap.g.selectAll("path.hdc-feature")
+    .attr("stroke", "none");
 
-  const tip = d3.select("body").append("div")
+fillPaths.select("title").remove();
+
+  const shapePath = (d) =>
+    inkGeoPath(d, buildingMap.projection, buildingMap.path, { step: 10, amp: 2.2 * handScale });
+
+  // Unmasked stroke layer on top inside g.hdc-zoom-group
+  const strokeLayer = buildingMap.svg.select("g.hdc-zoom-group")
+    .append("g")
+    .attr("class", "hdc-lot-strokes")
+    .attr("transform", buildingMap.g.attr("transform") || "translate(0, 0) scale(1)")
+    .style("pointer-events", "none");
+
+  strokeLayer.selectAll("path.hdc-lot-stroke")
+    .data(cleanLotFeatures)
+    .join("path")
+    .attr("class", "hdc-lot-stroke")
+    .attr("d", shapePath)
+    .attr("fill", "none")
+    .attr("stroke", "#33302a")
+    .attr("stroke-width", 0.5)
+    .attr("stroke-opacity", 0.4)
+    .attr("stroke-linecap", "round")
+    .attr("stroke-linejoin", "round")
+    .attr("shape-rendering", "geometricPrecision")
+    .attr("vector-effect", "non-scaling-stroke");
+
+    const tip = d3.select("body").append("div")
+    .attr("class", "map-c-tooltip")
     .style("position", "fixed")
     .style("pointer-events", "none")
     .style("display", "none")
-    .style("z-index", 9999)
-    .style("background", "#fff")
-    .style("border", "1px solid #33302a")
-    .style("padding", "6px 8px")
-    .style("font", "11px/1.35 'Jost', sans-serif")
-    .style("max-width", "280px");
+    .style("z-index", 9999);
 
-  const g = svg.append("g");
-
-const OPEN_SPACE = "#dbc398"; // or your "open space" color
-
- function moveTip(event) {
+  function moveTip(event) {
     const pad = 12;
     const node = tip.node();
     const w = node.offsetWidth, h = node.offsetHeight;
@@ -1608,64 +1476,46 @@ const OPEN_SPACE = "#dbc398"; // or your "open space" color
     tip.style("left", left + "px").style("top", top + "px");
   }
 
-  g.selectAll("path.hdc-lot")
-    .data(lots.features.filter((f) => f.geometry != null))
-    .join("path")
-    .attr("class", "hdc-lot")
-    .attr("d", path)
-    .attr("fill", (d) => {
-      const p = d.properties;
-      if (isOpenSpace(p)) return OPEN_SPACE;
-      return colorFor(+p.yearbuilt);
-    })
-    .attr("stroke", "#33302a")
-    .attr("stroke-width", 0.3)
+  fillPaths
     .style("pointer-events", "all")
-    .on("mousemove", (event, d) => {
-      if (isOpenSpace(d.properties)) { tip.style("display", "none"); return; }
+    .on("mousemove", function (event, d) {
+      if (isOpenSpace(d.properties)) {
+        tip.style("display", "none");
+        return;
+      }
       tip.style("display", "block")
-        .html(Object.entries(d.properties)
-          .filter(([k]) => k !== "_idx")
-          .map(([k, v]) => `<b>${LABELS[k] ?? k}</b>: ${v}`)
-          .join("<br>"));
+        .html(
+          Object.entries(d.properties)
+            .filter(([k]) => k !== "_idx")
+            .map(([k, v]) => `<b>${LABELS[k] ?? k}</b>: ${v}`)
+            .join("<br>")
+        );
       moveTip(event);
     })
-    .on("mouseleave", () => tip.style("display", "none"))
-    
-    .on("click", (event, d) => {
-})
+    .on("mouseleave", () => tip.style("display", "none"));
 
-  // Greenwich Village boundary, same style as Chart A
-  // g.selectAll("path.hdc-gv-border")
-  //   .data(boundary.type === "FeatureCollection" ? boundary.features : [boundary])
-  //   .join("path")
-  //   .attr("class", "hdc-gv-border")
-  //   .attr("d", path)
-  //   .attr("fill", "none")
-  //   .attr("stroke", "#4e976e")
-  //   .attr("stroke-width", 4)
-  //   .attr("stroke-opacity", 0.7)
-  //   .attr("stroke-linejoin", "round")
-  //   .style("pointer-events", "none");
-
-  // legend (reuses the .hdc-legend styles from Chart A)
   const legend = d3.select("#map-c").append("div").attr("class", "hdc-legend");
   legend.append("div").attr("class", "hdc-legend-title").text("Year built");
 
-  const items = [...eras,
-     {label: "Open space", color: OPEN_SPACE }, 
-      {label: "No data", color: NO_DATA }];
+  const items = [
+    ...eras,
+    { label: "Open space", color: OPEN_SPACE },
+    { label: "No data", color: NO_DATA },
+  ];
+
   const row = legend.selectAll(".hdc-legend-row")
     .data(items)
     .join("div")
     .attr("class", "hdc-legend-row");
-  row.append("span").attr("class", "hdc-legend-swatch").style("background", (d) => d.color);
+
+  row.append("span")
+    .attr("class", "hdc-legend-swatch")
+    .style("background", (d) => d.color);
+
   row.append("span").text((d) => d.label);
 
 }).catch((err) => console.error("Chart C failed:", err));
 // END CHART C
-
-//CHART D: BAR CHART OF BUILDING AGE IN GREENWICH VILLAGE
 
 //CHART D: BAR CHART OF BUILDING AGE IN GREENWICH VILLAGE
 
@@ -1723,8 +1573,19 @@ fetch("data/gv_buildingsage.geojson")
       showLegend: false,
       gridlines: false,
       barPadding: 0.2,
-      strokeDarken: 0.4,
-      handScale: .5,
+      strokeDarken: 0.00,
+      outlineOpacity: .4,
+      handScale : 0.5, 
+      wobbleStep : 12,
+      outlineWidth : 0.4, 
+       grain : [
+      { freq: 0.004, octaves: 2, contrast: 2.2, bright: 0, strength: 0, warp: 20 },
+    ],
+    brush : [
+      { length: [200, 400], thick: [36, 88],    density: 0.25, dry: 0.5,  patch: 200, alpha: [0.10, 0.26], angle: -85, spread: 9,  fade: 0.5,  soft: 15 },
+      { length: [120, 300], thick: [12, 22],     density: 0.45, dry: 0.45, patch: 110, alpha: [0.12, 0.40], angle: 95, spread: 7,  fade: 0.45, soft: 9 },
+      { length: [8, 16],   thick: [4, 8], density: 0.8,  dry: 0.35, patch: 80,  alpha: [0.16, 0.36], angle: -80, spread: 30, fade: 0.4,  soft: 4 },
+    ],
       denseWobble: true,
       tooltipUnit: "buildings",
       valueAxisLabel: "Number of buildings",
@@ -1770,16 +1631,18 @@ Promise.all([
     "Manhattan (NYT)":          "#52889b",
     "Greenwich Village":        "#b25a3f",
     "Manhattan (REBNY)":        "#52889b",
-    "Bleecker (NYT)": "#8a9a4f",
-    "Bleecker (REBNY)": "#8a9a4f",
+    "Bleecker (NYT)": "#c56f3a",
+    "Bleecker (REBNY)": "#c56f3a",
   };
   
+
+  
   const legendLabelByName = {
-    "Manhattan (NYT)":          "Manhattan (New York Times)",
-    "Greenwich Village":        "Greenwich Village (New York Times)",
+    "Manhattan (NYT)":          "Manhattan (NYT)",
+    "Greenwich Village":        "Greenwich Village (NYT)",
     "Manhattan (REBNY)":        "Manhattan (REBNY)",
-    "Bleecker (NYT)":           "Bleecker Street (New York Times)",
-    "Bleecker (REBNY)":         "Bleecker Street (REBNY)",
+    "Bleecker (NYT)":           "Bleecker Street (subset of Greenwich Village) (NYT)",
+    "Bleecker (REBNY)":         "Bleecker Street (subset of Greenwich Village) (REBNY)",
   };
   const legendLabelOf = (name) => legendLabelByName[name] || name;
 
@@ -1806,7 +1669,7 @@ Promise.all([
   const [minYear, maxYear] = d3.extent(allRows, (d) => d.year);
   const yMax = d3.max(allRows, (d) => d.value) || 1;
 
-  const width = 1200;
+  const width = 1100;
   const height = 760;
   const margin = { top: 34, right: 24, bottom: 30, left: 48 };
   const innerWidth = width - margin.left - margin.right;
@@ -1826,40 +1689,18 @@ Promise.all([
     .attr("data-instance", instanceId)
     .style("position", "relative");
 
-    const tooltip = root.append("div")
-    .attr("class", "hdc-tooltip")
-    .style("position", "absolute")
+    const tooltip = d3.select("body").append("div")
+    .attr("class", "ce-tooltip")
+    .style("position", "fixed")
     .style("pointer-events", "none")
     .style("opacity", 0)
-    .style("padding", "6px 10px")
-    .style("font-family", "'Jost', sans-serif")
-    .style("font-size", "13px")
-    .style("line-height", "1.35")
-    .style("color", "#33302a")
-    .style("box-shadow", "0 2px 8px rgba(0,0,0,0.08)")
-    .style("z-index", "10");
+    .style("z-index", 9999);
 
   const fmtRent = d3.format("$,.0f"); // e.g. $145 (change to "$,.2f" if you want cents)
 
 
   // legend: union of series; entries not in the current state are dimmed
   const legendNames = Array.from(new Set([...s1, ...sNyt, ...sRebny].map((s) => s.key)));
-  const legendSpans = root.append("div").attr("class", "hdc-legend")
-    .selectAll("span")
-    .data(legendNames)
-    .join("span")
-    .attr("class", "hdc-legend-btn")
-    .style("cursor", "default")
-    .style("pointer-events", "none")
-    .html((n) => {
-      const c = colorOf(n);
-      const label = legendLabelOf(n);
-      const bg = /rebny/i.test(n)
-        ? c
-        : `repeating-linear-gradient(90deg, ${c} 0 7px, transparent 7px 11px)`;
-      return `<span class="hdc-swatch" style="display:inline-block;width:29px;height:3px;margin-right:0.4rem;vertical-align:middle;background:${bg}"></span>${label}`;
-    });
-
   const svg = root.append("svg")
     .attr("class", "hdc-main")
     .attr("viewBox", `0 0 ${width} ${height}`)
@@ -1875,6 +1716,46 @@ Promise.all([
   const inkPath = (pts, seed) => (typeof inkLinePath === "function" ? inkLinePath(pts, seed) : d3.line()(pts));
 
   const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+  
+  const LEGEND_X = 14, LEGEND_Y = 10, ROW = 22, GROUP_GAP = 10;
+  const shortLabel = {
+    "Manhattan (NYT)": "Manhattan",
+    "Greenwich Village": "Greenwich Village",
+    "Bleecker (NYT)": "Bleecker Street (subset of Greenwich Village)",
+    "Manhattan (REBNY)": "Manhattan",
+    "Bleecker (REBNY)": "Bleecker Street (subset of Greenwich Village)",
+  };
+  const legendLayout = [
+    { head: "nyt", text: "Data Source: New York Times Classified Ads" },
+    { name: "Manhattan (NYT)" }, { name: "Greenwich Village" }, { name: "Bleecker (NYT)" },
+    { head: "reb", text: "Data Source: REBNY Retail Report" },
+    { name: "Manhattan (REBNY)" }, { name: "Bleecker (REBNY)" },
+  ].filter((d) => d.head || legendNames.includes(d.name));
+
+  const legendG = g.append("g").attr("class", "ce-legend")
+    .attr("transform", `translate(${LEGEND_X},${LEGEND_Y})`).style("pointer-events", "none");
+  const legendY = (i) => i * ROW + (legendLayout.findIndex((d, j) => j > 0 && d.head) <= i && legendLayout.findIndex((d, j) => j > 0 && d.head) > 0 ? GROUP_GAP : 0);
+
+  const legendHeads = legendG.selectAll("text.ce-lhead")
+    .data(legendLayout.filter((d) => d.head)).join("text")
+    .attr("class", "ce-lhead")
+    .attr("transform", (d) => `translate(0,${legendY(legendLayout.indexOf(d))})`)
+    .attr("dominant-baseline", "middle")
+    .attr("font-family", "'Jost', sans-serif").attr("font-size", 14).attr("font-weight", 700)
+    .attr("fill", "#33302a")
+    .text((d) => d.text);
+
+  const legendSpans = legendG.selectAll("g.ce-lrow")
+    .data(legendLayout.filter((d) => d.name).map((d) => d.name)).join("g")
+    .attr("class", "ce-lrow")
+    .attr("transform", (n) => `translate(0,${legendY(legendLayout.findIndex((d) => d.name === n))})`);
+  legendSpans.append("line").attr("x1", 0).attr("x2", 29).attr("y1", 0).attr("y2", 0)
+    .attr("stroke", colorOf).attr("stroke-width", 3)
+    .attr("stroke-dasharray", (n) => (/rebny/i.test(n) ? null : "7 4"));
+  legendSpans.append("text").attr("x", 37).attr("dominant-baseline", "middle")
+    .attr("font-family", "'Jost', sans-serif").attr("font-size", 14).attr("fill", "#33302a")
+    .text((n) => shortLabel[n] || n);
+
 
   const clipId = instanceId + "-plotclip";
   defs.append("clipPath").attr("id", clipId)
@@ -1893,22 +1774,16 @@ Promise.all([
     .attr("fill", "#eef0fc")   // change right tint color here
     .style("opacity", 0);
 
-  const leftSource = overlayGroup.append("text")
-    .attr("y", innerHeight - 10)
-    .attr("text-anchor", "end")
-    .attr("font-family", "'Jost', sans-serif")
-    .attr("font-size", 14)
-    .attr("fill", "#33302a")
-    .style("opacity", 1)
-    .text("data source: The New York Times classified ads");
-    
-  const rightSource = overlayGroup.append("text")
-    .attr("y", innerHeight - 10)
-    .attr("font-family", "'Jost', sans-serif")
-    .attr("font-size", 14)
-    .attr("fill", "#33302a") 
+  const leftSource = g.append("text")
+    .attr("x", 0).attr("y", -14).attr("text-anchor", "start")
+    .attr("font-family", "'Jost', sans-serif").attr("font-size", 18).attr("font-weight", 700).attr("fill", "#33302a")
+    .text("Data Source 1961–2001: New York Times Classified Ads");
+
+  const rightSource = g.append("text")
+    .attr("y", -14)
+    .attr("font-family", "'Jost', sans-serif").attr("font-size", 18).attr("font-weight", 700).attr("fill", "#33302a")
     .style("opacity", 0)
-    .text("data source: REBNY Retail Report, 2001-2026");
+    .text("Data Source 2001–2025: REBNY Retail Report");
 
   const xAxisG = g.append("g").attr("class", "hdc-axis")
     .attr("transform", `translate(0,${innerHeight})`);
@@ -1923,10 +1798,14 @@ Promise.all([
   g.append("g").attr("class", "hdc-axis")
     .call(d3.axisLeft(y).ticks(5).tickFormat((d) => "$" + d3.format(",.0f")(d)));
 
-  g.append("text")
-    .attr("x", 0).attr("y", -14)
-    .attr("font-size", 16).attr("fill", "#33302a").attr("font-family", "'Jost', sans-serif")
-    .text("Average annual rent per square foot, adjusted for inflation");
+  const handScale = 0.7;
+  const pencil = {
+    width: 6, opacity: 0.6,
+    strands: 6, spread: 0.7, grain: 0.5, tooth: [3, 14],
+    jitter: 1.2 * handScale, step: 6, bow: 0.012 * handScale, maxBow: 2.5 * handScale,
+  };
+const dashPatterns = [];
+  const k0 = x(1) - x(0);   // px per year at the starting view
 
   // ---------- layers: one lines group + one points group per dataset ----------
   function makeLayer(seriesList, cls, dashed = false) {
@@ -1935,16 +1814,25 @@ Promise.all([
     const pts = g.append("g").attr("class", `${cls}-pts`)
       .attr("clip-path", `url(#${clipId})`).style("opacity", 0);
 
-    const paths = lines.selectAll("path")
+        const lineGroups = lines.selectAll("g.ce-series")
       .data(seriesList, (d) => d.key)
-      .join("path")
-      .attr("fill", "none")
-      .attr("stroke", (d) => d.color)
-      .attr("stroke-width", 3)
-      .attr("stroke-linecap", dashed ? "butt" : "round")
-      .attr("pathLength", dashed ? 1000 : null)
-      .attr("stroke-dasharray", dashed ? "12 9" : null)
-      .attr("filter", dashed ? null : inkFilter);
+      .join("g")
+      .attr("class", "ce-series")
+      .attr("stroke-dasharray", dashed ? "16 10" : null);
+      
+        if (dashed) {
+      const pid = `${instanceId}-dashpat-${cls}`, mid = `${instanceId}-dashmask-${cls}`;
+      const pat = defs.append("pattern").attr("id", pid).attr("patternUnits", "userSpaceOnUse")
+        .attr("width", 21).attr("height", 10);
+      pat.append("rect").attr("width", 12).attr("height", 10).attr("fill", "#fff");
+      dashPatterns.push(pat);
+      defs.append("mask").attr("id", mid).attr("maskUnits", "userSpaceOnUse")
+        .attr("x", -50).attr("y", -50).attr("width", innerWidth + 100).attr("height", innerHeight + 100)
+        .append("rect").attr("x", -50).attr("y", -50)
+        .attr("width", innerWidth + 100).attr("height", innerHeight + 100)
+        .attr("fill", `url(#${pid})`);
+      lineGroups.attr("mask", `url(#${mid})`);
+    }
 
     const groups = pts.selectAll("g")
       .data(seriesList, (d) => d.key)
@@ -1962,8 +1850,9 @@ Promise.all([
           // Ignore hover if this layer is hidden in the current scrollytelling state
           if (parseFloat(pts.style("opacity")) < 0.2) return;
 
-          d3.select(this).attr("r", 6.5);
-          const [mx, my] = d3.pointer(event, root.node());
+          d3.select(this).attr("r", 6.5)
+            .style("left", `${event.clientX + 12}px`)
+            .style("top", `${event.clientY - 28}px`);
 
           tooltip
             .style("opacity", 1)
@@ -1971,15 +1860,15 @@ Promise.all([
               `<div style="font-weight:600;color:${s.color};">${legendLabelOf(s.key)}</div>` +
               `<div>${v.year}: <strong>${fmtRent(v.value)}</strong> / sq ft</div>`
             )
-            .style("left", `${mx + 12}px`)
-            .style("top", `${my - 28}px`);
+            .style("left", `${event.clientX + 12}px`)
+.style("top", `${event.clientY - 28}px`);
         })
         .on("mousemove", function (event) {
           if (parseFloat(pts.style("opacity")) < 0.2) return;
-          const [mx, my] = d3.pointer(event, root.node());
+
           tooltip
-            .style("left", `${mx + 12}px`)
-            .style("top", `${my - 28}px`);
+            .style("left", `${event.clientX + 12}px`)
+            .style("top", `${event.clientY - 28}px`);
         })
         .on("mouseleave", function () {
           d3.select(this).attr("r", 4.5);
@@ -1987,15 +1876,20 @@ Promise.all([
         });
     });
 
-    function update() {
-      paths.attr("d", (d) => inkPath(d.values.map((v) => [x(v.year), y(v.value)]), d.key.length));
+        function update() {
+      lineGroups.each(function (d, i) {
+        const sel = d3.select(this);
+        sel.selectAll("*").remove();
+        inkPencilStroke(sel, d.values.map((v) => [x(v.year), y(v.value)]), {
+          ...pencil, color: d.color, seed: i + 1, cls: "ce-line",
+        });
+      });
       groups.each(function () {
         d3.select(this).selectAll("circle")
           .attr("cx", (v) => x(v.year))
           .attr("cy", (v) => y(v.value));
       });
     }
-
     return { lines: lines.node(), pts: pts.node(), update };
   }
 
@@ -2029,7 +1923,7 @@ Promise.all([
 
     // ---- note placement: nudge these numbers ----
   const NOTE_PAD = 10;         // gap to the right of the 2001 line
-  const NOTE_2001_LIFT = 110;   // px above the Manhattan (REBNY) line at 2001
+  const NOTE_2001_LIFT = -35;   // px above the Manhattan (REBNY) line at 2001
   const NOTE_BLK_DROP = 30;    // px below the Bleecker (REBNY) line at 2001
   const NOTE_NYT_LIFT = 100;    // px above the NYT cluster
 
@@ -2040,9 +1934,9 @@ Promise.all([
 
   // right of the 2001 line, above the Manhattan (REBNY) line
   const note2001 = makeNote(
-    ["Manhattan rents as a whole kept climbing",
-     "after 2001 at about the same pace",
-     "as in the decades before."],
+    ["After 2001, Manhattan rents continued",
+     "climbing at a similar rate",
+     "as before."],
     x(2001) + NOTE_PAD,
     sRebnyMan.length ? y(valueAtOrAfter(sRebnyMan[0], 2001)) - NOTE_2001_LIFT : 114,
     "start");
@@ -2066,8 +1960,14 @@ Promise.all([
     y(d3.max(s1, (s) => nearestValue(s, midYear))) - NOTE_NYT_LIFT,
     "middle");
 
-  const noteTargets = (a, b, c, d) => [
+    const refLabel = makeNote(["Data source changes in 2001"], x(2001) - 6, 0, "end");
+  const yMid = (+d3.select(note2001).attr("y") + (noteBleecker ? +d3.select(noteBleecker).attr("y") : +d3.select(note2001).attr("y") + 80)) / 2 - 40;
+  d3.select(refLabel).attr("y", yMid).attr("font-weight", 700);
+  d3.select(refLabel).select("tspan").attr("dy", 0);
+
+    const noteTargets = (a, b, c, d) => [
     [refLine.node(), a],
+    [refLabel, a],
     [note2001, a],
     [noteNyt, d],
     ...(noteBleecker ? [[noteBleecker, c]] : []),
@@ -2075,7 +1975,7 @@ Promise.all([
 
   const overlayTargets = (rightOp) => [
     [rightBg.node(), rightOp],
-    [rightSource.node(), rightOp ? .8 : 0],
+    [rightSource.node(), rightOp ? 1 : 0],
     [leftSource.node(), 1],
   ];
 
@@ -2116,11 +2016,24 @@ Promise.all([
   };
 
   // fade a text element out, swap its text, fade back in
+    const titleEl = root.insert("h3", "svg").attr("class", "hdc-title");
   const subtitleEl = root.insert("p", "svg").attr("class", "hdc-subtitle");
   const texts = {
-    e1:  { subtitle: "", caption: "" },
-    e1a: { subtitle: "", caption: "" },
-    e2:  { subtitle: "", caption: "" },
+    e1: {
+      title: "Commercial Rents in Greenwich Village tracked closely with Manhattan rents for 40 years",
+      subtitle: "Commercial rents per square foot per year, 1961–2001, in 2025 dollars",
+      caption: "",
+    },
+    e1a: {
+      title: "After 2001, Manhattan rents kept climbing on the same trajectory",
+      subtitle: "Commercial rents per square foot per year, 1961–2025, in 2025 dollars",
+      caption: "",
+    },
+    e2: {
+      title: "On Bleecker Street, a subset of Greenwich Village, rents surged",
+      subtitle: "Commercial rents per square foot per year, 1961–2025, in 2025 dollars",
+      caption: "",
+    },
   };
 
   function swapText(el, text, dur, instant) {
@@ -2130,7 +2043,7 @@ Promise.all([
     gsap.timeline()
       .to(node, { opacity: 0, duration: dur * 0.3, ease: "power1.out" })
       .add(() => el.text(text))
-      .to(node, { opacity: 1, duration: dur * 0.5, ease: "power1.in" });
+      .to(node, { opacity: 1, duration: dur * 0.3, ease: "power1.in" });
   }
 
   let current = null;
@@ -2156,16 +2069,24 @@ Promise.all([
 
     st.targets.forEach(([el, op]) => {
       gsap.to(el, { opacity: op, duration: dur, ease: "power1.inOut", overwrite: true });
-      d3.select(el).style("pointer-events", op > 0.2 ? "auto" : "none");
+            const isPts = /-pts$/.test(el.getAttribute("class") || "");
+      d3.select(el).style("pointer-events", isPts && op > 0.2 ? "auto" : "none");
     });
     tooltip.style("opacity", 0);
 
-    legendSpans.each(function (n) {
-      const hidden = name === "e1" && /rebny/i.test(n);
-      const op = st.legend.has(n) ? 1 : hidden ? 0 : 0.3;
-      gsap.to(this, { opacity: op, duration: dur, overwrite: true });
-    });
+        const isReb = (n) => /rebny/i.test(n);
+    const isBlk = (n) => /bleecker/i.test(n);
+    const rowOp = (n) =>
+      name === "e1"  ? (isReb(n) ? 0 : 1)
+      : name === "e1a" ? (isReb(n) ? (isBlk(n) ? 0 : 1) : 0.5)
+      : (isReb(n) ? 1 : 0.5);
+    const headOp = (h) =>
+      h.head === "nyt" ? (name === "e1" ? 1 : 0.5) : (name === "e1" ? 0 : 1);
 
+    legendSpans.each(function (n) { gsap.to(this, { opacity: rowOp(n), duration: dur, overwrite: true }); });
+    legendHeads.each(function (h) { gsap.to(this, { opacity: headOp(h), duration: dur, overwrite: true }); });
+    
+    swapText(titleEl, texts[name].title, dur, instant);
     swapText(subtitleEl, texts[name].subtitle, dur, instant);
     swapText(captionEl, texts[name].caption, dur, instant);
   }
@@ -2178,6 +2099,8 @@ Promise.all([
 
   function render() {
     x.domain([view.d0, view.d1]);
+    const kx = (x(1) - x(0)) / k0;
+    dashPatterns.forEach((p) => p.attr("patternTransform", `translate(${x(0)},0) scale(${kx},1)`));
     drawAxis();
     Object.values(L).forEach((l) => l.update());
 
@@ -2187,9 +2110,9 @@ Promise.all([
     rightBg.attr("x", clamped2001).attr("width", Math.max(0, innerWidth - clamped2001));
 
     rightSource.attr("x", clamped2001 + 10);
-    leftSource.attr("x", clamped2001 - 10);
 
     refLine.attr("x1", raw2001).attr("x2", raw2001);
+    moveNote(refLabel, x(2001) -6);
     moveNote(note2001, x(2001) + NOTE_PAD);
     if (noteBleecker) moveNote(noteBleecker, x(2001) + NOTE_PAD);
     moveNote(noteNyt, x(midYear));
@@ -2218,9 +2141,8 @@ Promise.all([
   const OTHER = "residential, open space, or other";
 
   const statuses = [
-    { key: "vacant",     label: "Has a vacant storefront",           color: "#33302a" },
+    { key: "vacant",     label: "Vacant",           color: "#33302a" },
     { key: "occupied",   label: "Occupied",                          color: "#b25a3f" },
-    { key: "demolished", label: "Demolished",                        color: "#636363" },
     { key: OTHER,        label: "Residential, open space, or other", color: TAN },
   ];
 
@@ -2231,6 +2153,14 @@ Promise.all([
 
   // one layer: every lot in the area, so the map draws and fits them together.
   // surveyed lots go last so they sit on top
+    lots.features.forEach((f) => {
+    const p = f.properties;
+    const hasVacant = Object.entries(p).some(
+      ([k, v]) => k !== "category" && /\bvacant\b/i.test(String(v ?? ""))
+    );
+    if (hasVacant) p.category = "vacant";
+  });
+
   const surveyed = new Set(lots.features.map((f) => f.properties.bbl));
   const rest = outlines.features
     .filter((f) => !surveyed.has(f.properties.bbl))
@@ -2239,12 +2169,19 @@ Promise.all([
 
   d3.select("#map-g").style("background", TAN);
 
-  const vacancyMap = createHandDrawnMap({
+    const vacancyMap = createHandDrawnMap({
     container: "#map-g",
     geojson: allLots,
     valueByFeature: (d) => d.properties.category,
     colorScale: colorScale,
     strokeOnly: false,
+    handScale: 0.7,
+    wobbleStep: 14,
+    grain: [
+      { length: [100, 300], thick: [8, 20], density: 0.25, dry: 0.5,  patch: 80, alpha: [0.04, 0.12], angle: -96, spread: 9, soft: 22 },
+      { length: [10, 40], thick: [2, 5],  density: 0.5,  dry: 0.45, patch: 50, alpha: [0.08, 0.22], angle: -85, spread: 7, soft: 4 },
+      { length: [2, 4],   thick: [0.5, 1.2], density: 1, dry: 0.35, patch: 30, alpha: [0.10, 0.25], angle: -89, spread: 20, soft: 0.5 },
+    ],
   });
 
 // zoom in: crop the viewBox to the surveyed lots
@@ -2260,6 +2197,9 @@ d3.select("#map-g svg").attr(
   vacancyMap.g.selectAll("path.hdc-feature")
   .attr("stroke-width", 0.5)
   .style("fill-opacity", FILL_OPACITY);
+
+  vacancyMap.g.selectAll("path.hdc-feature title").remove();
+  
 
   // street names: same italic serif as the Chart A labels
    const LABEL_DROP = 0.01;                        // fraction of the map's height; raise for more
@@ -2324,7 +2264,7 @@ const labelData = labels.features.flatMap((f) => {
     : [make(label)];
 });
 
-  vacancyMap.g
+  vacancyMap.svg.select("g.hdc-zoom-group")
     .append("g")
     .attr("class", "hdc-street-labels")
     .style("pointer-events", "none")
@@ -2347,10 +2287,13 @@ const labelData = labels.features.flatMap((f) => {
     .style("paint-order", "stroke")
     .text((d) => displayName[d.properties.label] ?? d.properties.label);
 
-  const tooltip = d3.select("body")
+    const tooltip = d3.select("body")
     .append("div")
-    .attr("class", "hdc-tooltip")
-    .style("opacity", 0);
+    .attr("class", "mapg-tooltip")
+    .style("position", "fixed")
+    .style("pointer-events", "none")
+    .style("opacity", 0)
+    .style("z-index", 9999);
 
   function moveTooltip(event) {
     const pad = 14;
@@ -2370,14 +2313,23 @@ const labelData = labels.features.flatMap((f) => {
     .selectAll("path.hdc-feature")
     .filter(isSurveyed)
     .style("cursor", "pointer")
-    .on("mouseenter", function (event, d) {
+        .on("mouseenter", function (event, d) {
       const p = d.properties;
-      const counts = [];
-      if (p.n_vacant)   counts.push(`${p.n_vacant} vacant`);
-      if (p.n_occupied) counts.push(`${p.n_occupied} occupied`);
-      const biz = p.businesses ? `<br>${String(p.businesses).slice(0, 140)}` : "";
+
+      // strip parentheticals, split on / or ;, trim, drop blanks and duplicates (case-insensitive)
+      const names = String(p.businesses ?? "")
+        .replace(/\s*\([^)]*\)/g, "")
+        .split(/[;/]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const unique = [...new Map(
+        names.filter((n) => !/^vacant$/i.test(n)).map((n) => [n.toLowerCase(), n])
+      ).values()];
+      if (p.category === "vacant") unique.push("Vacant");
+      const biz = unique.length ? `<br>${unique.join("/")}` : "";
+
       tooltip
-        .html(`<strong>${p.address ?? "Lot"}</strong><br>${counts.join(", ") || "Demolished"}${biz}`)
+        .html(`<strong>${p.address ?? "Lot"}</strong>${biz}`)
         .style("opacity", 1);
       moveTooltip(event);
       d3.select(this).attr("stroke-width", 1.6);
@@ -2400,6 +2352,9 @@ const labelData = labels.features.flatMap((f) => {
   .style("background", (d) => d3.interpolateRgb(TAN, d.color)(FILL_OPACITY))
   .style("border", (d) => (d.key === OTHER ? "1px solid rgba(51,48,42,0.4)" : null));
   row.append("span").text((d) => d.label);
+    legend.append("div")
+    .attr("class", "hdc-legend-note")
+    .text("Vacant = at least one vacant storefront at the address. Hover for counts.");
 
   if (window.ScrollTrigger) ScrollTrigger.refresh();    
 }).catch((err) => console.error("Chart G failed:", err));
@@ -2471,7 +2426,7 @@ fetch("data/metrics_comparison.json")
     });
 
     const width = 660, height = 440;
-    const margin = { top: 64, right: 50, bottom: 60, left: 150 };
+    const margin = { top: 64, right: 50, bottom: 80, left: 50 };
     const innerWidth = width - margin.left - margin.right;
     const innerHeight = height - margin.top - margin.bottom;
 
@@ -2479,25 +2434,25 @@ fetch("data/metrics_comparison.json")
     const root = d3.select("#chart-h1");
     root.html("").classed("hand-drawn-chart", true).attr("data-instance", instanceId);
     root.style("position", "relative");
-    const tooltip = root.append("div")
-      .attr("class", "hdc-tooltip")
-      .style("position", "absolute")
+        const tooltip = d3.select("body").append("div")
+      .attr("class", "ch1-tooltip")
+      .style("position", "fixed")
       .style("pointer-events", "none")
       .style("opacity", 0)
-      .style("z-index", "10");
+      .style("z-index", 9999);
 
     const placeTip = (event) => {
-      const [mx, my] = d3.pointer(event, root.node());
-      const rootW = root.node().clientWidth;
-      const flip = mx > rootW * 0.6;
       tooltip
-        .style("left", flip ? "auto" : `${mx + 12}px`)
-        .style("right", flip ? `${rootW - mx + 12}px` : "auto")
-        .style("top", `${my - 28}px`);
+        .style("left", `${event.clientX + 12}px`)
+        .style("top", `${event.clientY - 28}px`);
     };
-    const bindTip = (sel, html) => sel
-      .on("mouseenter", (event) => { tooltip.html(html).style("opacity", 1); placeTip(event); })
-      .on("mousemove", placeTip)
+    const bindTip = (sel, html, name) => sel
+      .on("mouseenter", (event) => {
+        if (current !== name) return;
+        tooltip.html(html).style("opacity", 1);
+        placeTip(event);
+      })
+      .on("mousemove", (event) => { if (current === name) placeTip(event); })
       .on("mouseleave", () => tooltip.style("opacity", 0));
 
     const svg = root.append("svg")
@@ -2516,6 +2471,16 @@ fetch("data/metrics_comparison.json")
     const OFFSET = 14;
     const FONT = "'Jost', sans-serif";
     const INK = "#33302a";
+    const handScale = 0.5, wobbleStep = 12;
+    const outlineWidth = 0.4, outlineOpacity = 0.4, strokeDarken = 0.0;
+    const grain = [
+      { freq: 0.004, octaves: 2, contrast: 2.2, bright: 0, strength: 0.28, warp: 20 },
+    ];
+    const brush = [
+      { length: [200, 400], thick: [36, 88],    density: 0.25, dry: 0.5,  patch: 200, alpha: [0.10, 0.26], angle: -5, spread: 9,  fade: 0.5,  soft: 10 },
+      { length: [120, 300], thick: [12, 22],     density: 0.45, dry: 0.45, patch: 110, alpha: [0.22, 0.50], angle: 5, spread: 7,  fade: 0.45, soft: 4 },
+      { length: [8, 16],   thick: [4, 8], density: 0.8,  dry: 0.35, patch: 80,  alpha: [0.16, 0.36], angle: -10, spread: 30, fade: 0.4,  soft: 2 },
+    ];
     const layers = {};
     
 
@@ -2552,11 +2517,11 @@ fetch("data/metrics_comparison.json")
       // direction cues on either side of zero
       layer.append("text")
         .attr("x", x0 - 8).attr("y", -10).attr("text-anchor", "end")
-        .attr("font-size", 13).attr("fill", INK).attr("fill-opacity", 0.7).attr("font-family", FONT)
+        .attr("font-size", 13).attr("fill", INK).attr("fill-opacity", 1).attr("font-family", FONT)
         .text("\u2190 Decrease");
       layer.append("text")
         .attr("x", x0 + 8).attr("y", -10).attr("text-anchor", "start")
-        .attr("font-size", 13).attr("fill", INK).attr("fill-opacity", 0.7).attr("font-family", FONT)
+        .attr("font-size", 13).attr("fill", INK).attr("fill-opacity", 1).attr("font-family", FONT)
         .text("Increase \u2192");
 
       // bottom axis with faint gridlines
@@ -2580,27 +2545,51 @@ fetch("data/metrics_comparison.json")
         const bx = pct >= 0 ? x0 : x(pct);
         const bw = Math.abs(x(pct) - x0);
 
-        const rect = layer.append("rect")
-          .attr("class", "hdc-bar")
-          .attr("x", bx).attr("y", by).attr("width", bw).attr("height", bh)
-          .attr("fill", s.color).style("opacity", 0.9)
-          .attr("filter", inkFilter);
-        bars.push({ sel: rect, x: bx, w: bw, x0 });
+                const seed = 17 + i * 31 + Object.keys(states).indexOf(name) * 101;
+        const opt = { jitter: 2 * handScale, bowScale: handScale, step: wobbleStep };
 
-        // area name on the left, in the bar's color
+        const grainId = installGrainFilter(defs, `${instanceId}-grain-${name}-${i}`, {
+          layers: grain, seed: seed + 3,
+          region: { x: bx - 12, y: by - 12, w: bw + 24, h: bh + 24 },
+        });
+        const brushId = installBrushGrain(defs, `${instanceId}-brush-${name}-${i}`, {
+          x: bx, y: by, w: Math.max(bw, 0), h: bh, seed: seed + 9, layers: brush,
+        });
+
+        const fill = layer.append("path")
+          .attr("class", "hdc-bar")
+          .attr("d", inkRectPath(bx, by, bw, bh, seed, opt))
+          .attr("fill", s.color).attr("stroke", "none")
+          .attr("filter", `url(#${grainId})`)
+          .attr("mask", `url(#${brushId})`);
+        bars.push({ sel: fill, x: bx, w: bw, x0 });
+
+        if (outlineWidth > 0) {
+          layer.append("path")
+            .attr("d", inkRectPath(bx, by, bw, bh, seed, opt))
+            .attr("fill", "none")
+            .attr("stroke", d3.color(s.color).darker(strokeDarken * 2).formatHex())
+            .attr("stroke-width", outlineWidth).attr("stroke-opacity", outlineOpacity)
+            .attr("stroke-linejoin", "round");
+        }
+
+        const lx = pct >= 0 ? x(pct) + 8 : x(pct) - 8;
+        const anchor = pct >= 0 ? "start" : "end";
+
+        // area name, above the percent
         layer.append("text")
-          .attr("x", -12).attr("y", by + bh / 2 + 5).attr("text-anchor", "end")
+          .attr("x", lx).attr("y", by + bh / 2 - 12)
+          .attr("text-anchor", anchor)
           .attr("font-size", 16).attr("font-weight", 600)
-          .attr("fill", s.color).attr("font-family", FONT)
+          .attr("fill", INK).attr("font-family", FONT)
           .text(names[s.key]);
 
-        // percent label at the bar end
+        // percent at the bar end
         layer.append("text")
-          .attr("x", pct >= 0 ? x(pct) + 8 : x(pct) - 8)
-          .attr("y", by + bh / 2 + 6)
-          .attr("text-anchor", pct >= 0 ? "start" : "end")
+          .attr("x", lx).attr("y", by + bh / 2 + 10)
+          .attr("text-anchor", anchor)
           .attr("font-size", 20).attr("font-weight", 600)
-          .attr("fill", s.color).attr("font-family", FONT)
+          .attr("fill", INK).attr("font-family", FONT)
           .text(pctFmt(pct));
 
         // hover target covers the whole row
@@ -2611,16 +2600,16 @@ fetch("data/metrics_comparison.json")
           `<div style="font-weight:600;color:${s.color};">${names[s.key]}</div>` +
           `<div>${Y0}: <strong>${st.fmt(a)}</strong></div>` +
           `<div>${Y1}: <strong>${st.fmt(b)}</strong></div>` +
-          `<div>Change: ${pctFmt(pct)}</div>`
+          `<div>Change: ${pctFmt(pct)}</div>`,
+          name
         );
       });
 
       // zero line, drawn last so it sits on top of the bars
-      layer.append("path")
-        .attr("d", inkPath([[x0, -2], [x0, innerHeight / 2], [x0, innerHeight]], 3))
-        .attr("fill", "none").attr("stroke", INK).attr("stroke-width", 2)
-        .attr("stroke-linecap", "round").attr("filter", inkFilter);
-
+      layer.append("line")
+        .attr("x1", x0).attr("x2", x0).attr("y1", -2).attr("y2", innerHeight)
+        .attr("stroke", INK).attr("stroke-width", 1)
+        .attr("shape-rendering", "geometricPrecision");
       layers[name] = layer;
     });
 
@@ -2635,18 +2624,24 @@ fetch("data/metrics_comparison.json")
       current = name;
       tooltip.style("opacity", 0);
 
-      if (prev && layers[prev]) {
-  layers[prev]
-    .style("pointer-events", "none")
-    .transition("layer").duration(dur).ease(d3.easeCubicInOut)
-    .style("opacity", 0);
-}
+      const FADE_POWER = 2;   // higher = more overlap (less dip, more see-through); 1 = plain linear
+      const easeOut = d3.easePolyIn.exponent(FADE_POWER);    // old layer lingers, then drops
+      const easeIn  = d3.easePolyOut.exponent(FADE_POWER);   // new layer rises early
 
-layers[name]
-  .interrupt("layer")
-  .style("pointer-events", "all")
-  .transition("layer").duration(dur).ease(d3.easeCubicInOut)
-  .style("opacity", 1);
+      if (prev && layers[prev]) {
+        layers[prev]
+          .style("pointer-events", "none")
+          .interrupt("layer")
+          .transition("layer").duration(dur).ease(easeOut)
+          .style("opacity", 0);
+      }
+
+      layers[name]
+        .raise()                                   // incoming layer draws on top of the outgoing one
+        .interrupt("layer")
+        .style("pointer-events", "all")
+        .transition("layer").duration(dur).ease(easeIn)
+        .style("opacity", 1);
     }
 
     window.chartH1.show = show;
@@ -2850,7 +2845,7 @@ chartH("#chart-h", "data/hh_size.json"); */
                      "#e08248", "#52889b", "#f9eac0", "#6a2238"];
     const UNCLASSIFIED_COLOR = "#d9d9d9";    // light grey
     const VACANT_COLOR       = "#33302a";    // dark grey
-    const FILL_OPACITY       = 0.6;          // strength of the color; mixed into BG, not applied as alpha
+    const FILL_OPACITY       = 0.65;          // strength of the color; mixed into BG, not applied as alpha
     const BG                 = "#dbc398";    // page background the colors are premixed with
 
     const colored = groups.filter((g) => !isUnclassified(g) && !isVacant(g));
@@ -2933,6 +2928,66 @@ const K      = avail;                                // px per 100% share
     const textW = {};
     groups.forEach((g) => { textW[g] = ctx.measureText(signNames[g] ?? g).width; });
 
+// ---------- geometric wobble: bake a smooth displacement into each piece's paths (vector, so it antialiases) ----------
+const WOBBLE_PX = .5;      // wobble amplitude in on-screen px
+const WOBBLE_PERIOD = 30;   // native units between wobble peaks: lower = shakier, higher = lazier
+const SAMPLE = 2;           // native units between points: lower = smoother
+
+function wobblePiece(p, seed) {
+  const NS = "http://www.w3.org/2000/svg";
+  const tmp = document.createElementNS(NS, "svg");
+  tmp.setAttribute("style", "position:absolute;width:0;height:0;visibility:hidden");
+  tmp.innerHTML = p.html;
+  document.body.appendChild(tmp);
+
+  const amp = WOBBLE_PX / SY;
+  const cols = Math.max(2, Math.ceil(p.w / WOBBLE_PERIOD)), rows = Math.max(2, Math.ceil(p.h / WOBBLE_PERIOD));
+  const nx = inkValueNoise(inkRng(seed), cols, rows), ny = inkValueNoise(inkRng(seed + 99), cols, rows);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  // displacement depends on position only, so shapes that share an edge stay joined
+  const EDGE = Math.max(6, p.w * 0.15);   // native units over which side wobble fades out
+const GROUND = 12;                      // native units over which vertical wobble fades at the base
+// displacement depends on position only, so shared edges inside a piece stay joined;
+// x-wobble fades to 0 at the left/right walls, y-wobble fades to 0 at the ground line
+const disp = (x, y) => {
+  const u = clamp01((x - p.x) / p.w), v = clamp01((y - p.y) / p.h);
+  const wx = inkSmooth(0, EDGE, x - p.x) * inkSmooth(0, EDGE, p.x + p.w - x);
+  const wy = inkSmooth(0, GROUND, p.y + p.h - y);
+  return [x + (nx(u, v) - 0.5) * 2 * amp * wx, y + (ny(u, v) - 0.5) * 2 * amp * wy];
+};
+  const GEOM = ["x", "y", "width", "height", "points", "cx", "cy", "r", "rx", "ry", "x1", "y1", "x2", "y2", "d"];
+
+  tmp.querySelectorAll("path, rect, polygon, polyline, circle, ellipse, line").forEach((el) => {
+    if (el.closest("defs, clipPath, mask")) return;
+    const L = el.getTotalLength();
+    if (!(L > 0)) return;
+    const n = Math.max(2, Math.ceil(L / SAMPLE));
+    const subs = [[]];
+    let prev = null;
+    for (let i = 0; i <= n; i++) {
+      const pt = el.getPointAtLength((i / n) * L);
+      if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) > SAMPLE * 1.5 + 0.5) subs.push([]);  // moveto jump = new subpath
+      subs[subs.length - 1].push([pt.x, pt.y]);
+      prev = pt;
+    }
+    let d = "";
+    subs.forEach((s) => {
+      if (s.length < 2) return;
+      const closed = Math.hypot(s[0][0] - s[s.length - 1][0], s[0][1] - s[s.length - 1][1]) < SAMPLE * 1.5;
+      if (closed) s.pop();
+      d += "M" + s.map(([x, y]) => disp(x, y).map((v) => v.toFixed(2)).join(",")).join("L") + (closed ? "Z" : "");
+    });
+    const path = document.createElementNS(NS, "path");
+    [...el.attributes].forEach((a) => { if (!GEOM.includes(a.name)) path.setAttribute(a.name, a.value); });
+    path.setAttribute("d", d);
+    el.replaceWith(path);
+  });
+  p.html = tmp.innerHTML;
+  tmp.remove();
+}
+groups.forEach((g, i) => wobblePiece(pieces[g], 21 + i * 5));
+
+
     // ---------- DOM ----------
     const root = d3.select("#chart-i");
     root.selectAll("*").remove();
@@ -3005,7 +3060,7 @@ const K      = avail;                                // px per 100% share
           this.style.setProperty("fill", tint);                       // white -> premixed solid tint
           this.style.setProperty("fill-opacity", "1");
         } else if (r <= 10 && gr <= 10 && b <= 10 && LINE_PX > 0) {
-          this.setAttribute("stroke", "#000");              // black shape -> min thickness
+          this.setAttribute("stroke", "#33302a");              // black shape -> min thickness
           this.setAttribute("stroke-width", LINE_PX);
           this.setAttribute("stroke-linejoin", "round");
         }
@@ -3013,6 +3068,64 @@ const K      = avail;                                // px per 100% share
       // keep every stroke a constant on-screen width while the piece is stretched in x
       d3.select(this).selectAll(SHAPES).attr("vector-effect", "non-scaling-stroke");
     });
+
+// ---------- grain + brush (chart-H values) ----------
+const grain = [
+  { freq: 0.004, octaves: 2, contrast: 2.2, bright: 0, strength: 0.28, warp: 20 },
+];
+const brush = [
+  { length: [200, 400], thick: [36, 88], density: 0.25, dry: 0.5,  patch: 200, alpha: [0.10, 0.26], angle: 90,  spread: 9,  fade: 0.5,  soft: 10 },
+  { length: [120, 300], thick: [12, 22], density: 0.45, dry: 0.45, patch: 110, alpha: [0.22, 0.50], angle: 90,   spread: 7,  fade: 0.45, soft: 4 },
+  { length: [2, 4],    thick: [1, 2],   density: 4,  dry: 0.75, patch: 80,  alpha: [0.16, 0.77], angle:90, spread: 30, fade: 0.4,  soft: .5 },
+];
+
+const maxW = new Map(groups.map((g) => [g, 0]));
+data.forEach((y) => {
+  const pc = (g) => y.segments.find((s) => s.group === g)?.pct ?? 0;
+  const tot = d3.sum(groups, pc) || 1;
+  groups.forEach((g) => maxW.set(g, Math.max(maxW.get(g), (pc(g) / tot) * K)));
+});
+
+const TEX_SCALE = 2;
+const bgc = d3.color(BG);
+async function makeTexture(g, i) {
+  const w = Math.max(40, Math.ceil(maxW.get(g))), h = Math.ceil(pieces[g].h * SY), P = 12;
+  const off = d3.create("svg").attr("xmlns", "http://www.w3.org/2000/svg")
+    .attr("width", w * TEX_SCALE).attr("height", h * TEX_SCALE).attr("viewBox", `0 0 ${w} ${h}`);
+  const od = off.append("defs");
+  installBrushGrain(od, "b", { x: 0, y: 0, w, h, seed: 5 + i * 7, layers: brush });
+  installLayeredGrainFilter(od, "g", { layers: grain, seed: 3 + i * 11, region: { x: -P, y: -P, w: w + 2 * P, h: h + 2 * P } });
+  off.append("rect").attr("width", w).attr("height", h).attr("fill", "#fff")
+    .attr("filter", "url(#g)").attr("mask", "url(#b)");
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(off.node()));
+  await img.decode();
+  const cv = document.createElement("canvas");
+  cv.width = w * TEX_SCALE; cv.height = h * TEX_SCALE;
+  const c = cv.getContext("2d");
+  c.drawImage(img, 0, 0, cv.width, cv.height);
+  const id = c.getImageData(0, 0, cv.width, cv.height), px = id.data;
+  for (let k = 0; k < px.length; k += 4) {          // texture "keep" alpha -> page-colored "erase" alpha
+    px[k] = bgc.r; px[k + 1] = bgc.g; px[k + 2] = bgc.b; px[k + 3] = 255 - px[k + 3];
+  }
+  c.putImageData(id, 0, 0);
+  return { url: cv.toDataURL("image/png"), w, h };
+}
+const tex = await Promise.all(groups.map(makeTexture));
+
+bld.each(function (g) {
+  const i = groups.indexOf(g), t = tex[i], b = d3.select(this);
+  const cp = b.append("clipPath").attr("id", `ci-clip-${i}`);
+  cp.append("rect").attr("x", 0).attr("y", artTop(g) - 2).attr("height", t.h + 2).attr("width", 0);
+  b.insert("image", "text.sign-label")
+    .attr("class", "tex").attr("href", t.url)
+    .attr("x", 0).attr("y", artTop(g)).attr("width", t.w).attr("height", t.h)
+    .attr("preserveAspectRatio", "none")
+    .attr("clip-path", `url(#ci-clip-${i})`)
+    .style("pointer-events", "none");
+});
+
+
 
     bld.append("text").attr("class", "sign-label")
       .attr("text-anchor", "middle")
@@ -3078,6 +3191,8 @@ groups.forEach((g) => {
       bld.transition().duration(duration)
         .attr("transform", (g) => `translate(${pos.get(g).x},0)`);
 
+bld.select("clipPath rect").transition().duration(duration).attr("width", (g) => pos.get(g).w);
+
       // one piece: undo its viewBox origin, then stretch x to the building's width, y at the shared scale
       bld.select("g.piece").transition().duration(duration)
         .attr("opacity", (g) => pct(g) < EPS ? 0 : 1)
@@ -3105,7 +3220,10 @@ const fits = (g) => pct(g) >= EPS && pos.get(g).w >= textW[g] + 2 * SIGN_PAD;
 bld.select("text.sign-label").transition().duration(duration)
   .attr("x", (g) => pos.get(g).w / 2)
   .attr("y", (g) => artTop(g) + SIGN_DY)          // always on the building, never below
-  .style("fill", (g) => isVacant(g) ? "#fff" : SIGN_COLOR);
+  .style("fill", (g) => isVacant(g) ? "#fff" : SIGN_COLOR)
+  .style("stroke", (g) => isVacant(g) ? "#33302a" : "none")
+  .style("paint-order", "stroke fill")
+  .style("stroke-width", (g) => isVacant(g) ? "0.5px" : "0px");
 
 // opacity set directly, not inside the transition, so it is only ever 0 or 1
 bld.select("text.sign-label")
@@ -3138,7 +3256,7 @@ console.log("svg w×h px:", r.width, r.height, "| expected h:", (r.width * heigh
 function createChartJ(dataPath = "data/focus_small_multiples.json") {
   const metric    = "n";
   const sharedY   = true;
-  const lineColor = "#b25a3f";
+  const lineColor = "#565148";
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const fmt  = metric === "share" ? d3.format(".1%") : d3.format("d");
   const mq   = window.matchMedia("(max-width: 600px)");
@@ -3151,56 +3269,25 @@ function createChartJ(dataPath = "data/focus_small_multiples.json") {
     }));
     const globalMax = d3.max(series, s => d3.max(s.values, v => v.y));
 
-    const root = d3.select("#chart-j").classed("chart-j", true).html("");
+   const root = d3.select("#chart-j").classed("chart-j", true).classed("hand-drawn-chart", true).html("");
     const buttons = root.append("div").attr("class", "cj-buttons")
       .attr("role", "group").attr("aria-label", "Business type");
       const plot = root.append("div").attr("class", "cj-plot");
 
-// Chart J tooltip, built like map-g's: body-level, fixed, positioned by clientX/Y
-const tip = d3.select("body").append("div")
-  .attr("class", "hdc-tooltip")
-  .style("opacity", 0);
+        const W = 720, H = 660, M = { top: 30, right: 30, bottom: 70, left: 80 };
+    const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
+    const FONT = "'Jost', sans-serif", INK = "#33302a";
+    const handScale = 0.7;
+    const pencil = {
+      width: 2.8, opacity: 0.6,
+      strands: 7, spread: 0.5, grain: 0.5, tooth: [3, 14],
+      jitter: 1.2 * handScale, step: 14, bow: 0.012 * handScale, maxBow: 2.5 * handScale,
+    };
 
-window.addEventListener("mousemove", (event) => {
-  // only act while the mouse is over chart J's plot
-  if (!plot.node().contains(event.target)) { tip.style("opacity", 0); return; }
-
-  // find whatever tooltip the shared code is showing (lines or points)
-  const shared = Array.from(document.querySelectorAll('[class*="tooltip"]'))
-    .find((el) => {
-      if (el === tip.node()) return false;
-      const cs = getComputedStyle(el);
-      return cs.display !== "none" && parseFloat(cs.opacity) > 0 && el.innerHTML.trim();
-    });
-
-  if (!shared) { tip.style("opacity", 0); return; }
-
-  tip.html(shared.innerHTML).style("opacity", 1);
-  shared.style.visibility = "hidden";   // hide the misplaced one
-
-  const pad = 14, node = tip.node();
-  const w = node.offsetWidth, h = node.offsetHeight;
-  let left = event.clientX + pad;
-  let top  = event.clientY + pad;
-  if (left + w > window.innerWidth - 8) left = event.clientX - w - pad;
-  if (top + h > window.innerHeight - 8) top = event.clientY - h - pad;
-  tip.style("left", `${left}px`).style("top", `${top}px`);
-}, true);
-    
-
-// The shared chart function builds its own tooltip inside #chart-j.
-// Copy its text and visibility into ours (it stays hidden by the CSS below).
-new MutationObserver(() => {
-  const shared = root.node().querySelector(".hdc-tooltip");
-  if (!shared) { tip.style("opacity", 0); return; }
-  tip.html(shared.innerHTML)
-     .style("opacity", getComputedStyle(shared).opacity);
-}).observe(plot.node(), {
-  subtree: true, childList: true, attributes: true, characterData: true
-});
-
-
-
+    const tip = d3.select("body").append("div")
+      .attr("class", "cj-tooltip")
+      .style("position", "fixed").style("pointer-events", "none")
+      .style("opacity", 0).style("z-index", 9999);
 
     const pct = d3.format(".1%"), num = d3.format(",");
     let current = null;
@@ -3210,47 +3297,44 @@ new MutationObserver(() => {
       if (!s) return;
       current = s.key;
 
-      createHandDrawnLineChart({
-        container: plot.node(),
-        categories: [{ key: s.key, label: s.label, color: lineColor }],
-        data: [{ key: s.key, values: s.values }],
-        width: 860,     
-        mainHeight: 760,
-        brush: false,
-        yMax: sharedY ? globalMax : null,
-        tooltip: (key, p) =>
-          `<strong>${s.label}, ${p.x}: ${p.n}</strong><br>`
+            plot.html("");
+      const instanceId = typeof inkNextId === "function" ? inkNextId("hdc-chart-j") : "hdc-chart-j";
+      const svg = plot.append("svg").attr("class", "hdc-main")
+        .attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").style("height", "auto");
+      const defs = svg.append("defs");
+      const ink = typeof installInkFilters === "function" ? installInkFilters(defs, instanceId) : null;
+      const inkFilter = ink ? `url(#${ink.filterId})` : null;
+      const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+
+      const x = d3.scaleLinear().domain(d3.extent(s.values, (v) => v.x)).range([0, iw]);
+      const y = d3.scaleLinear().domain([0, sharedY ? globalMax : d3.max(s.values, (v) => v.y)]).nice().range([ih, 0]);
+
+      g.append("g").attr("class", "hdc-axis").attr("transform", `translate(0,${ih})`)
+        .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+      g.append("g").attr("class", "hdc-axis").call(d3.axisLeft(y).ticks(6).tickFormat(fmt));
+
+      inkPencilStroke(g, s.values.map((v) => [x(v.x), y(v.y)]), {
+        ...pencil, color: lineColor, seed: 1, cls: "cj-line",
       });
 
+      const pts = g.append("g").selectAll("g").data(s.values).join("g")
+        .attr("transform", (v) => `translate(${x(v.x)},${y(v.y)})`);
+      pts.append("circle").attr("r", 4.5).attr("fill", lineColor).attr("filter", inkFilter);
+      pts.append("circle").attr("r", 12).attr("fill", "transparent").style("cursor", "pointer")
+        .on("mouseenter", (event, v) => {
+          tip.html(`<strong>${s.label}, ${v.x}: ${v.n}</strong>`).style("opacity", 1)
+            .style("left", `${event.clientX + 12}px`).style("top", `${event.clientY - 28}px`);
+        })
+        .on("mousemove", (event) => {
+          tip.style("left", `${event.clientX + 12}px`).style("top", `${event.clientY - 28}px`);
+        })
+        .on("mouseleave", () => tip.style("opacity", 0));
 
-      // Chart J's own axis titles, drawn after each redraw
-const svg = plot.select("svg");
-if (!svg.attr("data-vb0")) svg.attr("data-vb0", svg.attr("viewBox"));  // remember the original
-const vb0 = svg.attr("data-vb0").split(/\s+/).map(Number);             // [x, y, w, h]
-
-const padL = 40, padB = 36;   // extra room: raise these if the titles still get cut off
-svg.attr("viewBox", `${vb0[0] - padL} ${vb0[1]} ${vb0[2] + padL} ${vb0[3] + padB}`);
-
-svg.selectAll(".cj-axis-title").remove();
-
-svg.append("text")
-  .attr("class", "cj-axis-title")
-  .attr("x", vb0[0] + vb0[2] / 2)
-  .attr("y", vb0[1] + vb0[3] + padB - 12)
-  .attr("text-anchor", "middle")
-  .attr("font-family", "'Jost', sans-serif")
-  .attr("font-size", 20)
-  .attr("fill", "#33302a")
-  .text("Year");
-
-svg.append("text")
-  .attr("class", "cj-axis-title")
-  .attr("transform", `translate(${vb0[0] - padL + 32},${vb0[1] + vb0[3] / 2}) rotate(-90)`)
-  .attr("text-anchor", "middle")
-  .attr("font-family", "'Jost', sans-serif")
-  .attr("font-size", 20)
-  .attr("fill", "#33302a")
-  .text("Number of businesses");
+      svg.append("text").attr("x", M.left + iw / 2).attr("y", H - 12).attr("text-anchor", "middle")
+        .attr("font-family", FONT).attr("font-size", 20).attr("fill", INK).text("Year");
+      svg.append("text").attr("transform", `translate(24,${M.top + ih / 2}) rotate(-90)`)
+        .attr("text-anchor", "middle").attr("font-family", FONT).attr("font-size", 20)
+        .attr("fill", INK).text("Number of businesses");
 
       buttons.selectAll("button")
         .classed("is-active", d => d.key === current)
@@ -3334,10 +3418,18 @@ function createChartK(data = null) {
     }
   ];
 
-  const accentColor = "#b25a3f";
+  const accentColor = "#565148";
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const fmtCurrency = d3.format("$,.0f");
   const fmtK = (d) => `$${Math.round(d / 1000)}k`;
+
+    // hand-drawn controls for this chart
+   const handScale = .7;
+  const pencil = {
+    width: 2.8, opacity: 0.6,
+    strands: 7, spread: 0.5, grain: 0.5, tooth: [3, 14],
+    jitter: 1.2 * handScale, step: 14, bow: 0.012 * handScale, maxBow: 2.5 * handScale,
+  };
 
   // Deterministic pixel jitter (dx, dy) so overlapping baselines & vertical jumps separate cleanly
   const jitterByKey = {
@@ -3475,35 +3567,15 @@ function createChartK(data = null) {
       .join("g")
       .attr("class", "ck-series");
 
-    // 1. Hand-drawn horizontal 5-year fading baseline
-    storeGroups.append("path")
-      .attr("class", "ck-baseline")
-      .attr("d", (d) => {
-        const c = coords(d);
-        const midX = (c.x0 + c.x1) / 2;
-        return inkPath([[c.x0, c.y0], [midX, c.y0], [c.x1, c.y0]], d.seed);
-      })
-      .attr("fill", "none")
-      .attr("stroke", (d) => `url(#${instanceId}-fade-${d.key})`)
-      .attr("opacity", 0.6)
-      .attr("stroke-width", 2.8)
-      .attr("stroke-linecap", "round")
-      .attr("filter", inkFilter);
-
-    // 2. Hand-drawn vertical renewal jump
-    storeGroups.append("path")
-      .attr("class", "ck-cliff")
-      .attr("d", (d) => {
-        const c = coords(d);
-        const midY = (c.y0 + c.y1) / 2;
-        return inkPath([[c.x1, c.y0], [c.x1, midY], [c.x1, c.y1]], d.seed + 10);
-      })
-      .attr("fill", "none")
-      .attr("stroke", accentColor)
-      .attr("opacity", 0.6)
-      .attr("stroke-width", 2.8)
-      .attr("stroke-linecap", "round")
-      .attr("filter", inkFilter);
+        storeGroups.each(function (d) {
+      const sel = d3.select(this), c = coords(d);
+      inkPencilStroke(sel, [[c.x0, c.y0], [c.x1, c.y0]], {
+        ...pencil, color: `url(#${instanceId}-fade-${d.key})`, seed: d.seed, cls: "ck-baseline",
+      });
+      inkPencilStroke(sel, [[c.x1, c.y0], [c.x1, c.y1]], {
+        ...pencil, color: accentColor, seed: d.seed + 10, cls: "ck-cliff",
+      });
+    });
 
     // 4. Top endpoint marker (filled = closed, hollow = moved)
     storeGroups.append("circle")
@@ -3558,12 +3630,12 @@ const labels = labelLayer.selectAll("text.ck-label")
     const tipHtml = (d) => {
       const approx = d.approx ? "~" : "";
       const outcome = d.outcome === "moved" ? "Relocated" : "Closed at renewal";
-      return (
+           return (
         `<div style="font-weight:600;color:${accentColor};">${d.name}</div>` +
         `<div>${d.detail}</div>` +
         `<div>${d.year}: ${fmtCurrency(d.prevRent)} \u2192 ${approx}${fmtCurrency(d.newRent)} / month (${approx}${d.mult}\u00d7)</div>` +
         `<div>${outcome}</div>` +
-        `<div style="opacity:.7;">${d.source}</div>`
+        (d.source ? `<div style="opacity:.7;">${d.source}</div>` : "")
       );
     };
 
@@ -3617,7 +3689,7 @@ labels
       .attr("x", 9).attr("y", 18).attr("dominant-baseline", "middle")
       .attr("font-family", "'Jost', sans-serif")
       .attr("font-size", "14px").attr("fill", "#33302a")
-      .text("Relocated (closed 2020)");
+      .text("Relocated");
 
     let current = "all";
 
@@ -3960,7 +4032,7 @@ function createChartL(data = null) {
 
 function createChartM(dataPath = "data/lgbtq_chart.json") {
   const metric    = "n";
-  const lineColor = "#b25a3f";
+  const lineColor = "#565148";
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const mq   = window.matchMedia("(max-width: 600px)");
 
@@ -3973,89 +4045,62 @@ function createChartM(dataPath = "data/lgbtq_chart.json") {
     };
     const yMax = d3.max(s.values, v => v.y);
 
-    const root = d3.select("#chart-m").classed("chart-m", true).html("");
+    const root = d3.select("#chart-m").classed("chart-m", true).classed("hand-drawn-chart", true).html("");
     const plot = root.append("div").attr("class", "cm-plot");
-
-    // Chart M tooltip, built like chart J's: body-level, fixed, positioned by clientX/Y
     const tip = d3.select("body").append("div")
-      .attr("class", "hdc-tooltip")
-      .style("opacity", 0);
+      .attr("class", "cm-tooltip")
+      .style("position", "fixed").style("pointer-events", "none")
+      .style("opacity", 0).style("z-index", 9999);
 
-    window.addEventListener("mousemove", (event) => {
-      if (!plot.node().contains(event.target)) { tip.style("opacity", 0); return; }
+        function draw() {
+      const W = 720, H = 660, M = { top: 30, right: 30, bottom: 70, left: 80 };
+      const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
+      const handScale = 1;
+      const pencil = {
+        width: 3.4, opacity: 0.6,
+        strands: 7, spread: 0.8, grain: 0.5, tooth: [3, 14],
+        jitter: 1.2 * handScale, step: 14, bow: 0.012 * handScale, maxBow: 2.5 * handScale,
+      };
 
-      const shared = Array.from(document.querySelectorAll('[class*="tooltip"]'))
-        .find((el) => {
-          if (el === tip.node()) return false;
-          const cs = getComputedStyle(el);
-          return cs.display !== "none" && parseFloat(cs.opacity) > 0 && el.innerHTML.trim();
-        });
+      plot.html("");
+      const instanceId = typeof inkNextId === "function" ? inkNextId("hdc-chart-m") : "hdc-chart-m";
+      const svg = plot.append("svg").attr("class", "hdc-main")
+        .attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").style("height", "auto");
+      const defs = svg.append("defs");
+      const ink = typeof installInkFilters === "function" ? installInkFilters(defs, instanceId) : null;
+      const inkFilter = ink ? `url(#${ink.filterId})` : null;
+      const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
 
-      if (!shared) { tip.style("opacity", 0); return; }
+      const x = d3.scaleLinear().domain(d3.extent(s.values, (v) => v.x)).range([0, iw]);
+      const y = d3.scaleLinear().domain([0, yMax]).nice().range([ih, 0]);
 
-      tip.html(shared.innerHTML).style("opacity", 1);
-      shared.style.visibility = "hidden";
+      g.append("g").attr("class", "hdc-axis").attr("transform", `translate(0,${ih})`)
+        .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+      g.append("g").attr("class", "hdc-axis")
+        .call(d3.axisLeft(y).ticks(6).tickFormat(d3.format(",.0f")));
 
-      const pad = 14, node = tip.node();
-      const w = node.offsetWidth, h = node.offsetHeight;
-      let left = event.clientX + pad;
-      let top  = event.clientY + pad;
-      if (left + w > window.innerWidth - 8) left = event.clientX - w - pad;
-      if (top + h > window.innerHeight - 8) top = event.clientY - h - pad;
-      tip.style("left", `${left}px`).style("top", `${top}px`);
-    }, true);
-
-    // Copy the shared function's own tooltip text and visibility into ours
-    new MutationObserver(() => {
-      const shared = root.node().querySelector(".hdc-tooltip");
-      if (!shared) { tip.style("opacity", 0); return; }
-      tip.html(shared.innerHTML)
-         .style("opacity", getComputedStyle(shared).opacity);
-    }).observe(plot.node(), {
-      subtree: true, childList: true, attributes: true, characterData: true
-    });
-
-    function draw() {
-      createHandDrawnLineChart({
-        container: plot.node(),
-        categories: [{ key: s.key, label: "", color: lineColor }],
-        data: [{ key: s.key, values: s.values }],
-        width: 860,
-        mainHeight: 760,
-        brush: false,
-        yMax: yMax,
-        tooltip: (key, p) =>
-          `<strong>${s.label}, ${p.x}: ${p.n}</strong><br>`
+      inkPencilStroke(g, s.values.map((v) => [x(v.x), y(v.y)]), {
+        ...pencil, color: lineColor, seed: 1, cls: "cm-line",
       });
 
-      // Chart M's own axis titles, drawn after each redraw
-      const svg = plot.select("svg");
-      if (!svg.attr("data-vb0")) svg.attr("data-vb0", svg.attr("viewBox"));
-      const vb0 = svg.attr("data-vb0").split(/\s+/).map(Number);   // [x, y, w, h]
+      const pts = g.append("g").selectAll("g").data(s.values).join("g")
+        .attr("transform", (v) => `translate(${x(v.x)},${y(v.y)})`);
+      pts.append("circle").attr("r", 4.5).attr("fill", lineColor).attr("filter", inkFilter);
+      pts.append("circle").attr("r", 12).attr("fill", "transparent").style("cursor", "pointer")
+        .on("mouseenter", (event, v) => {
+          tip.html(`<strong>${v.x}: ${v.n}</strong>`).style("opacity", 1)
+            .style("left", `${event.clientX + 12}px`).style("top", `${event.clientY - 28}px`);
+        })
+        .on("mousemove", (event) => {
+          tip.style("left", `${event.clientX + 12}px`).style("top", `${event.clientY - 28}px`);
+        })
+        .on("mouseleave", () => tip.style("opacity", 0));
 
-      const padL = 40, padB = 36;
-      svg.attr("viewBox", `${vb0[0] - padL} ${vb0[1]} ${vb0[2] + padL} ${vb0[3] + padB}`);
-
-      svg.selectAll(".cm-axis-title").remove();
-
-      svg.append("text")
-        .attr("class", "cm-axis-title")
-        .attr("x", vb0[0] + vb0[2] / 2)
-        .attr("y", vb0[1] + vb0[3] + padB - 12)
-        .attr("text-anchor", "middle")
-        .attr("font-family", "'Jost', sans-serif")
-        .attr("font-size", 24)
-        .attr("fill", "#33302a")
-        .text("Year");
-
-      svg.append("text")
-        .attr("class", "cm-axis-title")
-        .attr("transform", `translate(${vb0[0] - padL + 32},${vb0[1] + vb0[3] / 2}) rotate(-90)`)
-        .attr("text-anchor", "middle")
-        .attr("font-family", "'Jost', sans-serif")
-        .attr("font-size", 24)
-        .attr("fill", "#33302a")
-        .text("Number of businesses");
+      svg.append("text").attr("class", "hdc-axis-label")
+        .attr("x", M.left + iw / 2).attr("y", H - 12).attr("text-anchor", "middle").text("Year");
+      svg.append("text").attr("class", "hdc-axis-label")
+        .attr("transform", `translate(24,${M.top + ih / 2}) rotate(-90)`)
+        .attr("text-anchor", "middle").text("Number of businesses");
     }
 
     // redraw when the screen crosses the phone breakpoint
@@ -4073,7 +4118,6 @@ function createChartM(dataPath = "data/lgbtq_chart.json") {
 
 // END CHART M
 
-// END CHART M
 
 
 
