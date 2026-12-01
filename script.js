@@ -82,46 +82,6 @@ if (cue) tl.to(cue, { autoAlpha: 0, duration: 0.6 }, 1);   // position 1 = the i
 const smooth = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
-//same-title fix???
-// shared head/source for blocks that have identical text (map-a + chart-b)
-function initSharedHead(ids) {
-  const blocks = ids.map((id) => document.getElementById(id)).filter(Boolean);
-  if (blocks.length < 2) return;
-  const stage = blocks[0].closest(".graphic-stage");
-  if (!stage) return;
-  if (getComputedStyle(stage).position === "static") stage.style.position = "relative";
-
-  const pins = [".hdc-head", ".hdc-source"].map((sel) => {
-    const orig = blocks[0].querySelector(sel);
-    if (!orig) return null;
-    const clone = orig.cloneNode(true);
-    clone.removeAttribute("id");
-    clone.setAttribute("aria-hidden", "true");
-    Object.assign(clone.style, { position: "absolute", margin: "0", boxSizing: "border-box",
-      pointerEvents: "none", zIndex: 5, opacity: 0 });
-    stage.appendChild(clone);
-    return { orig, clone };
-  }).filter(Boolean);
-
-  // hide the in-figure copies (visibility keeps their space)
-  blocks.forEach((b) => b.querySelectorAll(".hdc-head, .hdc-source")
-    .forEach((el) => { el.style.visibility = "hidden"; }));
-
-  gsap.ticker.add(() => {
-    const op = Math.min(1, blocks.reduce((sum, b) => sum + (parseFloat(getComputedStyle(b).opacity) || 0), 0));
-    const s = stage.getBoundingClientRect();
-    pins.forEach(({ orig, clone }) => {
-      const r = orig.getBoundingClientRect();
-      clone.style.top = (r.top - s.top) + "px";
-      clone.style.left = (r.left - s.left) + "px";
-      clone.style.width = r.width + "px";
-      clone.style.opacity = op;
-    });
-  });
-}
-
-
-
 //conditions bar
 
 const MARKS = {
@@ -581,6 +541,15 @@ const zoomHandlers = {};
 const graphicKids = (stage) =>
   gsap.utils.toArray(stage.children).filter((c) => !c.classList.contains("scroll-cue"));
 
+function swapWithin(panel, id) {
+  const target = document.getElementById(id);
+  panel.querySelectorAll(".swap-item").forEach((el) => {
+    const on = el === target || el.contains(target);
+    gsap.to(el, { autoAlpha: on ? 1 : 0, duration: on ? FADE_IN : FADE_OUT, delay: on ? 0.15 : 0,
+      ease: FADE_EASE, overwrite: true });
+  });
+}
+
 function updateGraphic(id) {
   let zoomIn = null;
   const m = id && id.match(/^(.*)-zoom-(in|out)$/);
@@ -595,9 +564,12 @@ function updateGraphic(id) {
 
   if (zoomIn !== null && zoomHandlers[id]) zoomHandlers[id](zoomIn);
 
-  if (stage.dataset.current === id) return;
+   if (stage.dataset.current === id) return;
+  const prevPanel = stage.dataset.current ? panelOf(stage, stage.dataset.current) : null;
+  swapWithin(panel, id);
   stage.dataset.current = id;
-  updateCue(stage, id);   
+  if (prevPanel === panel) return;
+  updateCue(stage, id);
 
   const FADE_ONLY = ["chart-h1"];
 const isFlat = (g) => FADE_ONLY.some((id) => g.id === id || g.querySelector("#" + id));
@@ -657,7 +629,6 @@ function pump(stage, q) {
   }
 }
 
-
 function showNow(stage, rawId) {
   const m = rawId && rawId.match(/^(.*)-zoom-(in|out)$/);
   const id = m ? m[1] : rawId;
@@ -666,6 +637,15 @@ function showNow(stage, rawId) {
   if (!id || stage.dataset.current === id) return;
   const next = panelOf(stage, id);
   if (!next) { console.warn("[graphic] no panel found for", id); return; }
+
+  // same figure, different swap-item (map-a <-> chart-b): keep head/source, fade only the graphic
+  const prevPanel = stage.dataset.current ? panelOf(stage, stage.dataset.current) : null;
+  swapWithin(next, id);
+  if (prevPanel === next) {
+    stage.dataset.current = id;
+    return;
+  }
+
 
   graphicKids(stage).forEach((g) => {
     if (g === next) {
@@ -893,6 +873,8 @@ renderSteps().then(() => {
     if (!kids.length) return;
     gsap.set(kids, { autoAlpha: 0 });
     gsap.set(kids[0], { autoAlpha: 1 });
+        stage.querySelectorAll(".swap-stack").forEach((st) =>
+      st.querySelectorAll(".swap-item").forEach((el, i) => gsap.set(el, { autoAlpha: i === 0 ? 1 : 0 })));
 
     const cue = stage.querySelector(".scroll-cue");
     if (cue) gsap.set(cue, { autoAlpha: 1 });
