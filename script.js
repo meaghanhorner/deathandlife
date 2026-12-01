@@ -82,6 +82,46 @@ if (cue) tl.to(cue, { autoAlpha: 0, duration: 0.6 }, 1);   // position 1 = the i
 const smooth = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
+//same-title fix???
+// shared head/source for blocks that have identical text (map-a + chart-b)
+function initSharedHead(ids) {
+  const blocks = ids.map((id) => document.getElementById(id)).filter(Boolean);
+  if (blocks.length < 2) return;
+  const stage = blocks[0].closest(".graphic-stage");
+  if (!stage) return;
+  if (getComputedStyle(stage).position === "static") stage.style.position = "relative";
+
+  const pins = [".hdc-head", ".hdc-source"].map((sel) => {
+    const orig = blocks[0].querySelector(sel);
+    if (!orig) return null;
+    const clone = orig.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.setAttribute("aria-hidden", "true");
+    Object.assign(clone.style, { position: "absolute", margin: "0", boxSizing: "border-box",
+      pointerEvents: "none", zIndex: 5, opacity: 0 });
+    stage.appendChild(clone);
+    return { orig, clone };
+  }).filter(Boolean);
+
+  // hide the in-figure copies (visibility keeps their space)
+  blocks.forEach((b) => b.querySelectorAll(".hdc-head, .hdc-source")
+    .forEach((el) => { el.style.visibility = "hidden"; }));
+
+  gsap.ticker.add(() => {
+    const op = Math.min(1, blocks.reduce((sum, b) => sum + (parseFloat(getComputedStyle(b).opacity) || 0), 0));
+    const s = stage.getBoundingClientRect();
+    pins.forEach(({ orig, clone }) => {
+      const r = orig.getBoundingClientRect();
+      clone.style.top = (r.top - s.top) + "px";
+      clone.style.left = (r.left - s.left) + "px";
+      clone.style.width = r.width + "px";
+      clone.style.opacity = op;
+    });
+  });
+}
+
+
+
 //conditions bar
 
 const MARKS = {
@@ -309,13 +349,17 @@ function initFlyerChecks() {
 function addFlyerLegend(root) {
   const note = document.createElement('p');
   note.className = 'flyer-legend-note';
-  note.textContent = 'Use this key as you scroll to see whether Greenwich Village still meets each condition';
+  note.append(
+    'Does Greenwich Village still meet all four conditions?',
+    document.createElement('br'),
+    'Use this key as you scroll to find out'
+  );
 
   const legend = document.createElement('div');
   legend.className = 'flyer-legend';
   const entries = [];
 
-  [['yes', 'Yes'], ['no', 'No'], ['partial', 'Mixed']].forEach(([v, text]) => {
+  [['yes', 'Yes'], ['no', 'No'], ['partial', 'Partial']].forEach(([v, text]) => {
     const item = document.createElement('span');
     item.className = 'flyer-legend-item';
     const box = document.createElement('span');
@@ -509,10 +553,25 @@ function updateCurtainFades() {
   });
 }
 
+function updateLargeImageFades() {
+  const vh = window.innerHeight;
+  const zone = vh * CURTAIN_FADE_ZONE;
+
+  document.querySelectorAll(".writing-left-image-right-largeimage .step-line").forEach((box) => {
+    if (reduceMotion.matches) { box.style.opacity = 1; return; }
+    const b = box.getBoundingClientRect();
+    const fadeIn  = Math.max(0, Math.min(1, (vh - b.top) / zone));
+    const fadeOut = Math.max(0, Math.min(1, b.bottom / zone));
+    box.style.opacity = Math.min(fadeIn, fadeOut).toFixed(3);
+  });
+}
+
 window.addEventListener("scroll", () => requestAnimationFrame(updateCurtainFades), { passive: true });
 window.addEventListener("resize", updateCurtainFades);
 
-
+window.addEventListener("scroll", () => requestAnimationFrame(updateLargeImageFades), { passive: true });
+window.addEventListener("resize", updateLargeImageFades);
+updateLargeImageFades();
 /* =========================================================
    GRAPHICS (swap / crossfade)
    ========================================================= */
@@ -723,14 +782,9 @@ function initChartE() {
 
 // chart-h: steps switch the plot AND its title/subtitle/source (population / density / household)
 function initChartH() {
-  const hStates = ["population", "density", "household"]; // step 1, 2, 3
+  const hStates = ["density", "household"]; // step 1, 2, 3
 
   const hText = {
-    population: {
-      title: "Greenwich Village's population shrank, while Manhattan's grew",
-      subtitle: "Percent change in residents, 1970-2020",
-      source: "Source: U.S. Census Bureau via NHGIS",
-    },
     density: {
       title: "Manhattan became more dense; Greenwich Village less",
       subtitle: "Percent change in residents per acre of land, 1970-2020",
@@ -756,7 +810,7 @@ function initChartH() {
   const TEXT_DELAY = 0.12;    // 0 = full overlap (more garbled), 0.2 = nearly sequential (dips lower)
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let current = "population";   // matches the text already in the HTML
+  let current = "density";   // matches the text already in the HTML
   let ghosts = [];
 
   function clearGhosts() {
@@ -1278,7 +1332,7 @@ Promise.all([
     .sort((a, b) => a.value - b.value);          // shortest at the top
 
   const COLOR_GV    = "#b25a3f";
-  const COLOR_OTHER = "#d89064";
+  const COLOR_OTHER = "#ce9877";
 
   // the bar chart colours by series, so Greenwich Village and everything else
   // are two series; each neighborhood has a value in exactly one of them
@@ -1313,6 +1367,8 @@ Promise.all([
     valueLabels: (v) => `${Math.round(v)} ft`,
     yFormat: d3.format(",.0f"),
     boldKeys: ["gv"],
+    tooltipShowSeries: false,
+    tooltipUnit: "feet",
   });
 
 const svgB = d3.select("#chart-b svg");
@@ -1442,11 +1498,20 @@ Promise.all([
     ],
   });
 
+d3.select("#map-c").on("mousemove.check", (event) => {
+  console.log("map-c target:", event.target.tagName, event.target.className?.baseVal ?? event.target.className);
+});
+
+  // Let mouse events pass through any overlay <rect> layers to the building shapes
+  buildingMap.svg
+    .selectAll("rect")
+    .style("pointer-events", "none");
+
   // Keep g.hdc-grain-wrap masked for fills; remove stroke from those fill paths
   const fillPaths = buildingMap.g.selectAll("path.hdc-feature")
     .attr("stroke", "none");
 
-fillPaths.select("title").remove();
+  fillPaths.select("title").remove();
 
   const shapePath = (d) =>
     inkGeoPath(d, buildingMap.projection, buildingMap.path, { step: 10, amp: 2.2 * handScale });
@@ -1472,12 +1537,27 @@ fillPaths.select("title").remove();
     .attr("shape-rendering", "geometricPrecision")
     .attr("vector-effect", "non-scaling-stroke");
 
-    const tip = d3.select("body").append("div")
+  const allPaths = buildingMap.svg
+    .selectAll("path.hdc-feature")
+    .attr("stroke", "none");
+
+  allPaths.select("title").remove();
+
+  const pathNodes = allPaths.nodes();
+  const strokePaths = strokeLayer.selectAll("path.hdc-lot-stroke");
+
+  function getFeatureForNode(node, d) {
+    if (d && d.properties) return d;
+    const idx = pathNodes.indexOf(node);
+    return idx >= 0 ? cleanLotFeatures[idx] : null;
+  }
+
+  const tip = d3.select("body").append("div")
     .attr("class", "map-c-tooltip")
     .style("position", "fixed")
     .style("pointer-events", "none")
     .style("display", "none")
-    .style("z-index", 9999);
+    .style("z-index", 2147483647);
 
   function moveTip(event) {
     const pad = 12;
@@ -1487,26 +1567,76 @@ fillPaths.select("title").remove();
     let top = event.clientY + pad;
     if (left + w > window.innerWidth - 8) left = event.clientX - w - pad;
     if (top + h > window.innerHeight - 8) top = Math.max(8, event.clientY - h - pad);
-    tip.style("left", left + "px").style("top", top + "px");
+    tip
+      .style("position", "fixed")
+      .style("z-index", "2147483647")
+      .style("left", left + "px")
+      .style("top", top + "px");
+    console.log("TIP:", tip.node().innerText, tip.node().getBoundingClientRect());
   }
 
-  fillPaths
+  allPaths
     .style("pointer-events", "all")
+    .style("cursor", (d, i) => {
+      const feat = d && d.properties ? d : cleanLotFeatures[i];
+      return feat && !isOpenSpace(feat.properties) ? "pointer" : "default";
+    })
+    .on("mouseenter", function (event, d) {
+      const feat = getFeatureForNode(this, d);
+      if (!feat || isOpenSpace(feat.properties)) return;
+      strokePaths
+        .filter((s) => s.properties._idx === feat.properties._idx)
+        .raise()
+        .attr("stroke-width", 1.6)
+        .attr("stroke-opacity", 1);
+    })
     .on("mousemove", function (event, d) {
-      if (isOpenSpace(d.properties)) {
+      const feat = getFeatureForNode(this, d);
+      if (!feat || isOpenSpace(feat.properties)) {
         tip.style("display", "none");
         return;
       }
       tip.style("display", "block")
         .html(
-          Object.entries(d.properties)
+          Object.entries(feat.properties)
             .filter(([k]) => k !== "_idx")
             .map(([k, v]) => `<b>${LABELS[k] ?? k}</b>: ${v}`)
             .join("<br>")
         );
       moveTip(event);
     })
-    .on("mouseleave", () => tip.style("display", "none"));
+    .on("mouseleave", function (event, d) {
+      const feat = getFeatureForNode(this, d);
+      tip.style("display", "none");
+      if (!feat) return;
+      strokePaths
+        .filter((s) => s.properties._idx === feat.properties._idx)
+        .attr("stroke-width", 0.5)
+        .attr("stroke-opacity", 0.4);
+    });
+
+const fallbackTip = document.createElement("div");
+fallbackTip.style.cssText =
+  "position:fixed;display:none;pointer-events:none;z-index:2147483647;background:#1e1c18;color:#fff;padding:6px 10px;border-radius:4px;font-size:12px;";
+document.body.appendChild(fallbackTip);
+
+buildingMap.svg.selectAll("path.hdc-feature").on("mousemove.fallback", function (event, d) {
+  const nodes = buildingMap.svg.selectAll("path.hdc-feature").nodes();
+  const idx = nodes.indexOf(this);
+  const feat = (d && d.properties) ? d : cleanLotFeatures[idx];
+  if (!feat || isOpenSpace(feat.properties)) {
+    fallbackTip.style.display = "none";
+    return;
+  }
+  fallbackTip.style.display = "block";
+  fallbackTip.style.left = `${event.clientX + 12}px`;
+  fallbackTip.style.top = `${event.clientY + 12}px`;
+  fallbackTip.innerHTML = `${feat.properties.address ?? "Lot"} — ${feat.properties.yearbuilt ?? "N/A"}`;
+});
+
+buildingMap.svg.selectAll("path.hdc-feature").on("mouseleave.fallback", () => {
+  fallbackTip.style.display = "none";
+});
 
   const legend = d3.select("#map-c").append("div").attr("class", "hdc-legend");
   legend.append("div").attr("class", "hdc-legend-title").text("Year built");
@@ -1617,7 +1747,7 @@ fetch("data/gv_buildingsage.geojson")
 
 // public handle for the scroll code; calls made before the data loads are remembered
 window.chartE = window.chartE || {
-  requested: "e1",
+  requested: "density",
   show(name) { this.requested = name; },
 };
 
@@ -1684,8 +1814,8 @@ Promise.all([
   const yMax = d3.max(allRows, (d) => d.value) || 1;
 
   const width = 1100;
-  const height = 760;
-  const margin = { top: 34, right: 24, bottom: 30, left: 48 };
+  const height = 890;
+  const margin = { top: 34, right: 24, bottom: 155, left: 48 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -1731,44 +1861,32 @@ Promise.all([
 
   const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
   
-  const LEGEND_X = 14, LEGEND_Y = 10, ROW = 22, GROUP_GAP = 10;
-  const shortLabel = {
-    "Manhattan (NYT)": "Manhattan",
-    "Greenwich Village": "Greenwich Village",
-    "Bleecker (NYT)": "Bleecker Street (subset of Greenwich Village)",
-    "Manhattan (REBNY)": "Manhattan",
-    "Bleecker (REBNY)": "Bleecker Street (subset of Greenwich Village)",
-  };
-  const legendLayout = [
-    { head: "nyt", text: "Data Source: New York Times Classified Ads" },
-    { name: "Manhattan (NYT)" }, { name: "Greenwich Village" }, { name: "Bleecker (NYT)" },
-    { head: "reb", text: "Data Source: REBNY Retail Report" },
-    { name: "Manhattan (REBNY)" }, { name: "Bleecker (REBNY)" },
-  ].filter((d) => d.head || legendNames.includes(d.name));
+const LEGEND_Y = innerHeight + 44, ROW = 22;
+const legendOrder = [
+  "Manhattan (NYT)", "Greenwich Village", "Bleecker (NYT)",
+  "Manhattan (REBNY)", "Bleecker (REBNY)",
+];
+const shortLabel = {
+  "Manhattan (NYT)": "Manhattan",
+  "Greenwich Village": "Greenwich Village",
+  "Bleecker (NYT)": "Bleecker Street (subset of Greenwich Village)",
+  "Manhattan (REBNY)": "Manhattan",
+  "Bleecker (REBNY)": "Bleecker Street (subset of Greenwich Village)",
+};
 
-  const legendG = g.append("g").attr("class", "ce-legend")
-    .attr("transform", `translate(${LEGEND_X},${LEGEND_Y})`).style("pointer-events", "none");
-  const legendY = (i) => i * ROW + (legendLayout.findIndex((d, j) => j > 0 && d.head) <= i && legendLayout.findIndex((d, j) => j > 0 && d.head) > 0 ? GROUP_GAP : 0);
+const legendG = g.append("g").attr("class", "ce-legend")
+  .attr("transform", `translate(0,${LEGEND_Y})`).style("pointer-events", "none");
 
-  const legendHeads = legendG.selectAll("text.ce-lhead")
-    .data(legendLayout.filter((d) => d.head)).join("text")
-    .attr("class", "ce-lhead")
-    .attr("transform", (d) => `translate(0,${legendY(legendLayout.indexOf(d))})`)
-    .attr("dominant-baseline", "middle")
-    .attr("font-family", "'Jost', sans-serif").attr("font-size", 14).attr("font-weight", 700)
-    .attr("fill", "#33302a")
-    .text((d) => d.text);
-
-  const legendSpans = legendG.selectAll("g.ce-lrow")
-    .data(legendLayout.filter((d) => d.name).map((d) => d.name)).join("g")
-    .attr("class", "ce-lrow")
-    .attr("transform", (n) => `translate(0,${legendY(legendLayout.findIndex((d) => d.name === n))})`);
-  legendSpans.append("line").attr("x1", 0).attr("x2", 29).attr("y1", 0).attr("y2", 0)
-    .attr("stroke", colorOf).attr("stroke-width", 3)
-    .attr("stroke-dasharray", (n) => (/rebny/i.test(n) ? null : "7 4"));
-  legendSpans.append("text").attr("x", 37).attr("dominant-baseline", "middle")
-    .attr("font-family", "'Jost', sans-serif").attr("font-size", 14).attr("fill", "#33302a")
-    .text((n) => shortLabel[n] || n);
+const legendSpans = legendG.selectAll("g.ce-lrow")
+  .data(legendOrder).join("g")
+  .attr("class", "ce-lrow")
+  .attr("transform", (n, i) => `translate(0,${i * ROW})`);
+legendSpans.append("line").attr("x1", 0).attr("x2", 29).attr("y1", 0).attr("y2", 0)
+  .attr("stroke", colorOf).attr("stroke-width", 3)
+  .attr("stroke-dasharray", (n) => (/rebny/i.test(n) ? null : "7 4"));
+legendSpans.append("text").attr("x", 37).attr("dominant-baseline", "middle")
+  .attr("font-family", "'Jost', sans-serif").attr("font-size", 14).attr("fill", "#33302a")
+  .text((n) => shortLabel[n]);
 
 
   const clipId = instanceId + "-plotclip";
@@ -1919,7 +2037,7 @@ const dashPatterns = [];
   const refLine = g.append("line")
     .attr("x1", x(2001)).attr("x2", x(2001))
     .attr("y1", 0).attr("y2", innerHeight)
-    .attr("stroke", "#000").attr("stroke-width", 1)
+    .attr("stroke", "#000").attr("stroke-width", 3)
     .style("opacity", 0);
 
   function makeNote(lines, px, py, anchor) {
@@ -2055,9 +2173,9 @@ const dashPatterns = [];
     gsap.killTweensOf(node);
     if (instant) { el.text(text); gsap.set(node, { opacity: 1 }); return; }
     gsap.timeline()
-      .to(node, { opacity: 0, duration: dur * 0.3, ease: "power1.out" })
+      .to(node, { opacity: 0, duration: dur * 0.5, ease: "power1.out" })
       .add(() => el.text(text))
-      .to(node, { opacity: 1, duration: dur * 0.3, ease: "power1.in" });
+      .to(node, { opacity: 1, duration: dur * 0.5, ease: "power1.in" });
   }
 
   let current = null;
@@ -2094,12 +2212,25 @@ const dashPatterns = [];
       name === "e1"  ? (isReb(n) ? 0 : 1)
       : name === "e1a" ? (isReb(n) ? (isBlk(n) ? 0 : 1) : 0.5)
       : (isReb(n) ? 1 : 0.5);
-    const headOp = (h) =>
-      h.head === "nyt" ? (name === "e1" ? 1 : 0.5) : (name === "e1" ? 0 : 1);
 
     legendSpans.each(function (n) { gsap.to(this, { opacity: rowOp(n), duration: dur, overwrite: true }); });
-    legendHeads.each(function (h) { gsap.to(this, { opacity: headOp(h), duration: dur, overwrite: true }); });
     
+function lockTitleHeight() {
+  [[titleEl, "title"], [subtitleEl, "subtitle"]].forEach(([el, key]) => {
+    const node = el.node();
+    const prev = node.textContent;
+    el.style("min-height", null);
+    let max = 0;
+    Object.values(texts).forEach((t) => {
+      el.text(t[key]);
+      max = Math.max(max, node.offsetHeight);
+    });
+    el.text(prev).style("min-height", max + "px");
+  });
+}
+lockTitleHeight();
+window.addEventListener("resize", lockTitleHeight);
+
     swapText(titleEl, texts[name].title, dur, instant);
     swapText(subtitleEl, texts[name].subtitle, dur, instant);
     swapText(captionEl, texts[name].caption, dur, instant);
@@ -2382,7 +2513,7 @@ const labelData = labels.features.flatMap((f) => {
 //START CHART H1: DIVERGING BARS (percent change, 1970-2020: population / density / household size)
 
 window.chartH1 = window.chartH1 || {
-  requested: "population",
+  requested: "density",
   show(name) { this.requested = name; },
 };
 
@@ -2397,11 +2528,6 @@ fetch("data/metrics_comparison.json")
 
     // EDIT TEXT HERE (the page title/subtitle/source swap lives in initChartH's hText)
     const states = {
-      population: {
-        value: (d) => +d.population,
-        yLabel: "Change in residents",
-        fmt: d3.format(",.0f"),
-      },
       density: {
         value: (d) => +d.density_km2 / ACRES_PER_KM2,
         yLabel: "Change in people per acre",
@@ -2876,6 +3002,7 @@ chartH("#chart-h", "data/hh_size.json"); */
 
     const FONT       = "'Jost', sans-serif";
     const SIGN_FONT  = FONT;
+    const SIGN_WEIGHT = 700;
     const SIGN_DY    = 40;
     const SIGN_SIZE  = 12;
     const SIGN_COLOR = "#000";
@@ -3006,6 +3133,7 @@ groups.forEach((g, i) => wobblePiece(pieces[g], 21 + i * 5));
     const root = d3.select("#chart-i");
     root.selectAll("*").remove();
     root.style("font-family", FONT);
+    root.style("font-weight", SIGN_WEIGHT);
 
     const controls = root.append("div").attr("class", "chart-i-controls")
       .style("margin-bottom", "8px")
@@ -3617,7 +3745,7 @@ const labels = labelLayer.selectAll("text.ck-label")
   .attr("font-size", "12px")
   .attr("font-weight", "600")
   .attr("fill", "#33302a")
-  .text((d) => `${d.name} (${d.year})`);
+  .text((d) => d.name);
 
 
  // 6. Wide invisible hit areas so the thin lines are easy to hover

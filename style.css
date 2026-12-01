@@ -70,7 +70,7 @@ p {margin:0;}
 }
 
 .curtain .step-line blockquote p em{
-  font-family:'Jost', sans-serif; font-weight:400; font-size:1.1rem; line-height:1.4; fill: var(--ink);
+  font-family:'Libre Baskerville', serif; font-style: normal; font-weight:400; font-size:1.1rem; line-height:1.4; fill: var(--ink);
 }
 
 .step blockquote p em{
@@ -237,6 +237,9 @@ body {
   flex-direction: column;
   justify-content: flex-start;
 }
+
+.chart-stack { display: grid; }
+.chart-stack > .chart-block { grid-area: 1 / 1; }   /* both figures overlap in one cell */
 
 /*  go back to this Meaghan Meaghan this fixes the source being too high BUT breaks legend placement so maybe fix it later
 .graphic-stage .chart-block:not(#block-chart-i) {
@@ -506,8 +509,16 @@ body {
   align-items: start;
 }
 
-
-
+.writing-left-image-right-headshot {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding-inline: var(--grid-margin);
+  box-sizing: border-box;
+  align-items: start;
+}
 
 
 .writing-left-image-right-white {
@@ -556,6 +567,38 @@ body {
 .writing-left-image-right > .graphic-stage,
 .writing-left-image-right .svg-stage,
 .writing-left-image-right > .pin-spacer { grid-column: 8 / -1 !important; grid-row:2; align-self: start;}
+
+.writing-left-image-right-headshot .narrative-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 30%);
+  column-gap: 2rem;
+  align-items: center;          /* headshot lines up with the text vertically */
+  box-sizing: border-box;
+  margin: 2rem 0 15rem;
+  padding: var(--card-pad);
+  margin-inline: calc(-1 * var(--card-pad));
+  background: var(--curtain-cream, #fff);
+  color: var(--curtain-ink, #222);
+  box-shadow: var(--curtain-shadow, 0 2px 12px rgba(0, 0, 0, 0.12));
+}
+
+.writing-left-image-right-headshot .step-line {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  opacity: 1 !important;        /* the container carries the card; the fade script shouldn't dim the text alone */
+}
+
+.writing-left-image-right-headshot .step       { grid-column: 1; grid-row: 1; }
+.writing-left-image-right-headshot .step-image { grid-column: 2; grid-row: 1; }
+.writing-left-image-right-headshot .step-image img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-inline: auto;
+}
 
 
 .writing-left-image-right-largeimage {
@@ -867,6 +910,7 @@ section:not(.curtain):not(.centered-on-white) {
   color: var(--curtain-ink, #222);
   box-shadow: var(--curtain-shadow, 0 2px 12px rgba(0, 0, 0, 0.12));
   opacity: 1;
+  transition: opacity 0.35s ease-out;
 }
 
 .svg-stage {
@@ -916,6 +960,7 @@ section:not(.curtain):not(.centered-on-white) {
 
 .step.flyer .step-line p{
   max-width: none;
+  line-height: 1.4;
   
 }
 
@@ -1291,6 +1336,11 @@ img {
   align-items: flex-start;
 }
 
+#map-c .hdc-grain-wrap,
+#map-c [class*="grain"] {
+  pointer-events: none;
+}
+
 #chart-d text {
   font-family: "Jost", sans-serif;
   font-size: .8rem;
@@ -1378,7 +1428,7 @@ img {
 
 
 .chart-j .cj-btn {
-  font: inherit; padding: 6px 14px; cursor: pointer;
+  font: "Jost", sans-serif; padding: 6px 14px; cursor: pointer;
   border: none;  border-radius: 2px;
   background: transparent; color: inherit;
 }

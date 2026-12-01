@@ -130,7 +130,8 @@ function createHandDrawnBarChart(opts) {
       .attr("fill", "transparent").style("pointer-events", "all")
       .on("mousemove", (e) => {
         const [mx, my] = d3.pointer(e, root.node());
-        tip.html(`<b>${label[s.key]}</b><br>${s.x}: ${s.v.toLocaleString()} ${tooltipUnit}`)
+                const head = (opts.tooltipShowSeries === false) ? "" : `<b>${label[s.key]}</b><br>`;
+        tip.html(`${head}<b>${s.x}: ${s.v.toLocaleString()} ${tooltipUnit}</b>`)
           .style("left", `${mx + 12}px`).style("top", `${my - 10}px`).style("opacity", 1);
       })
       .on("mouseleave", () => tip.style("opacity", 0));
