@@ -1514,6 +1514,8 @@ h5 {font-size: .6rem;}
 
   .step p {font-size: .8rem;}
 
+.centered-on-white .stage-wrap { height: 100svh; }
+
 .photo_fade_bg_steps .step-line, .curtain .step-line {
     grid-column: 2 / span 7;
 }
