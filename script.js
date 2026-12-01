@@ -128,7 +128,7 @@ const MARKS = {
   yes: { color: '#509464', width: 2.6, paths: [{ d: 'M9.5 9.5 L13 15 L22.5 3.5', len: 24, delay: 0 }] },
   no:      { color: '#b25a3f', width: 2.6, paths: [{ d: 'M7.5 7.5 L16.5 16.5', len: 13, delay: 0 },
                                                    { d: 'M16.5 7.5 L7.5 16.5', len: 13, delay: 0.25 }] },
-  partial: { color: '#d5861e', width: 1.2, fill: true,
+  mixed: { color: '#d5861e', width: 1.2, fill: true,
   paths: [{ d: 'M7.6 7.6 L7.6 16.4 L16.4 16.4 Z',   // bar: triangle in the bottom-left half of the box
             dFlyer: 'M2 2 L2 22 L22 22 Z',           // flyer: same shape, scaled for the flyer's box
             len: 0, delay: 0 }] }
@@ -171,7 +171,7 @@ function initConditionsBar() {
   const labels = {
     yes: 'meets the condition',
     no: 'does not meet the condition',
-    partial: 'partly meets the condition',
+    mixed: 'partly meets the condition',
     pending: 'not yet assessed'
   };
   const toEnd = () => ScrollTrigger.maxScroll(window);
@@ -215,7 +215,7 @@ function initConditionsBar() {
 
   // 2. swap marker paragraphs for invisible anchors
   const anchors = [];
-  const re = /^@(bar|condition|verdict)(?:\s+([\w-]+))?(?:\s+(yes|no|partial))?$/i;
+  const re = /^@(bar|condition|verdict)(?:\s+([\w-]+))?(?:\s+(yes|no|mixed))?$/i;
 
   document.querySelectorAll('.step-line p').forEach(p => {
     const lines = p.innerHTML
@@ -325,7 +325,7 @@ function initConditionsBar() {
 const FLYER_LABELS = {
   yes: 'meets the condition',
   no: 'does not meet the condition',
-  partial: 'partly meets the condition',
+  mixed: 'partly meets the condition',
   blank: 'not yet assessed'
 };
 
@@ -338,7 +338,7 @@ const FLYERS = [
   {
     // flyer #2: marks drawn in order, one per h3
     selector: 'article.step.flyer[data-section="Conditions Scorecard"]',
-    verdicts: ['yes', 'partial', 'partial', 'partial']
+    verdicts: ['yes', 'mixed', 'mixed', 'mixed']
   }
 ];
 
@@ -359,7 +359,7 @@ function addFlyerLegend(root) {
   legend.className = 'flyer-legend';
   const entries = [];
 
-  [['yes', 'Yes'], ['no', 'No'], ['partial', 'Partial']].forEach(([v, text]) => {
+  [['yes', 'Yes'], ['no', 'No'], ['mixed', 'Mixed']].forEach(([v, text]) => {
     const item = document.createElement('span');
     item.className = 'flyer-legend-item';
     const box = document.createElement('span');

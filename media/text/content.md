@@ -23,7 +23,7 @@ Greenwich Village incubated the '60s folk music boom, the East Coast beat moveme
 
 ##### Curtain Thesis
 
-If storefronts have been so important to a Greenwich Village, why do so many sit vacant today? 
+If storefronts have been so important to Greenwich Village, why do so many sit vacant today? 
 
 
 ##### Section Context
@@ -122,10 +122,10 @@ Though actual rents are not public record, several have been documented on Vanis
 
 <!-- svg: -->
 
-#### THE VERDICT: PARTIAL
+#### THE VERDICT: MIXED
 Though Greenwich Village still has a mix of old and new buildings, the small range in rents between the cheapest and the most expensive means it only partially meets this condition. 
 
-@verdict old-new partial
+@verdict old-new mixed
 
 ##### Dense Concentration Header
 ## A Dense Concentration of People
@@ -159,10 +159,10 @@ What set Greenwich Village apart was the rise of supertall skyscrapers elsewhere
 
 Even without those towers, Greenwich Village remains denser than Manhattan as a whole, averaging 143 residents per acre compared to the borough's 115. Still, the shrinking population points to a real problem:  Fewer residents means fewer people to support the variety of businesses that once lined the street. That problem is compounded by the rising storefront rents seen in the neighborhood. A business can't sustain itself when it has both rising expenses and a decreasing number of customers. Add in online shopping, which reduces the number of potential customers, and it becomes very difficult for niche businesses to stay open.
 <!-- svg: -->
-#### THE VERDICT: PARTIAL
+#### THE VERDICT: MIXED
 Greenwich Village is still denser than most of Manhattan, but less dense than it was in 1970.
 
-@verdict density partial
+@verdict density mixed
 
 ##### Mixed Uses Header
 
@@ -195,10 +195,10 @@ In 2026, many storefronts sit vacant, while others hold the same chains people c
 
 
 <!-- svg: -->
-#### THE VERDICT: PARTIAL
+#### THE VERDICT: MIXED
 While Greenwich Village still draws a mix of residents, workers, and visitors, nearly half of its storefronts today are restaurants or clothing stores — a far narrower mix than in the past.
 
-@verdict mixed-use partial
+@verdict mixed-use mixed
 
 ##### city-block
 
@@ -212,13 +212,13 @@ Does Greenwich Village still meet the four conditions Jane Jacobs outlined?
 Yes - Greenwich Village still has its short blocks.
 
 ### 2: A mix of old and new buildings
-Partial - There are still a mix of old and new buildings, but now there is little variation in the rent they must produce, and shops that failed to earn the needed rent have closed.
+Mixed - There are still a mix of old and new buildings, but now there is little variation in the rent they must produce, and shops that failed to earn the needed rent have closed.
 
 ### 3: High Density
-Partial - Greenwich Village is still almost as dense as it used to be, but the density is declining.
+Mixed - Greenwich Village is still almost as dense as it used to be, but the density is declining.
 
 ### 4:  Mixed Uses
-Partial - Almost half of businesses in 2026 are either restaurants or clothing retail, leaving little room for other uses.
+Mixed - Almost half of businesses in 2026 are either restaurants or clothing retail, leaving little room for other uses.
 
 ##### Option Value
 
