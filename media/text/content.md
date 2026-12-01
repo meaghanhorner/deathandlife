@@ -276,7 +276,7 @@ RMAN writes, in response to the closure of Cornelia Street Cafe:
 
 Others see more than a neighborhood changing; they see the history of their community at risk of being lost. Timmmyk writes: 
 
->“. . . (I) was utterly flabbergasted at what has happened the very heart of LGBT history. The South side of Christopher between Bleecker and Bedford only has 3 open storefronts. . . The photos are frightening.”—Comment on[Vanishing New York](https://vanishingnewyork.blogspot.com/2018/12/cornelia-street-cafe.html)
+>“. . . (I) was utterly flabbergasted at what has happened the very heart of LGBT history. The South side of Christopher between Bleecker and Bedford only has 3 open storefronts. . . The photos are frightening.”—Comment on [Vanishing New York](https://vanishingnewyork.blogspot.com/2018/12/cornelia-street-cafe.html)
 <!-- svg: -->
 It's true that Jacobs did not foresee that asking rents would decouple from building age, making the mixture of ages of buildings in a district a poor predictor of variation in rents. However, in *The Death and Life of Great American Cities*, she maps out the exact feedback loop currently playing out in the neighborhood. In a chapter called “The Self-Destruction of Diversity,” Jacobs writes, 
 >“A diversified mixture of uses at some place in the city becomes outstandingly popular and successful as a whole. Because of the location’s success. . . ardent competition for space in this locality develops… The winners in the competition for space will represent only a narrow segment of the many uses that together created success… But the triumph is hollow. A most intricate and successful organism of economic mutual support and social mutual support has been destroyed by this process. . .”(Jacobs, *Death and Life*, 317-318)
