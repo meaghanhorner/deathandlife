@@ -1352,7 +1352,7 @@ Promise.all([
       .style("opacity", zoomed ? 1 : 0);
   };
 
- d3.selectAll(".hdc-hit").attr("fill", "rgba(255,0,0,0.2)");   // <- temporary debug line
+ d3.selectAll(".hdc-hit").attr("fill", "rgba(219,195,152,0.2)");   // <- temporary debug line
 
 }).catch((err) => console.error("Chart A failed:", err));
 
