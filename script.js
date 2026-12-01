@@ -1151,9 +1151,9 @@ Promise.all([
     strokeOnly: false,
     handScale: 0.7,
     grain: [
-      { length: [50, 170], thick: [30, 100],  density: 0.25, dry: 0.5,  patch: 100, alpha: [0.01, 0.06], angle: -14, spread: 9, soft:30 },
-      { length: [30, 100],  thick: [15, 25],   density: 0.7, dry: 0.75, patch: 60, alpha: [0.01, 0.04], angle: -54, spread: 7, soft:5 },
-      { length: [1, 2],     thick: [.2, .4], density: 4,    dry: 0.45, patch: 40,  alpha: [0.02, .5], angle: -54, spread: 30, soft: 1 },
+      { length: [50, 170], thick: [30, 100],  density: 0.25, dry: 0.5,  patch: 100, alpha: [0.01, 0.03], angle: -14, spread: 9, soft:30 },
+      { length: [30, 100],  thick: [15, 25],   density: 0.7, dry: 0.75, patch: 60, alpha: [0.01, 0.02], angle: -54, spread: 7, soft:5 },
+      { length: [1, 2],     thick: [.2, .4], density: 4,    dry: 0.45, patch: 40,  alpha: [0.02, .25], angle: -54, spread: 30, soft: 1 },
     ],
 });
 
