@@ -1302,8 +1302,8 @@ Promise.all([
     .join("path")
     .attr("class", "hdc-hit")
     .attr("d", neighborhoodMap.path)
-    .attr("fill", "transparent")
-    .attr("stroke", "transparent")
+        .attr("fill", "rgba(0,0,0,0.01)")
+        .attr("fill", "rgba(0,0,0,0.01)")
     .attr("stroke-width", 8)                    // enlarges the hitbox past each edge
     .attr("stroke-linejoin", "round")
     .attr("vector-effect", "non-scaling-stroke")
@@ -1352,6 +1352,7 @@ Promise.all([
       .style("opacity", zoomed ? 1 : 0);
   };
 
+ d3.selectAll(".hdc-hit").attr("fill", "rgba(255,0,0,0.2)");   // <- temporary debug line
 
 }).catch((err) => console.error("Chart A failed:", err));
 
