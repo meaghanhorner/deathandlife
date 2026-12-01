@@ -1213,6 +1213,25 @@ Promise.all([
     .attr("stroke-linecap", "round")
     .attr("vector-effect", "non-scaling-stroke");
 
+
+  // neighborhood outlines: drawn above the grain, no filter
+  neighborhoodMap.g.selectAll("path.hdc-feature").attr("stroke", "none");
+
+  const outlines = neighborhoodMap.g
+    .append("g")
+    .attr("class", "hdc-outlines")
+    .style("pointer-events", "none")
+    .selectAll("path.hdc-outline")
+    .data(neighborhoods.features)
+    .join("path")
+    .attr("class", "hdc-outline")
+    .attr("d", neighborhoodMap.path)
+    .attr("fill", "none")
+    .attr("stroke", "#000")
+    .attr("stroke-width", 1.2)
+    .attr("stroke-linejoin", "round")
+    .attr("vector-effect", "non-scaling-stroke");
+
   // 3. GV border + labels
   const labelFeatures = neighborhoods.features.filter((f) => f.properties.is_gv);
 
@@ -1271,27 +1290,50 @@ Promise.all([
     tooltip.style("left", `${left}px`).style("top", `${top}px`);
   }
 
+      // fills no longer take mouse events; a transparent, unfiltered layer does
+  neighborhoodMap.g.selectAll("path.hdc-feature").style("pointer-events", "none");
+  tooltip.style("pointer-events", "none");   // add to the tooltip div so it can't steal hover
+
   neighborhoodMap.g
-    .selectAll("path.hdc-feature")
-    .style("cursor", "pointer")
-    .on("mouseenter", function (event, d) {
-      const len = d.properties.mean_length_ft;
-      tooltip
-        .html(
-          `<strong>${d.properties.ntaname}</strong><br>` +
-          (len != null ? `Average block length: ${Math.round(len)} ft` : "No data")
-        )
-        .style("opacity", 1);
-      moveTooltip(event);
-      d3.select(this).attr("stroke-width", 2.4);   // thicker outline on hover
-    })
-    .on("mousemove", moveTooltip)
-    .on("mouseleave", function () {
-      tooltip.style("opacity", 0);
-      d3.select(this).attr("stroke-width", 1.2);
-    });
+    .append("g")
+    .attr("class", "hdc-hits")
+    .selectAll("path.hdc-hit")
+    .data(neighborhoods.features)
+    .join("path")
+    .attr("class", "hdc-hit")
+    .attr("d", neighborhoodMap.path)
+    .attr("fill", "transparent")
+    .attr("stroke", "transparent")
+    .attr("stroke-width", 8)                    // enlarges the hitbox past each edge
+    .attr("stroke-linejoin", "round")
+    .attr("vector-effect", "non-scaling-stroke")
+    .style("pointer-events", "all")
+    .style("cursor", "pointer");
 
+  neighborhoodMap.svg.selectAll("rect, image, foreignObject").style("pointer-events", "none");
 
+  let current = null;
+  document.addEventListener("mousemove", (event) => {
+    const el = document.elementsFromPoint(event.clientX, event.clientY)
+      .find((n) => n.matches && n.matches("path.hdc-hit"));
+    const d = el ? d3.select(el).datum() : null;
+
+    if (d !== current) {
+      if (current) outlines.filter((o) => o === current).attr("stroke-width", 1.2);
+      if (d) outlines.filter((o) => o === d).attr("stroke-width", 2.4);
+      current = d;
+    }
+    if (!d) { tooltip.style("opacity", 0); return; }
+
+    const len = d.properties.mean_length_ft;
+    tooltip
+      .html(
+        `<strong>${d.properties.ntaname}</strong><br>` +
+        (len != null ? `Average block length: ${Math.round(len)} ft` : "No data")
+      )
+      .style("opacity", 1);
+    moveTooltip(event);
+  });
 
     // zoom (triggered by updateGraphic when a map-a-zoom-in / map-a-zoom-out step is reached)
   let zoomed = false;
@@ -1309,6 +1351,7 @@ Promise.all([
       .duration(600)
       .style("opacity", zoomed ? 1 : 0);
   };
+
 
 }).catch((err) => console.error("Chart A failed:", err));
 
@@ -1498,10 +1541,6 @@ Promise.all([
     ],
   });
 
-d3.select("#map-c").on("mousemove.check", (event) => {
-  console.log("map-c target:", event.target.tagName, event.target.className?.baseVal ?? event.target.className);
-});
-
   // Let mouse events pass through any overlay <rect> layers to the building shapes
   buildingMap.svg
     .selectAll("rect")
@@ -1537,20 +1576,9 @@ d3.select("#map-c").on("mousemove.check", (event) => {
     .attr("shape-rendering", "geometricPrecision")
     .attr("vector-effect", "non-scaling-stroke");
 
-  const allPaths = buildingMap.svg
-    .selectAll("path.hdc-feature")
-    .attr("stroke", "none");
+    fillPaths.style("pointer-events", "none");
 
-  allPaths.select("title").remove();
-
-  const pathNodes = allPaths.nodes();
   const strokePaths = strokeLayer.selectAll("path.hdc-lot-stroke");
-
-  function getFeatureForNode(node, d) {
-    if (d && d.properties) return d;
-    const idx = pathNodes.indexOf(node);
-    return idx >= 0 ? cleanLotFeatures[idx] : null;
-  }
 
   const tip = d3.select("body").append("div")
     .attr("class", "map-c-tooltip")
@@ -1561,82 +1589,62 @@ d3.select("#map-c").on("mousemove.check", (event) => {
 
   function moveTip(event) {
     const pad = 12;
-    const node = tip.node();
-    const w = node.offsetWidth, h = node.offsetHeight;
+    const w = tip.node().offsetWidth, h = tip.node().offsetHeight;
     let left = event.clientX + pad;
     let top = event.clientY + pad;
     if (left + w > window.innerWidth - 8) left = event.clientX - w - pad;
     if (top + h > window.innerHeight - 8) top = Math.max(8, event.clientY - h - pad);
-    tip
-      .style("position", "fixed")
-      .style("z-index", "2147483647")
-      .style("left", left + "px")
-      .style("top", top + "px");
-    console.log("TIP:", tip.node().innerText, tip.node().getBoundingClientRect());
+    tip.style("left", left + "px").style("top", top + "px");
   }
 
-  allPaths
+  // transparent hit layer: no filter, no mask, on top of everything
+  const hitLayer = buildingMap.svg.select("g.hdc-zoom-group")
+    .append("g")
+    .attr("class", "hdc-lot-hits")
+    .attr("transform", buildingMap.g.attr("transform") || "translate(0, 0) scale(1)");
+
+  hitLayer.selectAll("path.hdc-lot-hit")
+    .data(cleanLotFeatures.filter((f) => !isOpenSpace(f.properties)))
+    .join("path")
+    .attr("class", "hdc-lot-hit")
+    .attr("d", buildingMap.path)
+    .attr("fill", "transparent")
+    .attr("stroke", "transparent")
+    .attr("stroke-width", 3)                    // extra slop for tiny lots
+    .attr("vector-effect", "non-scaling-stroke")
     .style("pointer-events", "all")
-    .style("cursor", (d, i) => {
-      const feat = d && d.properties ? d : cleanLotFeatures[i];
-      return feat && !isOpenSpace(feat.properties) ? "pointer" : "default";
-    })
-    .on("mouseenter", function (event, d) {
-      const feat = getFeatureForNode(this, d);
-      if (!feat || isOpenSpace(feat.properties)) return;
-      strokePaths
-        .filter((s) => s.properties._idx === feat.properties._idx)
-        .raise()
-        .attr("stroke-width", 1.6)
-        .attr("stroke-opacity", 1);
-    })
-    .on("mousemove", function (event, d) {
-      const feat = getFeatureForNode(this, d);
-      if (!feat || isOpenSpace(feat.properties)) {
-        tip.style("display", "none");
-        return;
-      }
-      tip.style("display", "block")
-        .html(
-          Object.entries(feat.properties)
-            .filter(([k]) => k !== "_idx")
-            .map(([k, v]) => `<b>${LABELS[k] ?? k}</b>: ${v}`)
-            .join("<br>")
-        );
-      moveTip(event);
-    })
-    .on("mouseleave", function (event, d) {
-      const feat = getFeatureForNode(this, d);
-      tip.style("display", "none");
-      if (!feat) return;
-      strokePaths
-        .filter((s) => s.properties._idx === feat.properties._idx)
-        .attr("stroke-width", 0.5)
-        .attr("stroke-opacity", 0.4);
-    });
+    .style("cursor", "pointer");
 
-const fallbackTip = document.createElement("div");
-fallbackTip.style.cssText =
-  "position:fixed;display:none;pointer-events:none;z-index:2147483647;background:#1e1c18;color:#fff;padding:6px 10px;border-radius:4px;font-size:12px;";
-document.body.appendChild(fallbackTip);
+      const show = (k, v) => {
+    if (v == null || v === "") return "unknown";
+    if (k === "yearbuilt" && (!isFinite(+v) || +v <= 0)) return "unknown";
+    return v;
+  };
 
-buildingMap.svg.selectAll("path.hdc-feature").on("mousemove.fallback", function (event, d) {
-  const nodes = buildingMap.svg.selectAll("path.hdc-feature").nodes();
-  const idx = nodes.indexOf(this);
-  const feat = (d && d.properties) ? d : cleanLotFeatures[idx];
-  if (!feat || isOpenSpace(feat.properties)) {
-    fallbackTip.style.display = "none";
-    return;
-  }
-  fallbackTip.style.display = "block";
-  fallbackTip.style.left = `${event.clientX + 12}px`;
-  fallbackTip.style.top = `${event.clientY + 12}px`;
-  fallbackTip.innerHTML = `${feat.properties.address ?? "Lot"} — ${feat.properties.yearbuilt ?? "N/A"}`;
-});
+  let current = null;
+  document.addEventListener("mousemove", (event) => {
+    const el = document.elementsFromPoint(event.clientX, event.clientY)
+      .find((n) => n.matches && n.matches("path.hdc-lot-hit"));
+    const d = el ? d3.select(el).datum() : null;
 
-buildingMap.svg.selectAll("path.hdc-feature").on("mouseleave.fallback", () => {
-  fallbackTip.style.display = "none";
-});
+    if (d !== current) {
+      if (current) strokePaths.filter((s) => s.properties._idx === current.properties._idx)
+        .attr("stroke-width", 0.5).attr("stroke-opacity", 0.4);
+      if (d) strokePaths.filter((s) => s.properties._idx === d.properties._idx)
+        .raise().attr("stroke-width", 1.6).attr("stroke-opacity", 1);
+      current = d;
+    }
+    if (!d) { tip.style("display", "none"); return; }
+
+    tip.style("display", "block")
+      .html(
+        Object.entries(d.properties)
+          .filter(([k]) => k !== "_idx")
+          .map(([k, v]) => `<b>${LABELS[k] ?? k}</b>: ${show(k, v)}`)
+          .join("<br>")
+      );
+    moveTip(event);
+  });
 
   const legend = d3.select("#map-c").append("div").attr("class", "hdc-legend");
   legend.append("div").attr("class", "hdc-legend-title").text("Year built");
@@ -1732,6 +1740,7 @@ fetch("data/gv_buildingsage.geojson")
     ],
       denseWobble: true,
       tooltipUnit: "buildings",
+      tooltipShowSeries: false,
       valueAxisLabel: "Number of buildings",
       valueLabels: (v) => labelByCount.get(v) ?? `${v.toLocaleString()}`,
       yFormat: d3.format(",.0f"),

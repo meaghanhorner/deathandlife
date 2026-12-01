@@ -767,6 +767,7 @@ section:not(.curtain):not(.centered-on-white) {
   box-sizing: border-box;
 }
 
+.step > * { pointer-events: auto; }  
 
 .photo_fade_bg_steps .step-line {
   grid-column: 2 / span 6;
@@ -943,6 +944,7 @@ section:not(.curtain):not(.centered-on-white) {
   flex-direction:column;
   padding: 1.5rem 0;
   align-items: flex-start;
+  pointer-events: none;
 }
 
 .step.flyer {
@@ -1241,7 +1243,10 @@ img {
   object-fit: contain;
 }
 
-
+#map-a svg rect,
+#map-c svg rect {
+  pointer-events: none !important;
+}
 
 #chart-b svg text {
   font-family:'Jost', serif;
