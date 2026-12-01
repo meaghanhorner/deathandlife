@@ -1501,3 +1501,50 @@ img {
 /* map-a / chart-b share one figure: head + source stay, only the graphic swaps */
 .graphic-stage figure.chart-block > div.swap-stack { display: grid; flex-direction: initial; }
 .swap-stack > .swap-item { grid-area: 1 / 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+/* ===== PHONE: chart sticks to the top, text scrolls underneath (chart sections only) ===== */
+@media (max-width: 700px) {
+  section.writing-left-image-right-largeimage {
+    --stage-top: 48px;          /* set to your #conditions-bar height on phones */
+    --stage-h: 46vh;            /* fallback */
+    --stage-h: 46svh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* chart: sticky strip at the top */
+  section.writing-left-image-right-largeimage > .graphic-stage {
+    grid-column: 1 / -1 !important;
+    grid-row: 2;
+    top: var(--stage-top);
+    height: var(--stage-h);
+    --graphic-max-h: calc(var(--stage-h) - 1rem);
+    padding: .5rem 0;
+    z-index: 3;
+    background: #dbc398;        /* opaque, so text slides behind it */
+    box-shadow: 0 8px 8px -8px rgba(0, 0, 0, .35);
+  }
+
+  /* text: same grid cell, pushed down below the chart so it starts under it and scrolls behind it */
+  section.writing-left-image-right-largeimage > .narrative-steps {
+    grid-column: 1 / -1 !important;
+    grid-row: 2;
+    padding-top: calc(var(--stage-h) + 1rem);
+  }
+  section.writing-left-image-right-largeimage .narrative-steps .step-line {
+    margin-top: 0;
+    margin-bottom: 30svh;
+  }
+
+  /* compact chart headings so the chart gets the room */
+  section.writing-left-image-right-largeimage .graphic-stage .hdc-head,
+  section.writing-left-image-right-largeimage .graphic-stage .hdc-source { padding: .25rem 0; }
+  section.writing-left-image-right-largeimage .graphic-stage .hdc-title { font-size: 1rem; line-height: 1.2; margin: 0 0 .15rem; }
+  section.writing-left-image-right-largeimage .graphic-stage .hdc-subtitle { font-size: .8rem; margin: 0; }
+  section.writing-left-image-right-largeimage .graphic-stage .hdc-source { font-size: .6rem; line-height: 1.2; }
+
+  /* map-c svg had max-height 70vh, which would overflow the shorter stage */
+  #map-c :is(img, svg, canvas) { max-height: 100%; }
+
+  /* intro card: less side margin on a narrow screen */
+  section.writing-left-image-right-largeimage > .step.section-intro h2 { margin-inline: 0; }
+}
