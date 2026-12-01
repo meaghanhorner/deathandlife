@@ -1504,6 +1504,20 @@ img {
 
 /* ===== PHONE: chart sticks to the top, text scrolls underneath (chart sections only) ===== */
 @media (max-width: 700px) {
+
+  /*text smaller */
+  h2 {font-size:2rem;}
+  h3 {font-size:1.8rem;}
+  h4 {font-size:1.4rem;}
+h5 {font-size: .6rem;}
+  p {font-size: .8rem;}
+
+  .step p {font-size: .8rem;}
+
+.photo_fade_bg_steps .step-line, .curtain .step-line {
+    grid-column: 2 / span 7;
+}
+
   section.writing-left-image-right-largeimage {
     --stage-top: 48px;          /* set to your #conditions-bar height on phones */
     --stage-h: 46vh;            /* fallback */
