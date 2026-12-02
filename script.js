@@ -4253,7 +4253,16 @@ function createChartM(dataPath = "data/lgbtq_chart.json") {
 // END CHART M
 
 
+document.addEventListener('DOMContentLoaded', () => {
+  if (!matchMedia('(pointer: coarse)').matches) return; // phones/tablets only
 
+  document.querySelectorAll('section').forEach(sec => {
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      document.documentElement.style.background = getComputedStyle(sec).backgroundColor;
+    }, { rootMargin: '-50% 0px -50% 0px' }).observe(sec);
+  });
+});
 
 //END CHARTS
 
