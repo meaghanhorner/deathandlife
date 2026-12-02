@@ -1514,11 +1514,17 @@ h5 {font-size: .6rem;}
 
   .step p {font-size: .8rem;}
 
-.centered-on-white .stage-wrap { height: 100svh; }
+.centered-on-white .stage-wrap { min-height: 100svh;
+  min-height: 100lvh; }
 
 .photo_fade_bg_steps .step-line, .curtain .step-line {
     grid-column: 2 / span 7;
 }
+
+.bookimage {
+  object-position: 60% center;
+}
+
 
   section.writing-left-image-right-largeimage {
     --stage-top: 48px;          /* set to your #conditions-bar height on phones */
@@ -1561,6 +1567,5 @@ h5 {font-size: .6rem;}
   /* map-c svg had max-height 70vh, which would overflow the shorter stage */
   #map-c :is(img, svg, canvas) { max-height: 100%; }
 
-  /* intro card: less side margin on a narrow screen */
-  section.writing-left-image-right-largeimage > .step.section-intro h2 { margin-inline: 0; }
+
 }
