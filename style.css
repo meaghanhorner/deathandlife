@@ -1514,10 +1514,24 @@ h5 {font-size: .6rem;}
 
   .step p {font-size: .8rem;}
 
+
 .centered-on-white .stage-wrap { min-height: 100svh;
   min-height: 100lvh; }
 
-  
+  .stage-wrap,
+.graphic-stage {
+  height: 100lvh;
+  min-height: 100lvh;
+  background: #fff;
+}
+#cafe-busy {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+
 .photo_fade_bg_steps .step-line, .curtain .step-line {
     grid-column: 2 / span 7;
 }
