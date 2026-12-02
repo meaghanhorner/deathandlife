@@ -1517,12 +1517,7 @@ h5 {font-size: .6rem;}
 .centered-on-white .stage-wrap { min-height: 100svh;
   min-height: 100lvh; }
 
-
-  #cafe-busy {
-    min-height: 100lvh;
-    width: 100%;
-    object-fit: cover;
-  }
+  
 .photo_fade_bg_steps .step-line, .curtain .step-line {
     grid-column: 2 / span 7;
 }
