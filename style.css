@@ -1148,11 +1148,7 @@ img {
 }
 #conditions-bar li.is-active .box { border-color: var(--accent); }
 
-@media (max-width: 700px) {
-  #conditions-bar { gap: 10px; padding: 8px 12px; }
-  #conditions-bar .bar-logo img { height: 24px; }
-  #conditions-bar li { grid-column: span 6; font-size: .85rem; }
-}
+
 
 
 .box {
@@ -1515,6 +1511,11 @@ h5 {font-size: .6rem;}
   .step p {font-size: .8rem;}
 
 
+  #conditions-bar { gap: 10px; padding: 2px 6px; }
+  #conditions-bar .bar-logo img { height: 16px; }
+  #conditions-bar li { grid-column: span 6; font-size: .6rem; }
+
+
 .centered-on-white .stage-wrap { min-height: 100svh;
   min-height: 100lvh; }
 
@@ -1570,7 +1571,22 @@ h5 {font-size: .6rem;}
   section.writing-left-image-right-largeimage .narrative-steps .step-line {
     margin-top: 0;
     margin-bottom: 30svh;
+    z-index: 2;
   }
+
+.hdc-legend {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;          /* or top: 12px */
+  font-size: .6rem;
+  font-family: "Jost", sans-serif;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+  pointer-events: none;
+}
 
   /* compact chart headings so the chart gets the room */
   section.writing-left-image-right-largeimage .graphic-stage .hdc-head,
