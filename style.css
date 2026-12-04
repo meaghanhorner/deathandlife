@@ -1555,6 +1555,7 @@ h5 {font-size: .6rem;}
     grid-row: 2;
     top: var(--stage-top);
     height: 50svh;
+    min-height:50svh;
     --graphic-max-h: calc(var(--stage-h) - 1rem);
     padding: .5rem 0;
     z-index: 3;
