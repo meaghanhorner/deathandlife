@@ -1508,13 +1508,25 @@ img {
 h5 {font-size: .6rem;}
   p {font-size: .8rem;}
 
-  .step p {font-size: .8rem;}
-
+  .step p {font-size: .8rem; padding:20px;}
+  .step h4 {padding:0 20px 0 20px;}
 
   #conditions-bar { gap: 10px; padding: 2px 6px; }
   #conditions-bar .bar-logo img { height: 16px; }
+  #conditions-bar ul {gap:4px 10px;}
   #conditions-bar li { grid-column: span 6; font-size: .6rem; }
+#conditions-bar .cond-link {
+  flex: 1;
+  display: flex; align-items: center; gap: 6px;
+  padding: 2px 4px;
+  color: inherit; text-decoration: none;
+  border-radius: 3px;
+}
 
+.narration-no-image-cityblock .graphic-stage {
+    grid-column: 1 / -1;
+    height: auto !important;
+}
 
 .centered-on-white .stage-wrap { min-height: 100svh;
   min-height: 100lvh; }
@@ -1525,6 +1537,21 @@ h5 {font-size: .6rem;}
   min-height: 100lvh;
   background: #fff;
 }
+
+
+.narration-no-image-cityblock .graphic-stage {
+  background: #dbc398;
+}
+
+.narration-no-image.timeline .graphic-stage {
+  background: #dbc398;
+}
+
+article.step[data-section="Call to action"] {
+  padding:20px;
+  grid-column: 1/-1;
+}
+
 #cafe-busy {
   width: 100%;
   height: 100%;
@@ -1547,6 +1574,7 @@ h5 {font-size: .6rem;}
     --stage-h: 46vh;            /* fallback */
     --stage-h: 46svh;
     grid-template-columns: minmax(0, 1fr);
+    padding:0;
   }
 
   /* chart: sticky strip at the top */
@@ -1560,7 +1588,7 @@ h5 {font-size: .6rem;}
     padding: .5rem 0;
     z-index: 3;
     background: #dbc398;        /* opaque, so text slides behind it */
-    box-shadow: 0 8px 8px -8px rgba(0, 0, 0, .35);
+    box-shadow: none;
   }
 
   /* text: same grid cell, pushed down below the chart so it starts under it and scrolls behind it */
@@ -1587,6 +1615,12 @@ h5 {font-size: .6rem;}
   gap: 0.35rem;
   align-items: flex-start;
   pointer-events: none;
+}
+
+:is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-j, #chart-l, #chart-m, #chart-rents-over-time)
+  svg :is(text, tspan):not(.keep-size) {
+  font-family: "Jost", sans-serif !important;
+  font-size: calc(0.52rem / var(--k, 1)) !important;   /* --k = chart's current scale, set by JS */
 }
 
   /* compact chart headings so the chart gets the room */
