@@ -123,7 +123,7 @@ function createHandDrawnMap(opts) {
     wobbleStep = 10,        // px between wobble points; larger = lighter
     strokeColor = "#33302a",
     strokeWidth = 1.2,      // line between neighborhoods
-    grain = MAP_GRAIN,      // brush grain layers; null = off
+    grain = LOW_END ? null : MAP_GRAIN,     // brush grain layers; null = off
     grainSeed = 9,
   } = opts;
 

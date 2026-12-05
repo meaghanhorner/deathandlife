@@ -21,7 +21,7 @@ function createHandDrawnBarChart(opts) {
     .style("width", "100%").style("max-width", responsive ? `${width}px` : null)
     .attr("width", responsive ? null : width).attr("height", responsive ? null : mainHeight);
   const defs = svg.append("defs");
-  const { filterId } = installInkFilters(defs, id, hs);
+  const { filterId } =installInkFilters(defs, id, hs, { x: -20, y: -20, w: width + 40, h: mainHeight + 40 });
 
   const iw = width - margin.left - margin.right;
   const ih = mainHeight - margin.top - margin.bottom;
@@ -90,13 +90,13 @@ function createHandDrawnBarChart(opts) {
         region: { x: rx - 12, y: ry - 12, w: Math.max(rw, 0) + 24, h: Math.max(rh, 0) + 24 },
       });
 
-      const brushId = brush ? installBrushGrain(defs, `${id}-brush-${i}-${j}`, {
+      const brushId = brush && !LOW_END ? installBrushGrain(defs, `${id}-brush-${i}-${j}`, {
         x: rx, y: ry, w: Math.max(rw, 0), h: Math.max(rh, 0), seed: seed + 9, layers: brush,
       }) : null;
 
       bars.append("path").attr("d", inkRectPath(rx, ry, rw, rh, seed, opt))
         .attr("fill", color[s.key]).attr("stroke", "none")
-        .attr("filter", `url(#${grainId})`)
+        .attr("filter", LOW_END ? null : `url(#${grainId})`)
         .attr("mask", brushId ? `url(#${brushId})` : null);
 
       if (outlineWidth > 0) {

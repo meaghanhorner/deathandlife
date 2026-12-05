@@ -1,3 +1,9 @@
+const __q = new URLSearchParams(location.search);
+const LOW_END = __q.has("full") ? false : (__q.has("lite") ||
+  ((/iPad|iPhone/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) &&
+   (navigator.hardwareConcurrency || 2) <= 2));
+
 /**
  * ink.js — shared "hand-drawn" toolkit: seeded jitter, ink filters,
  * wobbly lines/rects/strokes, and hand-drawn axes.
@@ -223,7 +229,8 @@ function installBrushGrain(defs, maskId, { x, y, w, h, seed = 1, layers, soft = 
  * soft watercolor wash and fine speckle (opacity masks, never fully clear).
  * userSpaceOnUse so perfectly horizontal/vertical lines still get filtered.
  */
-function installInkFilters(defs, instanceId, handScale = 1) {
+function installInkFilters(defs, instanceId, handScale = 1, region = null) {
+  const R = region || { x: -200, y: -200, w: 2400, h: 2400 };
   const hs = handScale;
   const mask = (amt) =>
     `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${(-2.2 * amt).toFixed(3)} 0 0 0 ${(1 + 0.7 * amt).toFixed(3)}`;
@@ -243,7 +250,7 @@ function installInkFilters(defs, instanceId, handScale = 1) {
       .attr("id", id)
       .attr("filterUnits", "userSpaceOnUse")
       .attr("color-interpolation-filters", "sRGB")
-      .attr("x", -200).attr("y", -200).attr("width", 2400).attr("height", 2400)
+     .attr("x", R.x).attr("y", R.y).attr("width", R.w).attr("height", R.h)
       .html(`
         <feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="1" seed="${seed}" result="n1"/>
         <feDisplacementMap in="SourceGraphic" in2="n1" scale="${amp * hs}" xChannelSelector="R" yChannelSelector="G" result="d1"/>
