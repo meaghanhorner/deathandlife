@@ -1499,7 +1499,7 @@ img {
 .swap-stack > .swap-item { grid-area: 1 / 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 
 /* ===== PHONE: chart sticks to the top, text scrolls underneath (chart sections only) ===== */
-@media (max-width: 700px) {
+@media (max-width: 700px) and(orientation: portrait) {
 
   /*text smaller */
   h2 {font-size:2rem;}
@@ -1633,5 +1633,39 @@ article.step[data-section="Call to action"] {
   /* map-c svg had max-height 70vh, which would overflow the shorter stage */
   #map-c :is(img, svg, canvas) { max-height: 100%; }
 
+}
+  /* landscape phones; keep desktop side-by-side but make everything compact */
+@media (orientation: landscape) and (max-height: 640px) {
+
+  :is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-j, #chart-l, #chart-m, #chart-rents-over-time)
+  svg :is(text, tspan):not(.keep-size) {
+  font-family: "Jost", sans-serif !important;
+  font-size: calc(0.52rem / var(--k, 1)) !important;   /* --k = chart's current scale, set by JS */
+}
+
+  /*text smaller */
+  h2 {font-size:2rem;}
+  h3 {font-size:1.8rem;}
+  h4 {font-size:1.4rem;}
+h5 {font-size: .6rem;}
+  p {font-size: .8rem;}
+
+  .step p {font-size: .8rem; padding:20px;}
+  .step h4 {padding:0 20px 0 20px;}
+
+  #conditions-bar { gap: 10px; padding: 2px 6px; }
+  #conditions-bar .bar-logo img { height: 16px; }
+  #conditions-bar ul {gap:4px 10px;}
+  #conditions-bar li { grid-column: span 6; font-size: .6rem; }
+#conditions-bar .cond-link {
+  flex: 1;
+  display: flex; align-items: center; gap: 6px;
+  padding: 2px 4px;
+  color: inherit; text-decoration: none;
+  border-radius: 3px;
+}
+
+
 
 }
+
