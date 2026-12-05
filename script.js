@@ -58,25 +58,33 @@ function initIntroScrub() {
     scrollTrigger: {
   trigger: section,
   start: 0,
-  end: () => {
-    const first = document.querySelector(".photo_fade_bg_steps .step-line");
-    const textStart = first.getBoundingClientRect().top + window.scrollY - innerHeight * 0.75;
-    return Math.max(100, textStart);   // absolute scroll position
-  },
+ end: () => {
+  const steps = document.querySelector(".photo_fade_bg_steps");
+  steps.style.paddingTop = innerHeight * 0.6 * (kids.length - 1) + "px";   // text waits until the holds are done
+  const first = steps.querySelector(".step-line");
+  const textStart = first.getBoundingClientRect().top + window.scrollY - innerHeight * 0.75;
+  return Math.max(100, textStart);   // no extra added here anymore
+},
   scrub: 0.4,
   invalidateOnRefresh: true,
 },
   });
 
   // each step = 1 unit: 0.6 crossfade, 0.4 hold
+   const FADE = 0.5, HOLD = 1;       // HOLD = how long each image after the first sits still
+  const STEP = FADE + HOLD;
+
   kids.slice(1).forEach((k, i) => {
-    tl.to(kids[i], { autoAlpha: 0, duration: 0.5 }, i)
-      .to(k,       { autoAlpha: 1, duration: 0.5 }, i);
+    const t = i * STEP;             // image 1 starts fading in at t = 0: no hold on the first image
+    tl.to(kids[i], { autoAlpha: 0, duration: FADE }, t)
+      .to(k,       { autoAlpha: 1, duration: FADE }, t);
   });
-  // scroll cue: visible over images 1 and 2, fades out as image 2 gives way to image 3
-const cue = stage.querySelector(".scroll-cue");
-if (cue) tl.to(cue, { autoAlpha: 0, duration: 0.6 }, 1);   // position 1 = the image 2 -> 3 crossfade
-  tl.to({}, { duration: 0.4 });   // hold on the last image
+
+  // scroll cue: fades during the image 2 -> 3 crossfade
+  const cue = stage.querySelector(".scroll-cue");
+  if (cue) tl.to(cue, { autoAlpha: 0, duration: 0.6 }, STEP);
+
+  tl.to({}, { duration: HOLD });    // hold on the last image
 }
 
 const smooth = () =>
@@ -1805,9 +1813,12 @@ Promise.all([
   const [minYear, maxYear] = d3.extent(allRows, (d) => d.year);
   const yMax = d3.max(allRows, (d) => d.value) || 1;
 
-  const width = 1100;
+  const root = d3.select("#chart-e");
   const height = 890;
-  const margin = { top: 34, right: 24, bottom: 155, left: 48 };
+const box = root.node().getBoundingClientRect();
+const availableHeight = Math.max(300, window.innerHeight - 90);
+const width = Math.max(1100, height * ((box.width || 1100) / availableHeight));
+  const margin = { top: 62, right: 24, bottom: 155, left: 48 };
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;
 
@@ -1819,7 +1830,6 @@ Promise.all([
 
   // ---------- DOM ----------
   const instanceId = typeof inkNextId === "function" ? inkNextId("hdc-chart-e") : "hdc-chart-e";
-  const root = d3.select("#chart-e");
   root.html("")
     .classed("hand-drawn-chart", true)
     .attr("data-instance", instanceId)
@@ -1898,16 +1908,19 @@ legendSpans.append("text").attr("x", 37).attr("dominant-baseline", "middle")
     .attr("fill", "#eef0fc")   // change right tint color here
     .style("opacity", 0);
 
-  const leftSource = g.append("text")
+const LEFT_TXT  = "Data Source 1961–2001: New York Times Classified Ads";
+const RIGHT_TXT = "Data Source 2001–2025: REBNY Retail Report";
+
+const leftSource = g.append("text")
     .attr("x", 0).attr("y", -14).attr("text-anchor", "start")
     .attr("font-family", "'Jost', sans-serif").attr("font-size", 18).attr("font-weight", 700).attr("fill", "#33302a")
-    .text("Data Source 1961–2001: New York Times Classified Ads");
+    .text(LEFT_TXT);              // was: .text("Data Source 1961–2001: ...")
 
   const rightSource = g.append("text")
     .attr("y", -14)
     .attr("font-family", "'Jost', sans-serif").attr("font-size", 18).attr("font-weight", 700).attr("fill", "#33302a")
     .style("opacity", 0)
-    .text("Data Source 2001–2025: REBNY Retail Report");
+    .text(RIGHT_TXT);             // was: .text("Data Source 2001–2025: ...")
 
   const xAxisG = g.append("g").attr("class", "hdc-axis")
     .attr("transform", `translate(0,${innerHeight})`);
@@ -2026,29 +2039,17 @@ const dashPatterns = [];
   };
 
   // ---------- 2001 line + annotations (hidden until their state) ----------
-  const refLine = g.append("line")
+      const refLine = g.append("line")
     .attr("x1", x(2001)).attr("x2", x(2001))
     .attr("y1", 0).attr("y2", innerHeight)
     .attr("stroke", "#000").attr("stroke-width", 3)
     .style("opacity", 0);
 
-  function makeNote(lines, px, py, anchor) {
-    const t = g.append("text")
-      .attr("x", px).attr("y", py)
-      .attr("text-anchor", anchor)
-      .attr("font-family", "'Jost', sans-serif")
-      .attr("font-size", 14).attr("fill", "#33302a")
-      .style("opacity", 0);
-    lines.forEach((ln, i) => {
-      t.append("tspan").attr("x", px).attr("dy", i ? "1.25em" : 0).text(ln);
-    });
-    return t.node();
-  }
-
-    // ---- note placement: nudge these numbers ----
-  const NOTE_PAD = 10;         // gap to the right of the 2001 line
+  // ---- note placement: nudge these numbers ----
+  const NOTE_MAX = 200;         // max note width in chart
+  const NOTE_PAD = 10;          // gap to the right of the 2001 line
   const NOTE_2001_LIFT = -35;   // px above the Manhattan (REBNY) line at 2001
-  const NOTE_BLK_DROP = 30;    // px below the Bleecker (REBNY) line at 2001
+  const NOTE_BLK_DROP = 30;     // px below the Bleecker (REBNY) line at 2001
   const NOTE_NYT_LIFT = 100;    // px above the NYT cluster
 
   const valueAtOrAfter = (s, yr) =>
@@ -2056,38 +2057,90 @@ const dashPatterns = [];
   const nearestValue = (s, yr) =>
     s.values.reduce((a, b) => (Math.abs(b.year - yr) < Math.abs(a.year - yr) ? b : a)).value;
 
-  // right of the 2001 line, above the Manhattan (REBNY) line
+  const midYear = (e1Domain[0] + 2001) / 2;
+  const xFull = d3.scaleLinear().domain(fullDomain).range([0, innerWidth]);
+  const maxRight = innerWidth - xFull(2001) - NOTE_PAD;
+  const maxNyt = 2 * Math.min(xFull(midYear), innerWidth - xFull(midYear));
+
+const SRC_Y = 40;   // baseline of the title's last line; was -14, bigger = lower
+
+function wrapTitle(sel, str, maxW, size = 18, min = 11) {
+  const words = str.split(" ");
+  let s = size, lines;
+  for (;; s--) {
+    sel.attr("font-size", s).text("");
+    const probe = sel.append("tspan");
+    lines = []; let cur = "";
+    words.forEach((w) => {
+      const t = cur ? cur + " " + w : w;
+      probe.text(t);
+      if (cur && probe.node().getComputedTextLength() > maxW) { lines.push(cur); cur = w; }
+      else cur = t;
+    });
+    lines.push(cur);
+    probe.remove();
+    if (lines.length <= 2 || s <= min) break;
+  }
+  const x = sel.attr("x");
+  sel.text("");
+  lines.forEach((ln, i) =>
+    sel.append("tspan").attr("x", x).attr("dy", i ? "1.15em" : 0).text(ln));
+  sel.attr("y", SRC_Y); 
+}
+
+  function makeNote(lines, px, py, anchor, maxW = Infinity) {
+    const t = g.append("text")
+      .attr("x", px).attr("y", py)
+      .attr("text-anchor", anchor)
+      .attr("font-family", "'Jost', sans-serif")
+      .attr("font-size", 14).attr("fill", "#33302a")
+      .style("opacity", 0);
+    const probe = t.append("tspan");
+    const out = [];
+    lines.forEach((ln) => {
+      let cur = "";
+      ln.split(" ").forEach((w) => {
+        const test = cur ? cur + " " + w : w;
+        probe.text(test);
+        if (cur && probe.node().getComputedTextLength() > maxW) { out.push(cur); cur = w; }
+        else cur = test;
+      });
+      out.push(cur);
+    });
+    probe.remove();
+    out.forEach((ln, i) => t.append("tspan").attr("x", px).attr("dy", i ? "1.25em" : 0).text(ln));
+    return t.node();
+  }
+
   const note2001 = makeNote(
-    ["After 2001, Manhattan rents continued",
-     "climbing at a similar rate",
-     "as before."],
+    ["After 2001, Manhattan rents continued climbing at a similar rate as before."],
     x(2001) + NOTE_PAD,
     sRebnyMan.length ? y(valueAtOrAfter(sRebnyMan[0], 2001)) - NOTE_2001_LIFT : 114,
-    "start");
+    "start", Math.min(maxRight, NOTE_MAX));
 
-  // right of the 2001 line, below the Bleecker (REBNY) line
   let noteBleecker = null;
   if (sRebnyBlk.length) {
     noteBleecker = makeNote(
       ["Meanwhile, rents on", "Bleecker Street surged."],
       x(2001) + NOTE_PAD,
       y(valueAtOrAfter(sRebnyBlk[0], 2001)) + NOTE_BLK_DROP,
-      "start");
+      "start", maxRight);
   }
 
-  // centered over the three NYT lines (midpoint of the pre-2001 span)
-  const midYear = (e1Domain[0] + 2001) / 2;
   const noteNyt = makeNote(
     ["Until 2001, rents in Manhattan, Greenwich Village",
      "and on Bleecker Street tracked each other closely."],
     x(midYear),
     y(d3.max(s1, (s) => nearestValue(s, midYear))) - NOTE_NYT_LIFT,
-    "middle");
+    "middle", maxNyt);
 
-    const refLabel = makeNote(["Data source changes in 2001"], x(2001) - 6, 0, "end");
+  const refLabel = makeNote(["Data source changes in 2001"], x(2001) - 6, 0, "end", xFull(2001) - 6);
   const yMid = (+d3.select(note2001).attr("y") + (noteBleecker ? +d3.select(noteBleecker).attr("y") : +d3.select(note2001).attr("y") + 80)) / 2 - 40;
   d3.select(refLabel).attr("y", yMid).attr("font-weight", 700);
   d3.select(refLabel).select("tspan").attr("dy", 0);
+
+  // centered over the three NYT lines (midpoint of the pre-2001 span)
+ 
 
     const noteTargets = (a, b, c, d) => [
     [refLine.node(), a],
@@ -2154,7 +2207,7 @@ const dashPatterns = [];
       caption: "",
     },
     e2: {
-      title: "On Bleecker Street, a subset of Greenwich Village, rents surged",
+      title: "Meanwhile, on Bleecker Street, rents broke away from Manhattan's trend",
       subtitle: "Commercial rents per square foot per year, 1961–2025, in 2025 dollars",
       caption: "",
     },
@@ -2207,21 +2260,6 @@ const dashPatterns = [];
 
     legendSpans.each(function (n) { gsap.to(this, { opacity: rowOp(n), duration: dur, overwrite: true }); });
     
-function lockTitleHeight() {
-  [[titleEl, "title"], [subtitleEl, "subtitle"]].forEach(([el, key]) => {
-    const node = el.node();
-    const prev = node.textContent;
-    el.style("min-height", null);
-    let max = 0;
-    Object.values(texts).forEach((t) => {
-      el.text(t[key]);
-      max = Math.max(max, node.offsetHeight);
-    });
-    el.text(prev).style("min-height", max + "px");
-  });
-}
-lockTitleHeight();
-window.addEventListener("resize", lockTitleHeight);
 
     swapText(titleEl, texts[name].title, dur, instant);
     swapText(subtitleEl, texts[name].subtitle, dur, instant);
@@ -2246,7 +2284,11 @@ window.addEventListener("resize", lockTitleHeight);
 
     rightBg.attr("x", clamped2001).attr("width", Math.max(0, innerWidth - clamped2001));
 
-    rightSource.attr("x", clamped2001 + 10);
+    const GAP = 12;
+leftSource.attr("x", 0);
+wrapTitle(leftSource, LEFT_TXT, clamped2001 - GAP);
+rightSource.attr("x", clamped2001 + GAP);
+if (innerWidth - clamped2001 - GAP > 40) wrapTitle(rightSource, RIGHT_TXT, innerWidth - clamped2001 - GAP);
 
     refLine.attr("x1", raw2001).attr("x2", raw2001);
     moveNote(refLabel, x(2001) -6);

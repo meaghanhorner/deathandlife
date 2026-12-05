@@ -110,15 +110,15 @@ Though actual rents are not public record, several have been documented on Vanis
 
 <!-- svg: chart-k -->
 ### 2008
-- #### Second Childhood, a store specializing in antique toys, closed after the rent was raised from $7,000/month to $15,000/month. [Vanishing New York](https://vanishingnewyork.blogspot.com/2008/02/second-childhood.html)
-- #### Nusraty Afghan Imports moved from Bleecker Street to Christopher Street after the rent was raised from $7,000/month to $45,000/month. [the New York Times](https://www.nytimes.com/2017/05/31/fashion/bleecker-street-shopping-empty-storefronts.html) The store closed for good in 2020.
+- #### Second Childhood, a store specializing in antique toys, closed after the rent was raised from $7,000/month to $15,000/month. [(Vanishing New York)](https://vanishingnewyork.blogspot.com/2008/02/second-childhood.html)
+- #### Nusraty Afghan Imports moved from Bleecker Street to Christopher Street after the rent was raised from $7,000/month to $45,000/month. [(the New York Times)](https://www.nytimes.com/2017/05/31/fashion/bleecker-street-shopping-empty-storefronts.html) The store closed for good in 2020.
 ### 2012
-- #### Rocco Ristorante closed after the rent was raised from $8,000/month to $18,000/month. [Vanishing New York](https://vanishingnewyork.blogspot.com/2011/11/rocco-ristorante.html)
-- #### Arleen Bowman, a local designer's boutique, closed after the rent was raised from $2,500/month to $35,000/month. [the New York Times](https://www.nytimes.com/2017/05/31/fashion/bleecker-street-shopping-empty-storefronts.html)
+- #### Rocco Ristorante closed after the rent was raised from $8,000/month to $18,000/month. [(Vanishing New York)](https://vanishingnewyork.blogspot.com/2011/11/rocco-ristorante.html)
+- #### Arleen Bowman, a local designer's boutique, closed after the rent was raised from $2,500/month to $35,000/month. [(the New York Times)](https://www.nytimes.com/2017/05/31/fashion/bleecker-street-shopping-empty-storefronts.html)
 ### 2014
-- #### Cafe Angelique closed after the rent was raised from $16,000/month to $42,000/month. [Grub Street](https://www.grubstreet.com/2014/10/cafe-angelique-closes.html)
+- #### Cafe Angelique closed after the rent was raised from $16,000/month to $42,000/month. [(Grub Street)](https://www.grubstreet.com/2014/10/cafe-angelique-closes.html)
 ### 2016
-- #### Da'Vinci Shoes closed after the rent was raised from $6,000/month to nearly $40,000/month. [Vanishing New York](https://vanishingnewyork.blogspot.com/2016/07/davinci-shoes.html)
+- #### Da'Vinci Shoes closed after the rent was raised from $6,000/month to nearly $40,000/month. [(Vanishing New York)](https://vanishingnewyork.blogspot.com/2016/07/davinci-shoes.html)
 
 <!-- svg: -->
 

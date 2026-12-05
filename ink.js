@@ -432,14 +432,15 @@ function inkRectPath(x, y, w, h, seed = 0, { jitter = 2, step = 28 } = {}) {
 }
 
 /** Grain only (no displacement): soft watercolor wash + fine speckle. One call per shape, each with its own seed. */
-function installLegacyGrainFilter(defs, filterId, { wash = 0.4, washFreq = 0.01, fine = 0.25, fineFreq = 0.4, seed = 1 } = {}) {
+function installLegacyGrainFilter(defs, filterId, { wash = 0.4, washFreq = 0.01, fine = 0.25, fineFreq = 0.4, seed = 1, region = null } = {}) {
+  const R = region || { x: -200, y: -200, w: 2400, h: 2400 };
   const mask = (amt) =>
     `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${(-2.2 * amt).toFixed(3)} 0 0 0 ${(1 + 0.7 * amt).toFixed(3)}`;
   defs.append("filter")
     .attr("id", filterId)
     .attr("filterUnits", "userSpaceOnUse")
     .attr("color-interpolation-filters", "sRGB")
-    .attr("x", -200).attr("y", -200).attr("width", 2400).attr("height", 2400)
+    .attr("x", R.x).attr("y", R.y).attr("width", R.w).attr("height", R.h)
     .html(`
       <feTurbulence type="fractalNoise" baseFrequency="${washFreq}" numOctaves="2" seed="${seed}" result="nw"/>
       <feColorMatrix in="nw" type="matrix" values="${mask(wash)}" result="mw"/>
