@@ -727,7 +727,7 @@ function initPhotoFadeSteps() {
 }
 
 //fixed charts(type size)
-const FIXED_TYPE_IDS = ["chart-b", "chart-d", "chart-e", "chart-h1", "chart-j", "chart-k", "chart-m","chart-rents-over-time"];
+const FIXED_TYPE_IDS = ["chart-b", "chart-d", "chart-e", "chart-h1", "chart-j", "chart-k", "chart-m"];
 
 function initFixedChartType() {
   FIXED_TYPE_IDS.forEach((id) => {
@@ -1378,19 +1378,7 @@ Promise.all([
    const barH = 30;   // was 22; more room per row now that bars are spaced further apart
   const margin = { top: 15, right: 50, bottom: 60, left: 450 };
 
-const lowEnd =
-  /iPad|iPhone/.test(navigator.userAgent) ||
-  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) || // iPadOS reports as Mac
-  (navigator.deviceMemory && navigator.deviceMemory <= 2);
-
-createHandDrawnBarChart({
-  container: "#my-chart",
-  categories, data,
-  // ...your other options...
-  brush: lowEnd ? null : yourBrushLayers,  // replace yourBrushLayers with your existing brush array
-});
-
-  createHandDrawnBarChart({
+ createHandDrawnBarChart({
     container: "#chart-b",
     categories: [
       { key: "other", label: "Other neighborhoods", color: COLOR_OTHER },

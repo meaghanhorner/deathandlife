@@ -77,23 +77,6 @@ const smallMultiplesPanels = storefrontCategories.map((c) => ({
     data: [storefrontData.find((d) => d.key === c.key)],
   },
 }));
-
-// Chart RENTS OVER TIME // 
-
-const rentOverTimeCategories = [
-  { key: "bleecker-average", label: "Bleecker Street Average Commercial Rent", color: "#f27966" },
-  { key: "bleecker-median", label: "Bleecker Street Median Commercial Rent", color: "#e0a638" },
-  { key: "bleecker-lowest", label: "Bleecker Street Lowest Commercial Rent", color: "#b25a3f" },
-  { key: "bleecker-highest", label: "Bleecker Street Highest Commercial Rent", color: "#8a9a4f" },
-];
-
-d3.json("/data/rents_over_time.json").then((rentOverTimeData) => {
-
-  const filteredRentData = rentOverTimeData.map((series) => ({
-    ...series,
-    values: series.values.filter((v) => v.x < 2025),
-  }));
-  
 /**
  * The single list index.html loops over. Every entry says:
  *  - which div to render into (`container`)
@@ -132,21 +115,12 @@ const CHART_CONFIGS = [
     cols: 2,
     panels: smallMultiplesPanels,
   },
-   {
-      container: "#chart-rents-over-time",
-      factory: createHandDrawnLineChart,
-      title: "Rents Over Time",
-      categories: rentOverTimeCategories,
-      data: rentOverTimeData,   
-      xAxisTickYears: 2,
-    },
-  ];
- const root = d3.select("#charts-container");
-  CHART_CONFIGS.forEach((config, i) => {
-    const containerId = config.container.replace("#", "");
-    root.append("div").attr("id", containerId).attr("class", "wrap");
-    config.factory(config);
-    if (i < CHART_CONFIGS.length - 1) root.append("hr");
-  });
+];
 
-}).catch((err) => console.error("Couldn't load rents_over_time.json:", err));
+const root = d3.select("#charts-container");
+CHART_CONFIGS.forEach((config, i) => {
+  const containerId = config.container.replace("#", "");
+  root.append("div").attr("id", containerId).attr("class", "wrap");
+  config.factory(config);
+  if (i < CHART_CONFIGS.length - 1) root.append("hr");
+});
