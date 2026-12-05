@@ -1,8 +1,3 @@
-const __q = new URLSearchParams(location.search);
-const LOW_END = __q.has("full") ? false : (__q.has("lite") ||
-  ((/iPad|iPhone/.test(navigator.userAgent) ||
-    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) &&
-   (navigator.hardwareConcurrency || 2) <= 2));
 
 /**
  * ink.js — shared "hand-drawn" toolkit: seeded jitter, ink filters,

@@ -21,13 +21,12 @@ function createHandDrawnBarChart(opts) {
     .style("width", "100%").style("max-width", responsive ? `${width}px` : null)
     .attr("width", responsive ? null : width).attr("height", responsive ? null : mainHeight);
   const defs = svg.append("defs");
-  const { filterId } =installInkFilters(defs, id, hs, { x: -20, y: -20, w: width + 40, h: mainHeight + 40 });
+  const { filterId } = installInkFilters(defs, id, hs, { x: -20, y: -20, w: width + 40, h: mainHeight + 40 });
 
   const iw = width - margin.left - margin.right;
   const ih = mainHeight - margin.top - margin.bottom;
   const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
 
-  // ---- data -> rows of segments ----
   const xs = data[0].values.map((v) => v.x);
   const color = Object.fromEntries(categories.map((c) => [c.key, c.color]));
   const label = Object.fromEntries(categories.map((c) => [c.key, c.label]));
@@ -42,14 +41,12 @@ function createHandDrawnBarChart(opts) {
     return { x, segs, total: d3.max(segs, (s) => s.b) || 0 };
   });
 
-  // ---- scales ----
   const band = d3.scaleBand().domain(xs).range([0, horizontal ? ih : iw]).padding(barPadding);
   const val = d3.scaleLinear()
     .domain([0, (d3.max(rows, (r) => r.total) || 1) * 1.12]).nice()
     .range(horizontal ? [0, iw] : [ih, 0]);
   const sub = d3.scaleBand().domain(data.map((s) => s.key)).range([0, band.bandwidth()]).padding(0.05);
 
-  // ---- gridlines ----
   if (gridlines) {
     val.ticks(5).forEach((t, i) => {
       const p = val(t);
@@ -61,7 +58,6 @@ function createHandDrawnBarChart(opts) {
     });
   }
 
-  // ---- tooltip ----
   const tip = root.append("div").attr("class", "hdc-tip")
     .style("position", "absolute").style("pointer-events", "none").style("opacity", 0)
     .style("z-index", 1000).style("white-space", "nowrap")
@@ -70,8 +66,17 @@ function createHandDrawnBarChart(opts) {
     .style("padding", "6px 9px").style("font-size", "12px").style("line-height", "1.35")
     .style("box-shadow", "none");
 
-  // ---- bars: grainy fill (own filter per bar) + crisp, unfiltered outlines ----
-  const bars = g.append("g");
+  // ---- bars: ONE grain filter + ONE brush mask for all fills ----
+  const fillG = g.append("g");
+  const sharedGrainId = installGrainFilter(defs, `${id}-grain`, {
+    seed: 3, region: { x: -12, y: -12, w: iw + 24, h: ih + 24 },
+  });
+  fillG.attr("filter", `url(#${sharedGrainId})`);
+  if (brush) {
+    const bid = installBrushGrain(defs, `${id}-brush`, { x: 0, y: 0, w: iw, h: ih, seed: 9, layers: brush });
+    fillG.attr("mask", `url(#${bid})`);
+  }
+  const outlineG = g.append("g");
   const hitList = [];
 
   rows.forEach((row, i) => {
@@ -85,22 +90,11 @@ function createHandDrawnBarChart(opts) {
       const stroke = d3.color(color[s.key]).darker(strokeDarken * 2).formatHex();
       const opt = { jitter: 2 * hs, bowScale: hs, step: wobbleStep };
 
-      const grainId = installGrainFilter(defs, `${id}-grain-${i}-${j}`, {
-        layers: grain, seed: seed + 3,
-        region: { x: rx - 12, y: ry - 12, w: Math.max(rw, 0) + 24, h: Math.max(rh, 0) + 24 },
-      });
-
-      const brushId = brush && !LOW_END ? installBrushGrain(defs, `${id}-brush-${i}-${j}`, {
-        x: rx, y: ry, w: Math.max(rw, 0), h: Math.max(rh, 0), seed: seed + 9, layers: brush,
-      }) : null;
-
-      bars.append("path").attr("d", inkRectPath(rx, ry, rw, rh, seed, opt))
-        .attr("fill", color[s.key]).attr("stroke", "none")
-        .attr("filter", LOW_END ? null : `url(#${grainId})`)
-        .attr("mask", brushId ? `url(#${brushId})` : null);
+      fillG.append("path").attr("d", inkRectPath(rx, ry, rw, rh, seed, opt))
+        .attr("fill", color[s.key]).attr("stroke", "none");
 
       if (outlineWidth > 0) {
-        bars.append("path").attr("d", inkRectPath(rx, ry, rw, rh, seed, opt))
+        outlineG.append("path").attr("d", inkRectPath(rx, ry, rw, rh, seed, opt))
           .attr("fill", "none").attr("stroke", stroke)
           .attr("stroke-width", outlineWidth).attr("stroke-opacity", outlineOpacity)
           .attr("stroke-linejoin", "round");
@@ -121,7 +115,6 @@ function createHandDrawnBarChart(opts) {
     }
   });
 
-  // ---- hit layer: transparent, on top of the bars ----
   const hits = g.append("g");
   hitList.forEach(({ rx, ry, rw, rh, s }) => {
     hits.append("rect")
@@ -130,14 +123,13 @@ function createHandDrawnBarChart(opts) {
       .attr("fill", "transparent").style("pointer-events", "all")
       .on("mousemove", (e) => {
         const [mx, my] = d3.pointer(e, root.node());
-                const head = (opts.tooltipShowSeries === false) ? "" : `<b>${label[s.key]}</b><br>`;
+        const head = (opts.tooltipShowSeries === false) ? "" : `<b>${label[s.key]}</b><br>`;
         tip.html(`${head}<b>${s.x}: ${s.v.toLocaleString()} ${tooltipUnit}</b>`)
           .style("left", `${mx + 12}px`).style("top", `${my - 10}px`).style("opacity", 1);
       })
       .on("mouseleave", () => tip.style("opacity", 0));
   });
 
-  // ---- axes (straight) ----
   const catG = g.append("g").attr("class", "hdc-axis");
   const valG = g.append("g").attr("class", "hdc-axis");
   if (horizontal) {
