@@ -97,6 +97,7 @@ section {
   line-height: 1.25;
   color: #33302a;
   padding-top:5px;
+  padding-bottom:15px;
   margin: 0 0 0.25rem;
   min-height: 0;
 }
@@ -272,10 +273,15 @@ body {
 
 
 .graphic-stage .chart-block > div:not(.hdc-head) {
-  flex: 1 1 0;
+  flex:0 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
+}
+
+.graphic-stage .chart-block > .hand-drawn-chart > div:has(> svg) {
+  flex: 0 1 auto;
+  min-height: 0;
 }
 
 .graphic-stage .chart-block svg {
@@ -368,7 +374,7 @@ body {
 .centered-on-white #logo img {
   max-width: 100%;
   max-height: 100%;
-  width: min(60vw, 800px);
+  width: min(60vw, 1000px);
   height: auto;
   object-fit: contain;
 }
@@ -662,15 +668,23 @@ body {
   --curtain-gap: 50vh;
   --curtain-lead: 100vh;
   --curtain-tail: 40vh;
-  --curtain-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .25);
+ --curtain-shadow:
+  0 -6px 18px -2px rgba(0, 0, 0, .5),
+  0 6px 18px -2px rgba(0, 0, 0, .5);
 
   position: relative;
   width: 100%;
   padding: 0;
-  z-index: 2;
+  z-index: 7;
   margin-top:0vh;
+  box-shadow:
+    0 4px 8px -4px rgba(0, 0, 0, .35),
+    0 16px 32px -12px rgba(0, 0, 0, .3);
 }
 
+.curtain-wrap + section:not(.curtain):not(.centered-on-white) {
+  z-index: 1;
+}
 
 .curtain + .curtain {
   position: relative;
@@ -698,14 +712,18 @@ section:not(.curtain):not(.centered-on-white) {
   box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.35);
 }
 
-.curtain_bg {
+.curtain_bg, .curtain_bg2 {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
   background: #3a342c;
+  box-shadow: 0 8px 18px -2px rgba(0, 0, 0, .5);
 }
+
+
+
 .curtain_bg img {
   width: 100%;
   height: 100%;
@@ -995,12 +1013,14 @@ img {
   margin: 0 auto;
 }
 
+
+
 .hand-drawn-chart {
   --chart-font: "Libre Franklin", sans-serif;
   --chart-text-axis: 15px;    
   --chart-text-axis-title: 14px;
   --chart-text-label: 14px;   
-  padding: 0px;
+  padding-top: 0; padding-right: 0; padding-left: 0;
 }
 
 .hdc-legend-swatch { opacity: .7; 
@@ -1151,8 +1171,30 @@ img {
 }
 #conditions-bar li.is-active .box { border-color: var(--accent); }
 
+h4 .verdict-box {
+  display: inline-block;
+  position: relative;
+  width: 0.9em;
+  height: 0.9em;
+  min-width: 0.9em;
+  vertical-align: -0.1em;
+  margin: 0 0.15em;
+  border: 2px solid currentColor;
+  box-sizing: border-box;
+  overflow: visible;
+}
 
-
+h4 .verdict-box svg {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: var(--mark-size, 270%) !important;
+  height: var(--mark-size, 270%) !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: translate(-50%, -50%);
+  overflow: visible !important;
+}
 
 .box {
   position: relative; flex: none; width: 20px; height: 20px;
@@ -1388,20 +1430,6 @@ img {
   height: 100%;
 }
 
-#chart-j {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-#chart-j svg {
-  flex: 1 1 auto;
-  min-height: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#chart-j .hand-drawn-chart { position: relative; }
 
 #map-g .hdc-legend {
   flex: 0 0 auto;            /* keeps its natural size */
@@ -1427,8 +1455,8 @@ img {
 
 #chart-j { display: flex; flex-direction: column; min-height: 0; }
 #chart-j .cj-buttons { flex: 0 0 auto; }
-#chart-j .cj-plot { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
-#chart-j .cj-plot svg { width: 100%; height: auto; max-height: 100%; min-height: 0; }
+#chart-j .cj-plot { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#chart-j .cj-plot svg { width: 100%; height: auto; flex: 0 0 auto; }
 
 
 .chart-j .cj-btn {
@@ -1457,7 +1485,7 @@ img {
 
 /* chart-k: give the wrapper a real height so the SVG's max-height has something to resolve against */
 #chart-k .ck-plot {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -1470,7 +1498,7 @@ img {
 }
 
 #chart-m { display: flex; flex-direction: column; min-height: 0; }
-#chart-m .cm-plot { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+#chart-m .cm-plot { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
 #chart-m .cm-plot svg { width: 100%; height: auto; max-height: 100%; min-height: 0; }
 .chart-m .hdc-legend-btn {display: none;}
 #chart-m .hdc-axis text,
@@ -1491,15 +1519,65 @@ img {
  .chart-j .hdc-hint,
 .chart-j .hdc-brush { display: none; }*/ 
 
-:is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-j, #chart-l, #chart-m, #chart-rents-over-time)
+:is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-l, #chart-m, #chart-rents-over-time)
   svg :is(text, tspan):not(.keep-size) {
   font-family: "Jost", sans-serif !important;
-  font-size: calc(0.8rem / var(--k, 1)) !important;   /* --k = chart's current scale, set by JS */
+  font-size: calc(0.8rem / var(--k, 1)) !important;
 }
 
 /* map-a / chart-b share one figure: head + source stay, only the graphic swaps */
 .graphic-stage figure.chart-block > div.swap-stack { display: grid; flex-direction: initial; }
 .swap-stack > .swap-item { grid-area: 1 / 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+section.has-sticky-bg > .sticky-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;      /* full-bleed even though the section is max 1440px */
+  z-index: 0;
+  pointer-events: none;
+}
+
+section.has-sticky-bg > .sticky-bg img {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+}
+
+section.has-sticky-bg > .narrative-steps {
+  position: relative;
+  z-index: 1;
+}
+
+section.writing-left-image-right.has-sticky-bg > .narrative-steps {
+  grid-column: 1 / span 7 !important;
+}
+
+section.writing-left-image-right.has-sticky-bg .step p {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+section.writing-left-image-right.has-sticky-bg .step {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+html, body { overflow-x: clip; }
+
+
+
+
+
+html, body { overflow-x: clip; }
 
 /* ===== PHONE: chart sticks to the top, text scrolls underneath (chart sections only) ===== */
 @media (max-width: 700px) and(orientation: portrait) {
@@ -1583,14 +1661,22 @@ article.step[data-section="Call to action"] {
   object-position: 60% center;
 }
 
-  .curtain_bg {
-    position: fixed;      /* stays fullscreen behind the scrolling content */
-    inset: 0;
-    width: 100vw;
+    .curtain_bg {
+    width: 100%;
     height: 100vh;
-    height: 100dvh;       /* avoids the mobile address-bar jump */
-    z-index: 0;
+    height: 100dvh;
   }
+
+
+
+.curtain_bg2 {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #3a342c;
+}
 
   .curtain_bg img {
     width: 100%;
@@ -1649,7 +1735,7 @@ article.step[data-section="Call to action"] {
   pointer-events: none;
 }
 
-:is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-j, #chart-l, #chart-m, #chart-rents-over-time)
+:is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-l, #chart-m, #chart-rents-over-time)
   svg :is(text, tspan):not(.keep-size) {
   font-family: "Jost", sans-serif !important;
   font-size: calc(0.52rem / var(--k, 1)) !important;   /* --k = chart's current scale, set by JS */
@@ -1667,7 +1753,7 @@ article.step[data-section="Call to action"] {
 
 }
   /* landscape phones; keep desktop side-by-side but make everything compact */
-@media (orientation: landscape) and (max-height: 640px) {
+@media (orientation: landscape) and (max-height: 740px) {
 
   /*text smaller */
   h2 {font-size:2rem;}
@@ -1711,14 +1797,25 @@ grid-auto-flow: column;
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; max-height: 100svh; max-height: 100lvh;
 }
 
-  .curtain_bg {
-    position: fixed;      /* stays fullscreen behind the scrolling content */
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;       /* avoids the mobile address-bar jump */
-    z-index: 0;
+    .curtain {
+    isolation: isolate;
   }
+
+  .curtain_bg {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+
+.curtain_bg2 {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #3a342c;
+}
 
   .curtain_bg img {
     width: 100%;
@@ -1758,7 +1855,7 @@ grid-auto-flow: column;
   text-shadow: -1px -1px 0 #000000, 1px -1px 0 #000000, -1px 1px 0 #000000, 1px 1px 0 #000000;
 }
 
-  :is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-j, #chart-l, #chart-m, #chart-rents-over-time)
+  :is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-l, #chart-m, #chart-rents-over-time)
   svg :is(text, tspan):not(.keep-size) {
   font-family: "Jost", sans-serif !important;
   font-size: calc(0.52rem / var(--k, 1)) !important;   /* --k = chart's current scale, set by JS */

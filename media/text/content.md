@@ -380,13 +380,13 @@ Block length was measured as the length of street segments in NYC LION. Segments
 
 Building age is drawn from the year-built field in NYC PLUTO. 
 
-#### Tools
-Data processing and analysis were conducted in R. All charts were built with D3.
-
 #### Limitations
 Asking rents are not actual rents and may be substantially higher than the rents at which leases were signed. Businesses serving an LGBTQ clientele may be undercounted, particularly in the 1970s and 1980s. Because of the legal risks of operating openly, such businesses did not always appear in public directories, and Cole's Cross Reference Directory may therefore have omitted them. Vacancies were not positively recorded in Cole's, and it was not always possible to determine whether a storefront was vacant, especially where multiple businesses shared an address. Cole's lists business names but not business functions, so classification often had to rest on the name alone. A business whose name does not indicate its function may therefore be misclassified or appear as "unclassified."
 
-### Photos and Illustrations
+#### Tools
+Data processing and analysis were conducted in R. All charts were built with D3. Claude Sonnet 5.5 (Anthropic) was used to assist in writing and debugging the D3 and JavaScript code.
+
+#### Photos and Illustrations
 Photos and Illustrations are my own and are intended for illustrative purpose. All illustrations and photographs copyright Meaghan Horner 2026.
 
 ##### about-me

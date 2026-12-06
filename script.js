@@ -90,6 +90,8 @@ function initIntroScrub() {
 const smooth = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
+
+
 //conditions bar
 
 const MARKS = {
@@ -142,11 +144,13 @@ function initConditionsBar() {
     mixed: 'partly meets the condition',
     pending: 'not yet assessed'
   };
-  const toEnd = () => ScrollTrigger.maxScroll(window);
-  
+    const toEnd = () => ScrollTrigger.maxScroll(window);
+
+  initVerdictHeadings();
 
   // 1. build the SVG marks inside each box
   bar.querySelectorAll('.box').forEach(buildMarks);
+  
    const LOGO_VH = 1.41;  
 
   const logo = document.createElement('a');
@@ -418,6 +422,32 @@ function showMark(box, v) {
 
 //end checkboxes on flyers
 
+//checkboxes on verdicts
+
+function initVerdictHeadings() {
+  document.querySelectorAll('h4').forEach(h => {
+    const m = h.textContent.trim().match(/^(THE VERDICT:)\s*(YES|NO|MIXED)\b(.*)$/i);
+    if (!m) return;
+    const v = m[2].toLowerCase();
+
+    const box = document.createElement('span');
+    box.className = 'verdict-box';
+    box.dataset.state = 'pending';
+    buildMarks(box);
+
+    h.textContent = '';
+    h.append(m[1] + ' ', box, ' ' + m[2] + m[3]);
+
+    ScrollTrigger.create({
+      trigger: h,
+      start: 'top 70%',
+      once: true,
+      onEnter: () => drawMark(box, v)
+    });
+  });
+}
+
+
 // this is the parser
 
 async function loadSections(mdPath) {
@@ -556,6 +586,7 @@ function swapWithin(panel, id) {
     gsap.to(el, { autoAlpha: on ? 1 : 0, duration: on ? FADE_IN : FADE_OUT, delay: on ? 0.15 : 0,
       ease: FADE_EASE, overwrite: true });
   });
+  fitSwapStacks(target);
 }
 
 function updateGraphic(id) {
@@ -870,11 +901,52 @@ function initChartL() {
     });
   });
 }
+
+//fitSwapStacks to resize chartB
+function fitSwapStacks(target, animate = true) {
+  document.querySelectorAll('.swap-stack').forEach(stack => {
+    const items = [...stack.querySelectorAll(':scope > .swap-item')];
+    const vis = (target && items.find(i => i === target || i.contains(target)))
+      || items.find(i => getComputedStyle(i).visibility !== 'hidden' && parseFloat(getComputedStyle(i).opacity) > 0.5);
+    if (!vis) return;
+
+    const from = stack.getBoundingClientRect().height;
+
+    // freeze the outgoing items at their current size so they don't squish
+    items.forEach(i => { i.style.height = i === vis ? '' : i.getBoundingClientRect().height + 'px'; });
+
+    // measure the incoming item's natural height
+    stack.style.height = '';
+    const kids = [...vis.children].filter(k => getComputedStyle(k).position !== 'absolute');
+    const h = Math.ceil(Math.max(...kids.map(k => k.getBoundingClientRect().height), 0));
+    if (h < 50) return;
+
+    gsap.killTweensOf(stack);
+    if (!animate || !from) { stack.style.height = h + 'px'; return; }
+    gsap.fromTo(stack, { height: from }, { height: h, duration: (typeof FADE_IN === 'number' ? FADE_IN : 0.6) + 0.15, ease: typeof FADE_EASE === 'undefined' ? 'power1.inOut' : FADE_EASE });
+  });
+}
+//end fitSwapStacks
+
 /* =========================================================
    INIT
    ========================================================= */
 renderSteps().then(() => {
   window.scrollTo(0,0);
+  const STICKY_BGS = {
+  Sources: "media/images/DSC_6115.jpg",
+  Methodology: "media/images/DSC_6099.jpg",
+};
+Object.entries(STICKY_BGS).forEach(([name, src]) => {
+  const step = document.querySelector(`.step[data-section="${name}"]`);
+  const sec = step && step.closest("section");
+  if (!sec || sec.querySelector(":scope > .sticky-bg")) return;
+  sec.classList.add("has-sticky-bg");
+  const bg = document.createElement("div");
+  bg.className = "sticky-bg";
+  bg.innerHTML = `<img src="${src}" alt="Vacant storefront in Greenwich Village">`;
+  sec.prepend(bg);
+});
   // each stage starts showing only its first graphic (cue stays visible)
   document.querySelectorAll(".graphic-stage").forEach((stage) => {
     const kids = graphicKids(stage);
@@ -2063,6 +2135,7 @@ const dashPatterns = [];
   const maxNyt = 2 * Math.min(xFull(midYear), innerWidth - xFull(midYear));
 
 const SRC_Y = 40;   // baseline of the title's last line; was -14, bigger = lower
+const SRC_LEFT = 12;
 
 function wrapTitle(sel, str, maxW, size = 18, min = 11) {
   const words = str.split(" ");
@@ -2108,7 +2181,7 @@ function wrapTitle(sel, str, maxW, size = 18, min = 11) {
       out.push(cur);
     });
     probe.remove();
-    out.forEach((ln, i) => t.append("tspan").attr("x", px).attr("dy", i ? "1.25em" : 0).text(ln));
+    out.forEach((ln, i) => t.append("tspan").attr("x", px).attr("dy", i ? "1.1em" : 0).text(ln));
     return t.node();
   }
 
@@ -2202,7 +2275,7 @@ function wrapTitle(sel, str, maxW, size = 18, min = 11) {
       caption: "",
     },
     e1a: {
-      title: "After 2001, Manhattan rents kept climbing on the same trajectory",
+      title: "After 2001, Manhattan rents continued climbing on a similar trajectory",
       subtitle: "Commercial rents per square foot per year, 1961–2025, in 2025 dollars",
       caption: "",
     },
@@ -2285,8 +2358,8 @@ function wrapTitle(sel, str, maxW, size = 18, min = 11) {
     rightBg.attr("x", clamped2001).attr("width", Math.max(0, innerWidth - clamped2001));
 
     const GAP = 12;
-leftSource.attr("x", 0);
-wrapTitle(leftSource, LEFT_TXT, clamped2001 - GAP);
+leftSource.attr("x", SRC_LEFT);
+wrapTitle(leftSource, LEFT_TXT, clamped2001 - GAP - SRC_LEFT);
 rightSource.attr("x", clamped2001 + GAP);
 if (innerWidth - clamped2001 - GAP > 40) wrapTitle(rightSource, RIGHT_TXT, innerWidth - clamped2001 - GAP);
 
@@ -3955,7 +4028,7 @@ function createChartL(data = null) {
   const steps = (data || defaultData).map((d, i) => ({ ...d, state: d.state || `l${i + 1}` }));
 
   // ---- layout constants (SVG coordinate space) ----
-  const W = 1200;
+  const W = 1440;
   const padX = 30;                  // space left/right of the time axis
   const padTop = 14, padBottom = 24, GAP = 12;
   const SPAN_W = 230;               // text width for blocks above the spine
