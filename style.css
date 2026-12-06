@@ -50,6 +50,12 @@
   }
 }
 
+
+
+
+
+
+
 /* link decoration */
 a {color:#b25a3f;
 text-decoration:none;
@@ -369,6 +375,8 @@ body {
   display:grid;
   place-items:center;
   background:#dbc398;
+  align-content: center;
+  grid-auto-rows: max-content;
 }
 
 .centered-on-white #logo img {
@@ -377,6 +385,24 @@ body {
   width: min(60vw, 1000px);
   height: auto;
   object-fit: contain;
+}
+
+.centered-on-white #logo .logo-credit {
+  padding-top:4rem;
+  width: min(60vw, 1000px);     /* same as the img */
+  justify-self: center;
+  text-align: right;
+  display: block;
+  color: #33302a;
+  font-family: "Jost", sans-serif;
+}
+
+
+#logo .logo-credit a {
+  color: #33302a;
+  text-decoration: none;
+  font-family:"Jost", sans-serif;
+  font-weight: 700;
 }
 
 .centered-on-white .graphic-stage > .scroll-cue {
@@ -516,7 +542,14 @@ body {
   padding-inline: var(--grid-margin);
   box-sizing: border-box;
   align-items: start;
+  background-color: #fff !important;
+  z-index: 1 !important;
 }
+
+.writing-left-image-right .step-line{
+  box-shadow: none;
+}
+
 
 .writing-left-image-right-headshot {
   display: grid;
@@ -529,6 +562,7 @@ body {
   align-items: start;
 }
 
+.fullsize_bg {background-color: #fff;}
 
 .writing-left-image-right-white {
   display: grid;
@@ -1538,6 +1572,9 @@ section.has-sticky-bg > .sticky-bg {
   margin-left: -50vw;      /* full-bleed even though the section is max 1440px */
   z-index: 0;
   pointer-events: none;
+  box-sizing: border-box;
+  border-top: 4rem solid #fff;
+  border-bottom: 4rem solid #fff;
 }
 
 section.has-sticky-bg > .sticky-bg img {
@@ -1550,7 +1587,10 @@ section.has-sticky-bg > .sticky-bg img {
   max-width: none;
   margin: 0;
   object-fit: cover;
+  
+  
 }
+
 
 section.has-sticky-bg > .narrative-steps {
   position: relative;
@@ -1580,7 +1620,7 @@ html, body { overflow-x: clip; }
 html, body { overflow-x: clip; }
 
 /* ===== PHONE: chart sticks to the top, text scrolls underneath (chart sections only) ===== */
-@media (max-width: 700px) and(orientation: portrait) {
+@media (max-width: 1024px) and (orientation: portrait) {
 
   /*text smaller */
   h2 {font-size:2rem;}
@@ -1753,7 +1793,8 @@ article.step[data-section="Call to action"] {
 
 }
   /* landscape phones; keep desktop side-by-side but make everything compact */
-@media (orientation: landscape) and (max-height: 740px) {
+@media (orientation: landscape) and (max-height: 740px),
+  (orientation: landscape) and (pointer: coarse) and (max-height:834px) {
 
   /*text smaller */
   h2 {font-size:2rem;}
