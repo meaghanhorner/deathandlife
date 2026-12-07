@@ -2271,17 +2271,17 @@ function wrapTitle(sel, str, maxW, size = 18, min = 11) {
   const texts = {
     e1: {
       title: "Commercial Rents in Greenwich Village tracked closely with Manhattan rents for 40 years",
-      subtitle: "Commercial rents per square foot per year, 1961–2001, in 2025 dollars",
+      subtitle: "Commercial rents per square foot per year, 1961–2001, in 2024 dollars",
       caption: "",
     },
     e1a: {
       title: "After 2001, Manhattan rents continued climbing on a similar trajectory",
-      subtitle: "Commercial rents per square foot per year, 1961–2025, in 2025 dollars",
+      subtitle: "Commercial rents per square foot per year, 1961–2025, in 2024 dollars",
       caption: "",
     },
     e2: {
       title: "Meanwhile, on Bleecker Street, rents broke away from Manhattan's trend",
-      subtitle: "Commercial rents per square foot per year, 1961–2025, in 2025 dollars",
+      subtitle: "Commercial rents per square foot per year, 1961–2025, in 2024 dollars",
       caption: "",
     },
   };

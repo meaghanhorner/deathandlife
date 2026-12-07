@@ -89,8 +89,9 @@ With no major changes to the street grid since the 1960s, we can say yes, Greenw
 ##### old-new 
 <!-- svg: map-c -->
 Following Dutch and English colonization of Lenape land, Greenwich Village grew from farmland into a built-up neighborhood in the early 1800s, which left it some of Manhattan's oldest surviving buildings. Much of that early construction is still standing. Although parts of the neighborhood were threatened with 'urban renewal' in the 1950s and 1960s, which would have demolished many older buildings, residents defeated those plans. In 1969 the city designated the Greenwich Village Historic District, protecting many of the neighborhood's older buildings from demolition.
-<!-- svg: chart-d -->
+<!-- svg: -->
 Roughly 40 percent of the buildings in Greenwich Village were built before 1861. Another 50 percent were built between 1861 and 1929. Only about 10 percent of Greenwich Village's buildings were built after 1929. This lends the neighborhood a wide range of architectural styles.
+<!-- svg: chart-d -->
 When Jacobs writes about a mixture of old and new buildings, though, it isn’t only for the purpose of visual diversity. Primarily, she writes that the buildings should 
 >“vary in age and condition, including a good proportion of old ones so that they vary in the economic yield they must produce.” (Jacobs, *Death and Life*, 197)
 <!-- svg: chart-e e1 -->
@@ -256,7 +257,8 @@ text
 text
 <!-- svg: chart-l l9 -->
 text
-
+<!-- svg: -->
+text text text text text text text text text text text text text text text text
 
 ##### Conclusion
 <!-- svg: -->
