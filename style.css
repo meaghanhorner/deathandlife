@@ -1632,14 +1632,22 @@ h5 {font-size: .6rem;}
   .step p {font-size: .8rem; padding:20px;}
   .step h4 {padding:0 20px 0 20px;}
 
-.step blockquote {margin-inline-start: 25px; margin-inline-end: 25px;}
+html .step blockquote {margin-inline-start: 25px; margin-inline-end: 25px;}
 
-.step blockquote p {
-  font-family:'Libre Baskerville', serif; font-style: italic; font-weight:400; font-size:.9rem; line-height:1.2; fill: var(--ink); padding: 5px;
+html .step blockquote p {
+  font-family:'Libre Baskerville', serif; font-style: italic; font-weight:400; font-size:.9rem; line-height:1.4; fill: var(--ink); padding: 5px;
 }
 
-.step blockquote p em{
-  font-family:'Libre Baskerville', serif; font-style: normal; font-weight:400; font-size:.9rem; line-height:1.2; fill: var(--ink);
+html .step blockquote p em {
+  font-family:'Libre Baskerville', serif; font-style: normal; font-weight:400; font-size:.9rem; line-height:1.4; fill: var(--ink);
+}
+
+.curtain .step-line blockquote p {
+  font-family:'Libre Baskerville', serif; font-style: italic; font-weight:400; font-size:.9rem; line-height:1.4; fill: var(--ink); padding: 5px;
+}
+
+.curtain .step-line blockquote p em {
+  font-family:'Libre Baskerville', serif; font-style: normal; font-weight:400; font-size:.9rem; line-height:1.4; fill: var(--ink);
 }
 
   #conditions-bar { gap: 10px; padding: 2px 6px; }
@@ -1791,6 +1799,46 @@ article.step[data-section="Call to action"] {
   /* map-c svg had max-height 70vh, which would overflow the shorter stage */
   #map-c :is(img, svg, canvas) { max-height: 100%; }
 
+  /* shrink chart to the space left in the stage */
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block {
+    padding: 6px 6px 0 6px;
+    box-sizing:border-box;
+    height: 100%;
+    min-height: 0;
+  }
+
+
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block > div:not(.hdc-head),
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block > .hand-drawn-chart > div:has(> svg),
+  section.writing-left-image-right-largeimage .graphic-stage .swap-stack,
+  section.writing-left-image-right-largeimage .graphic-stage .swap-item,
+  #chart-j .cj-plot, #chart-k .ck-plot, #chart-m .cm-plot {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block svg,
+  #chart-j .cj-plot svg, #chart-k .ck-plot svg, #chart-m .cm-plot svg {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+
+/* chart specific */
+
+#map-c .hdc-legend {
+    position: static;
+    flex: 0 0 auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    padding: 4px 6px 0;
+  }
+  #map-c .hdc-legend-title { flex: 0 0 100%; margin-bottom: 0; }
+
+
 }
   /* landscape phones; keep desktop side-by-side but make everything compact */
 @media (orientation: landscape) and (max-height: 740px),
@@ -1806,14 +1854,14 @@ h5 {font-size: .6rem;}
   .step p {font-size: .8rem; padding:20px;}
   .step h4 {padding:0 20px 0 20px;}
 
-.step blockquote {margin-inline-start: 25px; margin-inline-end: 25px;}
+html .step blockquote {margin-inline-start: 25px; margin-inline-end: 25px;}
 
-.step blockquote p {
-  font-family:'Libre Baskerville', serif; font-style: italic; font-weight:400; font-size:.9rem; line-height:1.2; fill: var(--ink); padding: 5px; 
+html .step blockquote p {
+  font-family:'Libre Baskerville', serif; font-style: italic; font-weight:400; font-size:.8rem; line-height:1.2; fill: var(--ink); padding: 5px; 
 }
 
-.step blockquote p em{
-  font-family:'Libre Baskerville', serif; font-style: normal; font-weight:400; font-size:.9rem; line-height:1.2; fill: var(--ink);
+html .step blockquote p em{
+  font-family:'Libre Baskerville', serif; font-style: normal; font-weight:400; font-size:.8rem; line-height:1.2; fill: var(--ink);
 }
 
   #conditions-bar { gap: 10px; padding: 2px 6px; }
@@ -1924,6 +1972,33 @@ grid-auto-flow: column;
   #chart-e .ce-legend > g:nth-child(3) { translate: 0 24px; }
   #chart-e .ce-legend > g:nth-child(4) { translate: 0 30px; }
   #chart-e .ce-legend > g:nth-child(5) { translate: 0 36px; }
+
+
+  /* shrink chart to the space left in the stage */
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block {
+    padding: 6px 6px 0 6px;
+    box-sizing:border-box;
+    height: 100%;
+    min-height: 0;
+  }
+
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block > div:not(.hdc-head),
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block > .hand-drawn-chart > div:has(> svg),
+  section.writing-left-image-right-largeimage .graphic-stage .swap-stack,
+  section.writing-left-image-right-largeimage .graphic-stage .swap-item,
+  #chart-j .cj-plot, #chart-k .ck-plot, #chart-m .cm-plot {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  section.writing-left-image-right-largeimage .graphic-stage .chart-block svg,
+  #chart-j .cj-plot svg, #chart-k .ck-plot svg, #chart-m .cm-plot svg {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
 
 }
 
