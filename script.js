@@ -3508,7 +3508,8 @@ function createChartJ(dataPath = "data/focus_small_multiples.json") {
   const lineColor = "#565148";
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const fmt  = metric === "share" ? d3.format(".1%") : d3.format("d");
-  const mq   = window.matchMedia("(max-width: 600px)");
+  const mq   = window.matchMedia("(max-width: 1024px)");
+  const phone = window.matchMedia("(max-width: 600px), (orientation: landscape) and (pointer: coarse) and (max-height: 600px)");
 
   return d3.json(dataPath).then(raw => {
     const series = raw.series.map(s => ({
@@ -3559,7 +3560,9 @@ function createChartJ(dataPath = "data/focus_small_multiples.json") {
       const y = d3.scaleLinear().domain([0, sharedY ? globalMax : d3.max(s.values, (v) => v.y)]).nice().range([ih, 0]);
 
       g.append("g").attr("class", "hdc-axis").attr("transform", `translate(0,${ih})`)
-        .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+        .call(phone.matches
+          ? d3.axisBottom(x).tickValues(d3.range(1980, 2021, 10)).tickFormat(d3.format("d"))
+          : d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
       g.append("g").attr("class", "hdc-axis").call(d3.axisLeft(y).ticks(6).tickFormat(fmt));
 
       inkPencilStroke(g, s.values.map((v) => [x(v.x), y(v.y)]), {
@@ -3605,6 +3608,9 @@ function createChartJ(dataPath = "data/focus_small_multiples.json") {
     if (window.ScrollTrigger) ScrollTrigger.refresh();
     return window.chartJ;
   });
+  phone.addEventListener("change", () => {
+      if (current) { setSeries(current); if (window.ScrollTrigger) ScrollTrigger.refresh(); }
+    });
 }
 
 // END CHART J
@@ -4353,7 +4359,8 @@ function createChartM(dataPath = "data/lgbtq_chart.json") {
   const metric    = "n";
   const lineColor = "#565148";
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const mq   = window.matchMedia("(max-width: 600px)");
+  const mq   = window.matchMedia("(max-width: 1024px)");
+  const phone = window.matchMedia("(max-width: 600px), (orientation: landscape) and (pointer: coarse) and (max-height: 600px)");
 
   return d3.json(dataPath).then(raw => {
     const s0 = raw.series[0];
@@ -4394,7 +4401,9 @@ function createChartM(dataPath = "data/lgbtq_chart.json") {
       const y = d3.scaleLinear().domain([0, yMax]).nice().range([ih, 0]);
 
       g.append("g").attr("class", "hdc-axis").attr("transform", `translate(0,${ih})`)
-        .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+         .call(phone.matches
+          ? d3.axisBottom(x).tickValues(d3.range(1980, 2021, 10)).tickFormat(d3.format("d"))
+          : d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
       g.append("g").attr("class", "hdc-axis")
         .call(d3.axisLeft(y).ticks(6).tickFormat(d3.format(",.0f")));
 
@@ -4424,6 +4433,10 @@ function createChartM(dataPath = "data/lgbtq_chart.json") {
 
     // redraw when the screen crosses the phone breakpoint
     mq.addEventListener("change", () => {
+      draw();
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+    phone.addEventListener("change", () => {
       draw();
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
