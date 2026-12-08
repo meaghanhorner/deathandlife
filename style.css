@@ -1487,6 +1487,8 @@ h4 .verdict-box svg {
 .chart-h-stats{display:flex;gap:18px;font:14px system-ui,sans-serif;margin-top:10px;flex-wrap:wrap}
 .chart-h-stats b{font-size:22px;display:block}
 
+.chart-i-hint, .year-label-m { display: none; }
+
 #chart-j { display: flex; flex-direction: column; min-height: 0; }
 #chart-j .cj-buttons { flex: 0 0 auto; }
 #chart-j .cj-plot { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
@@ -1613,11 +1615,7 @@ section.writing-left-image-right.has-sticky-bg .step {
 
 html, body { overflow-x: clip; }
 
-
-
-
-
-html, body { overflow-x: clip; }
+.rotate-note {display: none;}
 
 /* ===== PHONE: chart sticks to the top, text scrolls underneath (chart sections only) ===== */
 @media (max-width: 1024px) and (orientation: portrait) {
@@ -1839,6 +1837,16 @@ article.step[data-section="Call to action"] {
   #map-c .hdc-legend-title { flex: 0 0 100%; margin-bottom: 0; }
 
 
+
+  #block-chart-i #chart-i { display: none !important; }
+  #block-chart-i .hdc-head::after {
+    content: "↻ Turn your phone sideways to explore this chart";
+    display: block; text-align: center; font-size: 1rem; font-weight: 500; padding: 28px 12px;
+  }
+
+
+  .narration-no-image.timeline .graphic-stage { position: static; height: auto !important; min-height: 0 !important; }
+
 }
   /* landscape phones; keep desktop side-by-side but make everything compact */
 @media (orientation: landscape) and (max-height: 740px),
@@ -1880,7 +1888,28 @@ grid-auto-flow: column;
   border-radius: 3px;
 }
 
-.centered-on-white #logo img {max-width: 80%; max-height: 80%; background-color: "#dbc398";}
+.centered-on-white #logo {
+  place-items:center;
+  align-content: center;
+}
+
+
+
+.centered-on-white #logo .logo-credit {
+    padding-top: .5rem;
+    width: min(60vw, 1000px);
+    justify-self: center;
+    text-align: right;
+    display: block;
+    color: #33302a;
+    font-family: "Jost", sans-serif;
+}
+
+.centered-on-white #logo img {
+    width: auto;
+    max-width: 80%;
+    max-height: calc(100svh - 48px - 6rem);  /* nav + stage padding + room for the credit */
+  }
 
 .centered-on-white .graphic-stage > * {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; max-height: 100svh; max-height: 100lvh;
@@ -2000,5 +2029,24 @@ grid-auto-flow: column;
     max-height: none;
   }
 
+.centered-on-white .graphic-stage > .scroll-cue {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: 6%;
+  bottom: 6%;
+  width: auto;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  z-index: 10;
+  font-family: "Special Elite", monospace;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  pointer-events: none;
 }
+
+}
+
 

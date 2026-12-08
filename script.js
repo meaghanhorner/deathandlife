@@ -4028,7 +4028,9 @@ function createChartL(data = null) {
   const steps = (data || defaultData).map((d, i) => ({ ...d, state: d.state || `l${i + 1}` }));
 
   // ---- layout constants (SVG coordinate space) ----
-  const W = 1440;
+    let W = 1440;
+  const PORTRAIT = matchMedia("(max-width: 1024px) and (orientation: portrait)");
+  const LAND = matchMedia("(orientation: landscape) and (max-height: 500px) and (max-width: 1023px)");
   const padX = 30;                  // space left/right of the time axis
   const padTop = 14, padBottom = 24, GAP = 12;
   const SPAN_W = 230;               // text width for blocks above the spine
@@ -4135,7 +4137,72 @@ function createChartL(data = null) {
     }
   };
 
-  const render = () => {
+  // ---- vertical layout for phone portrait ----
+  const vbrace = (y0, y1, xEnd, xTip) => {
+    const r = Math.max(1, Math.min(6, (y1 - y0) / 4));
+    const xm = xTip + (xEnd - xTip) / 2, ym = (y0 + y1) / 2;
+    return [`M${xEnd},${y0}`, `Q${xm},${y0} ${xm},${y0 + r}`, `L${xm},${ym - r}`,
+      `Q${xm},${ym} ${xTip},${ym}`, `Q${xm},${ym} ${xm},${ym + r}`, `L${xm},${y1 - r}`,
+      `Q${xm},${y1} ${xEnd},${y1}`].join(" ");
+  };
+
+  const renderVertical = () => {
+    const root = d3.select("#chart-l").classed("chart-l", true).html("");
+    const WV = 340, spX = 34, tx = 62, TW = WV - tx - 6, GAPV = 26;
+    let y = 10;
+    steps.forEach((d) => { d.blk = buildBlock(d, TW); d.top = y; y += d.blk.h + GAPV; });
+    const H = y - GAPV + 14;
+
+    const instanceId = typeof inkNextId === "function" ? inkNextId("hdc-chart-l") : "hdc-chart-l";
+    const svg = root.append("svg").attr("class", "hdc-main")
+      .attr("viewBox", `0 0 ${WV} ${H}`).attr("width", "100%")
+      .style("height", "auto").style("overflow", "visible");
+    const defs = svg.append("defs");
+    const ink = typeof installInkFilters === "function" ? installInkFilters(defs, instanceId) : null;
+    const inkFilter = ink ? `url(#${ink.filterId})` : null;
+    const inkPath = (p, seed) => typeof inkLinePath === "function" ? inkLinePath(p, seed) : d3.line()(p);
+
+    const axis = svg.append("g").attr("class", "cl-axis");
+    axis.append("path")
+      .attr("d", inkPath([[spX, 0], [spX, H / 2], [spX, H]], 7))
+      .attr("fill", "none").attr("stroke", inkColor).attr("stroke-width", 2)
+      .attr("stroke-linecap", "round").attr("filter", inkFilter);
+
+    const entries = svg.selectAll("g.cl-entry").data(steps).join("g")
+      .attr("class", "cl-entry").attr("data-state", (d) => d.state);
+
+    entries.each(function (d) {
+      const g = d3.select(this);
+      if (d.at != null) {
+        const cy = d.top + 8;
+        g.append("path").attr("d", `M${spX + 7},${cy} L${tx - 8},${cy}`)
+          .attr("fill", "none").attr("stroke", inkColor).attr("stroke-opacity", 0.5).attr("stroke-width", 1);
+        g.append("circle").attr("class", "cl-dot").attr("cx", spX).attr("cy", cy).attr("r", 5)
+          .attr("fill", accentColor).attr("stroke", inkColor).attr("stroke-width", 2).attr("filter", inkFilter);
+      } else {
+        const y0 = d.top + 4, y1 = d.top + d.blk.h - 4, ym = (y0 + y1) / 2;
+        [y0, y1].forEach((yy) =>
+          g.append("circle").attr("class", "cl-dot").attr("cx", spX).attr("cy", yy).attr("r", 3.5)
+            .attr("fill", accentColor).attr("stroke", inkColor).attr("stroke-width", 1.5));
+        g.append("path").attr("d", vbrace(y0, y1, spX + 8, spX + 20))
+          .attr("fill", "none").attr("stroke", inkColor).attr("stroke-width", 1.8)
+          .attr("stroke-linecap", "round").attr("filter", inkFilter);
+        g.append("path").attr("d", `M${spX + 21},${ym} L${tx - 6},${ym}`)
+          .attr("fill", "none").attr("stroke", inkColor).attr("stroke-opacity", 0.5).attr("stroke-width", 1);
+      }
+      drawBlock(g, d, d.blk, tx, d.top);
+    });
+    svg.selectAll("text").classed("keep-size", true);
+
+    return function applyShow() {
+      axis.classed("is-on", true);
+      entries.classed("is-on", true).classed("is-current", false);
+    };
+  };
+
+    const render = () => {
+    W = LAND.matches ? 960 : 1440;
+    if (PORTRAIT.matches) return renderVertical();
     const root = d3.select("#chart-l").classed("chart-l", true).html("");
 
     const T0 = d3.min(steps, (d) => d.start ?? d.at);
@@ -4263,9 +4330,12 @@ function createChartL(data = null) {
   };
 
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  return fontsReady.then(() => {
+    return fontsReady.then(() => {
     apply = render();
     apply(pending);
+    const redo = () => { apply = render(); apply(pending); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+    PORTRAIT.addEventListener("change", redo);
+    LAND.addEventListener("change", redo);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
     return window.chartL;
   });
