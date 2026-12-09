@@ -1563,7 +1563,7 @@ h4 .verdict-box svg {
  .chart-j .hdc-hint,
 .chart-j .hdc-brush { display: none; }*/ 
 
-:is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-l, #chart-m, #chart-rents-over-time)
+:is(#chart-b, #chart-d, #chart-e, #chart-h1, #chart-j, #chart-k, #chart-m, #chart-rents-over-time)
   svg :is(text, tspan):not(.keep-size) {
   font-family: "Jost", sans-serif !important;
   font-size: calc(0.8rem / var(--k, 1)) !important;

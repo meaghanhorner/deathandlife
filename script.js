@@ -2270,7 +2270,7 @@ function wrapTitle(sel, str, maxW, size = 18, min = 11) {
   const subtitleEl = root.insert("p", "svg").attr("class", "hdc-subtitle");
   const texts = {
     e1: {
-      title: "Commercial Rents in Greenwich Village tracked closely with Manhattan rents for 40 years",
+      title: "Commercial rents in Greenwich Village tracked closely with Manhattan rents for 40 years",
       subtitle: "Commercial rents per square foot per year, 1961–2001, in 2024 dollars",
       caption: "",
     },
