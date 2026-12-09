@@ -4152,12 +4152,23 @@ function createChartL(data = null) {
       `Q${xm},${y1} ${xEnd},${y1}`].join(" ");
   };
 
-  const renderVertical = () => {
+    const renderVertical = () => {
     const root = d3.select("#chart-l").classed("chart-l", true).html("");
-    const WV = 340, spX = 34, tx = 62, TW = WV - tx - 6, GAPV = 26;
-    let y = 10;
-    steps.forEach((d) => { d.blk = buildBlock(d, TW); d.top = y; y += d.blk.h + GAPV; });
-    const H = y - GAPV + 14;
+    const WV = 340, spX = 40, tx = 76, TW = WV - tx - 6, GAPV = 14, PXY = 18, padT = 14;
+    const T0 = d3.min(steps, (d) => d.start ?? d.at);
+    const T1 = Math.max(2026, d3.max(steps, (d) => d.end ?? d.at));
+    const yOf = (t) => padT + (t - T0) * PXY;           // true, proportional position
+
+    steps.forEach((d) => {
+      d.blk = buildBlock(d, TW);
+      d.ay = d.at != null ? yOf(d.at) : (yOf(d.start) + yOf(d.end)) / 2;
+    });
+    // keep time order; push each text block down just enough to clear the previous one
+    const order = [...steps].sort((a, b) => a.ay - b.ay);
+    order.forEach((d, i) => {
+      d.top = Math.max(d.ay - 8, i ? order[i - 1].top + order[i - 1].blk.h + GAPV : padT);
+    });
+    const H = Math.max(yOf(T1), d3.max(steps, (d) => d.top + d.blk.h)) + 14;
 
     const instanceId = typeof inkNextId === "function" ? inkNextId("hdc-chart-l") : "hdc-chart-l";
     const svg = root.append("svg").attr("class", "hdc-main")
@@ -4169,35 +4180,44 @@ function createChartL(data = null) {
     const inkPath = (p, seed) => typeof inkLinePath === "function" ? inkLinePath(p, seed) : d3.line()(p);
 
     const axis = svg.append("g").attr("class", "cl-axis");
+    const yA = yOf(T0), yB = yOf(T1);
     axis.append("path")
-      .attr("d", inkPath([[spX, 0], [spX, H / 2], [spX, H]], 7))
+      .attr("d", inkPath([[spX, yA], [spX, (yA + yB) / 2], [spX, yB]], 7))
       .attr("fill", "none").attr("stroke", inkColor).attr("stroke-width", 2)
       .attr("stroke-linecap", "round").attr("filter", inkFilter);
+    const ticks = Array.from(new Set([T0, ...d3.range(Math.ceil(T0 / 10) * 10, T1, 10), T1]));
+    ticks.forEach((t) => {
+      axis.append("line").attr("x1", spX - 5).attr("x2", spX).attr("y1", yOf(t)).attr("y2", yOf(t))
+        .attr("stroke", inkColor).attr("stroke-width", 1);
+      axis.append("text").attr("x", spX - 9).attr("y", yOf(t) + 4).attr("text-anchor", "end")
+        .attr("font-family", FONT).attr("font-size", 11).attr("fill", inkColor)
+        .attr("fill-opacity", 0.7).text(Math.round(t));
+    });
 
     const entries = svg.selectAll("g.cl-entry").data(steps).join("g")
       .attr("class", "cl-entry").attr("data-state", (d) => d.state);
 
     entries.each(function (d) {
       const g = d3.select(this);
+      const by = d.top + 8, leaderX = d.at != null ? spX + 7 : spX + 21, xm = (leaderX + tx - 6) / 2;
       if (d.at != null) {
-        const cy = d.top + 8;
-        g.append("path").attr("d", `M${spX + 7},${cy} L${tx - 8},${cy}`)
-          .attr("fill", "none").attr("stroke", inkColor).attr("stroke-opacity", 0.5).attr("stroke-width", 1);
-        g.append("circle").attr("class", "cl-dot").attr("cx", spX).attr("cy", cy).attr("r", 5)
+        g.append("circle").attr("class", "cl-dot").attr("cx", spX).attr("cy", d.ay).attr("r", 5)
           .attr("fill", accentColor).attr("stroke", inkColor).attr("stroke-width", 2).attr("filter", inkFilter);
       } else {
-        const y0 = d.top + 4, y1 = d.top + d.blk.h - 4, ym = (y0 + y1) / 2;
+        const y0 = yOf(d.start), y1 = yOf(d.end);
         [y0, y1].forEach((yy) =>
           g.append("circle").attr("class", "cl-dot").attr("cx", spX).attr("cy", yy).attr("r", 3.5)
             .attr("fill", accentColor).attr("stroke", inkColor).attr("stroke-width", 1.5));
-        g.append("path").attr("d", vbrace(y0, y1, spX + 8, spX + 20))
+        g.append("path").attr("d", vbrace(y0 + 2, y1 - 2, spX + 8, spX + 20))
           .attr("fill", "none").attr("stroke", inkColor).attr("stroke-width", 1.8)
           .attr("stroke-linecap", "round").attr("filter", inkFilter);
-        g.append("path").attr("d", `M${spX + 21},${ym} L${tx - 6},${ym}`)
-          .attr("fill", "none").attr("stroke", inkColor).attr("stroke-opacity", 0.5).attr("stroke-width", 1);
       }
+      g.append("path")
+        .attr("d", `M${leaderX},${d.ay} C${xm},${d.ay} ${xm},${by} ${tx - 6},${by}`)
+        .attr("fill", "none").attr("stroke", inkColor).attr("stroke-opacity", 0.5).attr("stroke-width", 1);
       drawBlock(g, d, d.blk, tx, d.top);
     });
+
     svg.selectAll("text").classed("keep-size", true);
 
     return function applyShow() {
@@ -4317,6 +4337,7 @@ function createChartL(data = null) {
     });
 
     return function applyShow(state) {
+      if (LAND.matches) svg.selectAll("text").classed("keep-size", true);
       const all = state === "all";
       const none = state === "none";
       const at = steps.findIndex((d) => d.state === state);
@@ -4463,6 +4484,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 //END CHARTS
+
 
 //necessary extra calls
 createChartJ();
