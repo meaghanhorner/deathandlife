@@ -4154,7 +4154,7 @@ function createChartL(data = null) {
 
     const renderVertical = () => {
     const root = d3.select("#chart-l").classed("chart-l", true).html("");
-    const WV = 340, spX = 40, tx = 76, TW = WV - tx - 6, GAPV = 14, PXY = 18, padT = 14;
+    const WV = 440, spX = 40, tx = 76, TW = WV - tx - 6, GAPV = 10, PXY = 8, padT = 14;
     const T0 = d3.min(steps, (d) => d.start ?? d.at);
     const T1 = Math.max(2026, d3.max(steps, (d) => d.end ?? d.at));
     const yOf = (t) => padT + (t - T0) * PXY;           // true, proportional position
